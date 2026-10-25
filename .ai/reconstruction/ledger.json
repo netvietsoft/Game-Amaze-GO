@@ -1,0 +1,73 @@
+{
+  "schema_version": "2.1.2",
+  "updated_at": "2026-10-25T16:30:00Z",
+  "modules": [
+    {
+      "module_id": "MOD-001",
+      "source_artifact": "SOURCE/Decompiled/Arrows2D + Levels.json",
+      "evidence": [
+        "SOURCE/Report/Amaze_GO_Full_Analysis_Report.md#Section-6.1"
+      ],
+      "confidence": "confirmed",
+      "target_module": "apps/android/app/src/main/java/com/nextai/amaze/engine/AmazeGameEngine.kt",
+      "parity_status": "verified",
+      "test_ref": "apps/android/app/src/test/java/com/nextai/amaze/AmazeGameEngineTest.kt"
+    },
+    {
+      "module_id": "MOD-002",
+      "source_artifact": "SOURCE/Decompiled/ArrowClash + arrowclashlevels.ab (25 levels)",
+      "evidence": [
+        "CONVERT/assets/levels/arrow_clash_levels.json"
+      ],
+      "confidence": "confirmed",
+      "target_module": "games/03-arrow-clash/game.js",
+      "parity_status": "verified",
+      "test_ref": "scripts/verify-all.js"
+    },
+    {
+      "module_id": "MOD-003",
+      "source_artifact": "SOURCE/Decompiled/OctaArrows + octaarrowslevels.ab (25 levels)",
+      "evidence": [
+        "CONVERT/assets/levels/octa_arrows_levels.json"
+      ],
+      "confidence": "confirmed",
+      "target_module": "games/05-octa-arrows/game.js",
+      "parity_status": "verified",
+      "test_ref": "scripts/verify-all.js"
+    },
+    {
+      "module_id": "MOD-004",
+      "source_artifact": "SOURCE/Decompiled/LinkDots + linkdotslevels.ab (20 levels)",
+      "evidence": [
+        "CONVERT/assets/levels/link_dots_levels.json"
+      ],
+      "confidence": "confirmed",
+      "target_module": "games/07-link-dots/game.js",
+      "parity_status": "verified",
+      "test_ref": "scripts/verify-all.js"
+    },
+    {
+      "module_id": "MOD-005",
+      "source_artifact": "SOURCE/Decompiled/OneLine + onelinelevels.ab (25 levels)",
+      "evidence": [
+        "CONVERT/assets/levels/one_line_levels.json"
+      ],
+      "confidence": "confirmed",
+      "target_module": "games/08-one-line/game.js",
+      "parity_status": "verified",
+      "test_ref": "scripts/verify-all.js"
+    },
+    {
+      "module_id": "MOD-006",
+      "source_artifact": "SOURCE/Demo Data/api_endpoints.csv + schema_and_queries.sql",
+      "evidence": [
+        "SOURCE/Demo Data/api_endpoints.csv",
+        "SOURCE/Demo Data/schema_and_queries.sql"
+      ],
+      "confidence": "confirmed",
+      "target_module": "Backend/src/server.ts",
+      "parity_status": "verified",
+      "test_ref": "scripts/verify-all.js"
+    }
+  ]
+}

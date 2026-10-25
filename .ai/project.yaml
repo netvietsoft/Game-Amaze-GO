@@ -1,0 +1,47 @@
+schema_version: "2.1.2"
+project:
+  name: "Amaze GO! (NextAI Reconstruction)"
+  slug: "nextai-amaze-go"
+  mode: "reconstruction"
+  domain: "mobile-puzzle-game-suite-and-backend"
+  default_branch: "main"
+  integration_branch: "develop"
+
+stack:
+  languages: ["kotlin", "typescript", "javascript", "sql", "html5", "css3"]
+  frameworks: ["jetpack-compose", "nodejs-http", "html5-canvas"]
+  package_manager: "npm-and-gradle"
+  test_runner: "gradle-junit4-and-node-test"
+
+paths:
+  docs: "Docs"
+  contracts: "Docs/Contracts"
+  adr: "Docs/ADR"
+  design_docs: "Docs/Design"
+  design_System: "Docs/Design/DESIGN_SYSTEM.md"
+  design_workspace: "design"
+  ai_state: ".ai"
+  agent_adapters: ".agents"
+
+reconstruction:
+  enabled: true
+  source_root: "../SOURCE"
+  decompiled_root: "../SOURCE/Decompiled"
+  reports_root: "../SOURCE/Report"
+  ledger_file: ".ai/reconstruction/ledger.json"
+
+design_gate:
+  enabled: true
+  mandatory_before_implementation: true
+  require_3_options: true
+  require_selected_option: true
+  require_user_approval: true
+  require_handoff_packet: true
+  approved_manifest_dir: ".ai/design/approved"
+  active_design_state_key: "design_gate"
+
+commands:
+  install: "cd Backend && npm install"
+  dev: "node Backend/dist/server.js"
+  build: "cd Backend && npm run build"
+  test: "node scripts/verify-all.js"

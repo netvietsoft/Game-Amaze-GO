@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "appName": "NextAI Amaze GO!",
+    "packageName": "com.nextai.amaze",
+    "versionName": "1.35.0",
+    "versionCode": 77,
+    "engine": "Unity 6 (6000.3.16f1) IL2CPP v39",
+    "uiArchitecture": "Multi-Style Cohort System (Style1 Classic / Style2 Card / Style3 Modern Glass) + Spine 2D",
+    "extractedFrom": [
+      "Decompiled/resources/res/values/colors.xml",
+      "assets/AssetBundle/manifest.json (sprite_style3common.ab, sprite_gameplay.ab)",
+      "assets/bin/Data/Managed/Metadata/global-metadata.dat (XOR 0x66 decrypted)"
+    ],
+    "publisher": "NextAI Global (nextai.global)"
+  },
+  "colorPalette": {
+    "style3Theme": {
+      "bgPrimary": "#0F172A",
+      "bgSecondary": "#1E293B",
+      "boardSurfaceLight": "#F8FAFC",
+      "boardSurfaceDark": "#111827",
+      "cardSurface": "rgba(30, 41, 59, 0.88)",
+      "accentPrimary": "#3B82F6",
+      "accentSecondary": "#8B5CF6",
+      "goldTrophy": "#F59E0B",
+      "dangerHeart": "#EF4444",
+      "successEmerald": "#10B981"
+    },
+    "arrowPalette": {
+      "arrowBlue": "#2563EB",
+      "arrowRed": "#EF4444",
+      "arrowEmerald": "#10B981",
+      "arrowAmber": "#F59E0B",
+      "arrowPurple": "#8B5CF6",
+      "arrowCyanPortal": "#06B6D4",
+      "arrowBlackHole": "#1E1B4B",
+      "arrowErrorFlash": "#DC2626"
+    }
+  },
+  "typography": {
+    "primaryFont": "Plus Jakarta Sans, Inter, system-ui, sans-serif",
+    "displayNumbers": "Fredoka, Nunito, system-ui, sans-serif",
+    "scale": {
+      "hudCounter": "15px / 700",
+      "levelHeader": "20px / 800",
+      "comboMilestone": "28px / 900",
+      "iqRadarScore": "36px / 900"
+    }
+  },
+  "layoutMetrics": {
+    "viewportTarget": "430x900px (Mobile Portrait 9:19.5)",
+    "topBarHeight": "64px",
+    "bottomNavHeight": "76px",
+    "propBarHeight": "72px",
+    "arrowClashSlotCount": 7,
+    "defaultMaxHearts": 3
+  },
+  "animationTimings": {
+    "arrowFlyOutSpeedPxPerSec": 950,
+    "blockedRecoilDurationMs": 260,
+    "comboWindowMs": 2200,
+    "heartLossShakeMs": 380
+  }
+}

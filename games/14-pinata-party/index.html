@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pinata Party Bash — NextAI Amaze GO! Standalone Game #14</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-cohort="Style1">
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-logo" style="background:#F43F5E">#14</div>
+      <div>
+        <strong>Pinata Party Bash (NextAI Standalone)</strong>
+        <div style="font-size:11px;color:var(--text-muted)">com.nextai.amaze.pinata_party • Standalone HTML5 Module</div>
+      </div>
+    </div>
+    <div class="hud-pills">
+      <span class="pill">🪙 <span id="hud-coins">1,450</span></span>
+      <span class="pill" id="hud-hearts">❤❤❤</span>
+      <span class="pill" id="hud-level">Lv.1</span>
+      <a class="pill" href="/index.html" style="text-decoration:none;color:var(--accent)">⬅ Back to 16-in-1 Portal</a>
+    </div>
+    <div class="cohort-switcher">
+      <button class="cohort-btn active" data-cohort="Style1">Style1</button>
+      <button class="cohort-btn" data-cohort="Style2">Style2</button>
+      <button class="cohort-btn" data-cohort="Style3">Style3</button>
+    </div>
+  </header>
+
+  <main class="container" style="grid-template-columns: 1fr; max-width: 680px;">
+    <section class="panel">
+      <div class="mode-banner">
+        <h2 id="active-mode-title">#14 Pinata Party Bash</h2>
+        <p id="active-mode-desc">Chain arrow combos to charge the Bat Meter and smash the Pinata for massive candy loot!</p>
+        <div id="active-mode-extra"></div>
+      </div>
+      <div class="board-wrap" id="game-board-stage"></div>
+      <div class="booster-bar">
+        <button class="booster-btn" id="btn-booster-hint">💡 Hint Solver (_hintSolver)</button>
+        <button class="booster-btn" id="btn-booster-thunder">⚡ Thunder Prop</button>
+        <button class="booster-btn secondary" id="btn-reset-level">↺ Reset Board</button>
+        <button class="booster-btn secondary" id="btn-next-level">⏭ Next Level</button>
+        <button class="booster-btn secondary" id="btn-reward-ad">🎬 Test Ad (+50)</button>
+      </div>
+      <div class="admob-banner">
+        AdMob Test Banner: <strong>ca-app-pub-3940256099942544/6300978111</strong>
+      </div>
+    </section>
+  </main>
+
+  <div id="nextai-toast" class="toast"></div>
+  <script src="./game.js"></script>
+</body>
+</html>

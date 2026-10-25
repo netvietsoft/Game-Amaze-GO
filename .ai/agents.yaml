@@ -1,0 +1,26 @@
+schema_version: "2.1.2"
+agents:
+  orchestrator:
+    role: "Control-plane coordinator, task graph owner, and quality gate keeper"
+    tier: "strategic"
+    can_write: [".ai/**", "UPDATETODOS.md", "Tasksrequiring.md", "PROJECT_MEMORY.md", "TASK_LOG.md"]
+  architect:
+    role: "System architecture, contracts, ADR, and reconstruction ledger"
+    tier: "strategic"
+    can_write: ["Docs/Architecture/**", "Docs/ADR/**", "Docs/Contracts/**", ".ai/reconstruction/**"]
+  ui-designer:
+    role: "Design Gate owner, 3-cohort Style1/2/3 tokens, screen specs"
+    tier: "creative-gate"
+    can_write: ["Docs/Design/**", "design/**", ".ai/design/**"]
+  backend:
+    role: "TypeScript + Node.js API server, CMS, relational/OLAP schema, seed data"
+    tier: "execution"
+    can_write: ["Backend/**", "packages/shared-types/**"]
+  frontend:
+    role: "Android Kotlin + Jetpack Compose app, 16 standalone HTML5 games, unified Web portal"
+    tier: "execution"
+    can_write: ["apps/android/**", "apps/web/**", "games/**"]
+  qa:
+    role: "Unit tests, E2E verification, brand sanitization audit, adversarial proof generation"
+    tier: "verification"
+    can_write: ["tests/**", "scripts/**", "../VAN-HANH/**"]

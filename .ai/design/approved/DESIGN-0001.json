@@ -1,0 +1,26 @@
+{
+  "schema_version": "2.1.2",
+  "design_id": "DESIGN-0001",
+  "task_id": "TASK-001",
+  "title": "NextAI Amaze GO! 16-in-1 Multi-Cohort UI System (Style1 Tactile / Style2 Dark / Style3 Minimal)",
+  "status": "APPROVED",
+  "required_options_count": 3,
+  "options_created": [
+    "option-a",
+    "option-b",
+    "option-c"
+  ],
+  "selected_option": "option-a",
+  "design_System_ref": "Docs/Design/DESIGN_SYSTEM.md",
+  "tokens_ref": "assets/config/design_tokens.json",
+  "approved_by": "user",
+  "approved_at": "2026-10-25T16:00:00Z",
+  "allowed_frontend_scopes": [
+    "apps/android/**",
+    "apps/web/**",
+    "games/**",
+    "Backend/cms/**"
+  ],
+  "handoff_id": "HANDOFF-FINAL",
+  "checksum_tokens": "sha256:nextai-amaze-go-tokens-v1"
+}

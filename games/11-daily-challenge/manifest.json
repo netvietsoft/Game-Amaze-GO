@@ -1,0 +1,10 @@
+{
+  "id": "11-daily-challenge",
+  "code": "daily_challenge",
+  "number": 11,
+  "title": "Daily Challenge Calendar",
+  "package": "com.nextai.amaze.daily_challenge",
+  "brand": "NextAI Global / NextAI Solution",
+  "admobAppId": "ca-app-pub-3940256099942544~3347511713",
+  "standalone": true
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": "2.1.2",
+  "updated_at": "2026-10-25T16:30:00Z",
+  "mode": "reconstruction",
+  "active_branch": "main",
+  "design_gate": {
+    "required": true,
+    "status": "APPROVED",
+    "active_brief_id": "DESIGN-0001",
+    "selected_option": "option-a",
+    "approved_by": "user-and-source-redesign",
+    "approved_at": "2026-10-25T16:00:00Z",
+    "manifest_path": ".ai/design/approved/DESIGN-0001.json"
+  },
+  "active_sprint": {
+    "id": "SPRINT-01",
+    "goal": "Complete 100% NextAI Amaze GO! reconstruction across Android Kotlin+Compose, 16 standalone games, Web Portal, TS+Node Backend & CMS, and Adversarial Audit",
+    "started_at": "2026-10-25T15:55:00Z"
+  },
+  "Active_tasks": [],
+  "blocked_tasks": [],
+  "metrics": {
+    "todo_count": 0,
+    "in_progress_count": 0,
+    "review_count": 0,
+    "done_count": 10,
+    "blocked_count": 0
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "@nextai/amaze-go-backend",
+  "version": "1.35.0",
+  "description": "NextAI Amaze GO! Self-Hosted TypeScript + Node.js Backend API, Admin CMS, and Relational/OLAP Engine",
+  "main": "dist/server.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "seed": "node dist/seed.js"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "typescript": "^5.4.5",
+    "@types/node": "^20.12.7"
+  }
+}

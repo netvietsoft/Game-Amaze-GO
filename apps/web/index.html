@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NextAI Amaze GO! — 16-in-1 Puzzle Super-Portal</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-cohort="Style1">
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-logo">↗</div>
+      <div>
+        <strong>NextAI Amaze GO!</strong>
+        <div style="font-size:11px;color:var(--text-muted)">com.nextai.amaze v1.35.0 • 16 Game Modes • Zero Legacy Brands</div>
+      </div>
+    </div>
+    <div class="hud-pills">
+      <span class="pill">🪙 <span id="hud-coins">1,450</span></span>
+      <span class="pill" id="hud-hearts">❤❤❤</span>
+      <span class="pill" id="hud-level">Lv.1</span>
+      <span class="pill" id="hud-sync">Online</span>
+      <a class="pill" href="/cms" style="text-decoration:none;color:var(--accent)">⚙ Admin CMS</a>
+    </div>
+    <div class="cohort-switcher">
+      <button class="cohort-btn active" data-cohort="Style1">Style1 (Tactile)</button>
+      <button class="cohort-btn" data-cohort="Style2">Style2 (Dark)</button>
+      <button class="cohort-btn" data-cohort="Style3">Style3 (Minimal)</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <div class="mode-banner">
+        <h2 id="active-mode-title">#1 Classic 2D Arrows</h2>
+        <p id="active-mode-desc">Tap unblocked directional arrows to clear the board.</p>
+        <div id="active-mode-extra"></div>
+      </div>
+
+      <div class="board-wrap" id="game-board-stage"></div>
+
+      <div class="booster-bar">
+        <button class="booster-btn" id="btn-booster-hint">💡 Hint Solver (_hintSolver)</button>
+        <button class="booster-btn" id="btn-booster-thunder">⚡ Thunder Prop (-3 Tiles)</button>
+        <button class="booster-btn secondary" id="btn-reset-level">↺ Reset Board</button>
+        <button class="booster-btn secondary" id="btn-next-level">⏭ Skip / Next Level</button>
+        <button class="booster-btn secondary" id="btn-reward-ad">🎬 Watch Test Rewarded Ad (+50)</button>
+        <button class="booster-btn secondary" id="btn-inter-ad">📺 Test InterPreNotice (+50)</button>
+      </div>
+
+      <div class="admob-banner">
+        Google AdMob Official Test Banner: <strong>ca-app-pub-3940256099942544/6300978111</strong> (App ID: ca-app-pub-3940256099942544~3347511713)
+      </div>
+    </section>
+
+    <section class="panel">
+      <h3 style="margin-bottom:10px">🎮 All 16 Playable Game Modes (Portal + Standalone Links)</h3>
+      <div class="modes-grid" id="modes-catalog-grid"></div>
+
+      <h3 style="margin:20px 0 8px">🛒 NextAI Store (com.nextai.amaze.* SKUs)</h3>
+      <div class="sku-grid" id="shop-sku-grid"></div>
+    </section>
+  </main>
+
+  <div id="nextai-toast" class="toast"></div>
+  <script src="./engine-data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

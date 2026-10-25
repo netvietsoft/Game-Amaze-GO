@@ -1,0 +1,8 @@
+# .clinerules — ADAPTER RULES FOR CLINE / ROO CODE
+Refer strictly to canonical project governance:
+- AGENTS.md
+- Docs/rules.md
+- PROJECT_ERROR.md
+- ACQUIREMENTS.md
+- Docs/Architecture/overview.md
+- .ai/state.json & .ai/locks.json

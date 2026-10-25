@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NextAI Amaze GO! — Admin CMS & OLAP Analytics Center</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: #0F172A; color: #F8FAFC; padding: 24px; }
+    header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 18px; border-bottom: 1px solid #334155; margin-bottom: 24px; }
+    .badge { background: #00F5D4; color: #0F172A; padding: 4px 12px; border-radius: 99px; font-weight: 800; font-size: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; margin-bottom: 24px; }
+    .card { background: #1E293B; border: 1px solid #334155; border-radius: 14px; padding: 18px; }
+    .card h3 { color: #00F5D4; margin-bottom: 12px; font-size: 16px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #334155; }
+    th { color: #94A3B8; }
+    code { font-family: monospace; color: #38BDF8; }
+    a.btn { background: #FF8C00; color: #111; text-decoration: none; padding: 8px 14px; border-radius: 8px; font-weight: 800; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>NextAI Amaze GO! — Internal Admin CMS & OLAP Dashboard</h1>
+      <p style="color:#94A3B8;font-size:13px">Package: <code>com.nextai.amaze</code> • Version 1.35.0 (Build 77) • 100% Self-Hosted NextAI API</p>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center">
+      <span class="badge" id="cms-port-badge">Port: ...</span>
+      <a class="btn" href="/">🎮 Launch 16-in-1 Web Portal</a>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <h3>📊 A/B Cohort Retention & LTV (ClickHouse OLAP)</h3>
+      <table id="tbl-cohorts">
+        <thead><tr><th>Cohort</th><th>Players</th><th>D1 Ret%</th><th>D7 Ret%</th><th>Avg IQ</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>🎯 Level Funnel by Game Mode (OLAP Query #1)</h3>
+      <table id="tbl-funnel">
+        <thead><tr><th>Mode</th><th>Starts</th><th>Wins</th><th>Win Rate</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>📺 Official Google AdMob Test Units (100% Sanitized)</h3>
+      <table id="tbl-ads">
+        <thead><tr><th>Format</th><th>Official Google Test Ad Unit ID</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>👥 Seeded & Live Synced Players (PostgreSQL)</h3>
+      <table id="tbl-players">
+        <thead><tr><th>Player ID</th><th>Cohort</th><th>Level</th><th>Coins</th><th>IQ</th><th>Rank</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>🛒 NextAI IAP SKU Catalog (com.nextai.amaze.*)</h3>
+      <table id="tbl-iap">
+        <thead><tr><th>SKU</th><th>Title</th><th>Price</th><th>Coins</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    async function loadCms() {
+      const health = await fetch('/api/v1/health').then(r => r.json());
+      document.getElementById('cms-port-badge').textContent = 'Active Port: ' + health.port;
+
+      const olap = await fetch('/api/v1/analytics/olap').then(r => r.json());
+      document.querySelector('#tbl-cohorts tbody').innerHTML = olap.report.cohortComparison.map(c =>
+        '<tr><td>' + c.cohort + '</td><td>' + c.players + '</td><td>' + c.d1RetentionPct + '%</td><td>' + c.d7RetentionPct + '%</td><td>' + c.avgIq + '</td></tr>'
+      ).join('');
+      document.querySelector('#tbl-funnel tbody').innerHTML = olap.report.levelFunnelTopModes.map(m =>
+        '<tr><td><code>' + m.mode + '</code></td><td>' + m.starts + '</td><td>' + m.wins + '</td><td>' + m.winRatePct + '%</td></tr>'
+      ).join('');
+      document.querySelector('#tbl-ads tbody').innerHTML = olap.report.adMobTestMetrics.map(a =>
+        '<tr><td>' + a.unitType + '</td><td><code>' + a.testAdUnitId + '</code></td></tr>'
+      ).join('');
+
+      const playersData = await fetch('/api/v1/players').then(r => r.json());
+      document.querySelector('#tbl-players tbody').innerHTML = playersData.players.map(p =>
+        '<tr><td><code>' + p.playerId + '</code></td><td>' + p.abTestStyle + '</td><td>' + p.mainLevel + '</td><td>' + p.coins + '</td><td>' + p.iqScore + '</td><td>' + p.battleRank + '</td></tr>'
+      ).join('');
+
+      const iapData = await fetch('/api/v1/iap/catalog').then(r => r.json());
+      document.querySelector('#tbl-iap tbody').innerHTML = iapData.catalog.map(i =>
+        '<tr><td><code>' + i.sku + '</code></td><td>' + i.title + '</td><td>$' + i.priceUsd + '</td><td>+' + i.coins + '</td></tr>'
+      ).join('');
+    }
+    loadCms();
+  </script>
+</body>
+</html>

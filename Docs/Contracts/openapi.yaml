@@ -1,0 +1,50 @@
+openapi: 3.0.3
+info:
+  title: NextAI Amaze GO! Internal Backend & CMS API
+  version: 1.35.0
+paths:
+  /api/v1/health:
+    get:
+      summary: Server health and dynamic port info
+  /api/v1/config:
+    get:
+      summary: Remote config and feature flags (replacing Firebase RemoteConfig)
+  /api/v1/abtest:
+    get:
+      summary: A/B Test Cohort assignment (Style1, Style2, Style3)
+  /api/v1/modes:
+    get:
+      summary: Catalog of all 16 game modes and LiveOps events
+  /api/v1/levels/{mode}:
+    get:
+      summary: Extracted level JSON data for a specific mode
+  /api/v1/players:
+    get:
+      summary: List seeded and active players
+  /api/v1/players/sync:
+    post:
+      summary: Offline-first delta state synchronization
+  /api/v1/push/register:
+    post:
+      summary: Internal push token registration (replacing FCM)
+  /api/v1/events/batch:
+    post:
+      summary: Batch telemetry event ingestion (replacing Adjust/Facebook/Firebase Analytics)
+  /api/v1/analytics/olap:
+    get:
+      summary: ClickHouse/BigQuery OLAP analytics reports (Level Funnel, Cohort Retention, Ad eCPM, IQ Radar)
+  /api/v1/ads/config:
+    get:
+      summary: Official Google AdMob Test IDs configuration
+  /api/v1/iap/catalog:
+    get:
+      summary: NextAI 12-SKU IAP catalog (com.nextai.amaze.*)
+  /api/v1/iap/verify:
+    post:
+      summary: Internal receipt verification
+  /api/v1/leaderboard:
+    get:
+      summary: Global and mode leaderboards + Shark Rush 100P survival rankings
+  /api/v1/battle/match:
+    post:
+      summary: 1v1 Battle & IQ Radar matchmaking simulation

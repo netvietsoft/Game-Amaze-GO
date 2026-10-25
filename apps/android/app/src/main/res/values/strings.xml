@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Amaze GO! (NextAI)</string>
+    <string name="brand_organization">NextAI Solution / NextAI Global</string>
+    <string name="admob_test_app_id">ca-app-pub-3940256099942544~3347511713</string>
+    <string name="admob_test_banner_id">ca-app-pub-3940256099942544/6300978111</string>
+    <string name="admob_test_interstitial_id">ca-app-pub-3940256099942544/1033173712</string>
+    <string name="admob_test_rewarded_id">ca-app-pub-3940256099942544/5224354917</string>
+    <string name="admob_test_app_open_id">ca-app-pub-3940256099942544/9257395921</string>
+</resources>

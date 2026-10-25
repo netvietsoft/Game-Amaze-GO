@@ -1,0 +1,10 @@
+{
+  "id": "15-topic-chess-god",
+  "code": "topic_chess_god",
+  "number": 15,
+  "title": "Topic Events: Chess & God",
+  "package": "com.nextai.amaze.topic_chess_god",
+  "brand": "NextAI Global / NextAI Solution",
+  "admobAppId": "ca-app-pub-3940256099942544~3347511713",
+  "standalone": true
+}

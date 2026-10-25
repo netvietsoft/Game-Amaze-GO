@@ -1,0 +1,168 @@
+{
+  "players": [
+    {
+      "playerId": "USR-10001",
+      "country": "US",
+      "deviceModel": "Pixel 8 Pro",
+      "appVersion": "1.35.0",
+      "abTestStyle": "Style1",
+      "mainLevel": 142,
+      "coins": 4850,
+      "hearts": 3,
+      "stars": 410,
+      "iqScore": 138,
+      "iqRadar": {
+        "Spatial": 140,
+        "Logic": 142,
+        "Speed": 135,
+        "Memory": 132,
+        "Focus": 141
+      },
+      "battleRank": "Diamond II",
+      "noAdsPurchased": true,
+      "totalIapUsd": 14.98,
+      "updatedAt": "2026-10-25T16:00:00Z"
+    },
+    {
+      "playerId": "USR-10002",
+      "country": "JP",
+      "deviceModel": "Galaxy S24",
+      "appVersion": "1.35.0",
+      "abTestStyle": "Style2",
+      "mainLevel": 89,
+      "coins": 2310,
+      "hearts": 3,
+      "stars": 260,
+      "iqScore": 129,
+      "iqRadar": {
+        "Spatial": 131,
+        "Logic": 130,
+        "Speed": 128,
+        "Memory": 125,
+        "Focus": 131
+      },
+      "battleRank": "Platinum I",
+      "noAdsPurchased": false,
+      "totalIapUsd": 2.99,
+      "updatedAt": "2026-10-25T16:00:00Z"
+    },
+    {
+      "playerId": "USR-10003",
+      "country": "VN",
+      "deviceModel": "Samsung SM-A505F",
+      "appVersion": "1.35.0",
+      "abTestStyle": "Style1",
+      "mainLevel": 215,
+      "coins": 9420,
+      "hearts": 3,
+      "stars": 640,
+      "iqScore": 146,
+      "iqRadar": {
+        "Spatial": 148,
+        "Logic": 150,
+        "Speed": 144,
+        "Memory": 142,
+        "Focus": 146
+      },
+      "battleRank": "Grandmaster",
+      "noAdsPurchased": true,
+      "totalIapUsd": 29.95,
+      "updatedAt": "2026-10-25T16:00:00Z"
+    },
+    {
+      "playerId": "USR-10004",
+      "country": "DE",
+      "deviceModel": "Xiaomi 14",
+      "appVersion": "1.35.0",
+      "abTestStyle": "Style3",
+      "mainLevel": 64,
+      "coins": 1540,
+      "hearts": 2,
+      "stars": 185,
+      "iqScore": 122,
+      "iqRadar": {
+        "Spatial": 120,
+        "Logic": 126,
+        "Speed": 119,
+        "Memory": 121,
+        "Focus": 124
+      },
+      "battleRank": "Gold III",
+      "noAdsPurchased": false,
+      "totalIapUsd": 0,
+      "updatedAt": "2026-10-25T16:00:00Z"
+    },
+    {
+      "playerId": "USR-10005",
+      "country": "KR",
+      "deviceModel": "Galaxy Z Flip5",
+      "appVersion": "1.35.0",
+      "abTestStyle": "Style2",
+      "mainLevel": 178,
+      "coins": 6120,
+      "hearts": 3,
+      "stars": 520,
+      "iqScore": 141,
+      "iqRadar": {
+        "Spatial": 143,
+        "Logic": 140,
+        "Speed": 142,
+        "Memory": 138,
+        "Focus": 142
+      },
+      "battleRank": "Master I",
+      "noAdsPurchased": true,
+      "totalIapUsd": 19.97,
+      "updatedAt": "2026-10-25T16:00:00Z"
+    },
+    {
+      "playerId": "USR-NEXTAI-LOCAL",
+      "country": "VN",
+      "deviceModel": "NextAI Dev Client",
+      "appVersion": "1.35.0",
+      "abTestStyle": "Style1",
+      "mainLevel": 12,
+      "coins": 1450,
+      "hearts": 3,
+      "stars": 36,
+      "iqScore": 132,
+      "iqRadar": {
+        "Spatial": 128,
+        "Logic": 134,
+        "Speed": 122,
+        "Memory": 119,
+        "Focus": 136
+      },
+      "battleRank": "Gold I",
+      "noAdsPurchased": false,
+      "totalIapUsd": 0,
+      "updatedAt": "2026-10-25T16:00:00Z"
+    },
+    {
+      "playerId": "USR-E2E-TEST",
+      "country": "VN",
+      "deviceModel": "NextAI Client",
+      "appVersion": "1.35.0",
+      "abTestStyle": "Style2",
+      "mainLevel": 15,
+      "coins": 2500,
+      "hearts": 3,
+      "stars": 45,
+      "iqScore": 130,
+      "iqRadar": {
+        "Spatial": 128,
+        "Logic": 134,
+        "Speed": 122,
+        "Memory": 119,
+        "Focus": 136
+      },
+      "battleRank": "Gold I",
+      "noAdsPurchased": false,
+      "totalIapUsd": 0,
+      "updatedAt": "2026-10-25T09:50:09.675Z"
+    }
+  ],
+  "events": [],
+  "transactions": [],
+  "pushTokens": []
+}

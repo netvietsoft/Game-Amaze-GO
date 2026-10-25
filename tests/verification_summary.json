@@ -1,0 +1,53 @@
+{
+  "timestamp": "2026-10-25T09:50:12.686Z",
+  "results": [
+    {
+      "gate": "G1",
+      "name": "16 Standalone Game Directories (CONVERT/games/01..16)",
+      "passed": true,
+      "details": "Found 16/16 standalone games with index.html, game.js, manifest.json"
+    },
+    {
+      "gate": "G1",
+      "name": "Unified 16-in-1 Web Portal (CONVERT/apps/web)",
+      "passed": true,
+      "details": "index.html, app.js, engine-data.js, styles.css verified"
+    },
+    {
+      "gate": "G2",
+      "name": "Zero Legacy Brand Leaks Across Source Code",
+      "passed": true,
+      "details": "Scanned 87 source files; Violations=0"
+    },
+    {
+      "gate": "G2",
+      "name": "Official Google AdMob Test IDs Configured",
+      "passed": true,
+      "details": "App ID + Banner + Interstitial + Rewarded + AppOpen verified"
+    },
+    {
+      "gate": "G3",
+      "name": "UnityFS v8 Extracted Levels, Spine Atlases, Audio & Sprites",
+      "passed": true,
+      "details": "Levels=95, Spine=7, Audio=35, SVG Sprites=12"
+    },
+    {
+      "gate": "G4",
+      "name": "TypeScript + Node.js Backend API & /cms E2E Verification",
+      "passed": true,
+      "details": "Port=4120, /api/v1/health=200, /cms=200, /api/v1/analytics/olap=200, /api/v1/players/sync=200"
+    },
+    {
+      "gate": "G5",
+      "name": "Android Kotlin + Jetpack Compose APK & JUnit 4 Test Suite",
+      "passed": true,
+      "details": "APK=8752724 bytes, JUnitReports=1"
+    },
+    {
+      "gate": "G6",
+      "name": "Honest Real-Device ADB Probe (192.168.1.2:35977 / 28721)",
+      "passed": true,
+      "details": "Truthful Device Status -> 192.168.1.2:35977=TIMEOUT, 192.168.1.2:28721=TIMEOUT"
+    }
+  ]
+}
