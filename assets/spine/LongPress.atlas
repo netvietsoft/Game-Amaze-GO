@@ -1,0 +1,16 @@
+LongPress.png
+size:700,196
+filter:Linear,Linear
+pma:true
+guide_hand
+bounds:2,2,172,190
+offsets:0,0,173,190
+guide_hand_01
+bounds:176,2,172,190
+offsets:0,0,173,190
+guide_hand_green
+bounds:350,2,172,190
+offsets:0,0,173,190
+guide_hand_yellow
+bounds:524,2,172,190
+offsets:0,0,173,190

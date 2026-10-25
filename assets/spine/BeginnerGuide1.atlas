@@ -1,0 +1,17 @@
+BeginnerGuide1.png
+size:102,154
+filter:Linear,Linear
+pma:true
+scale:0.5
+Line_yellow
+bounds:42,3,21,58
+offsets:1,19,22,77
+rotate:90
+a1
+bounds:2,2,38,63
+a2
+bounds:42,26,48,39
+a3
+bounds:2,67,85,98
+offsets:1,0,86,98
+rotate:90

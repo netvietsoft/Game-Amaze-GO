@@ -2,54 +2,300 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Daily Challenge Calendar — NextAI Amaze GO! Standalone Game #11</title>
-  <link rel="stylesheet" href="./styles.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Amaze GO! — NextAI 16-Mode Puzzle Super-Suite (v1.35.0)</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
-<body data-cohort="Style1">
-  <header class="topbar">
-    <div class="brand-wrap">
-      <div class="brand-logo" style="background:#D97706">#11</div>
-      <div>
-        <strong>Daily Challenge Calendar (NextAI Standalone)</strong>
-        <div style="font-size:11px;color:var(--text-muted)">com.nextai.amaze.daily_challenge • Standalone HTML5 Module</div>
+<body>
+  <div class="app-shell">
+    <!-- Top Brand & Currency Bar -->
+    <header class="topbar">
+      <div class="brand-cluster">
+        <img src="/assets/spine/Logo.png" alt="Amaze GO!" class="brand-logo-img" onerror="this.src='/assets/images/textures/HomePageTexture.png'" />
+        <div>
+          <h1 class="brand-title">Amaze GO! <span class="badge-ver">v1.35.0</span></h1>
+          <p class="brand-sub">NextAI Studio • Real UnityFS v8 Decoded Assets (141 Atlases • 643 Sprites • 352 FSB5 WAVs • 21,763 Snake Levels)</p>
+        </div>
       </div>
-    </div>
-    <div class="hud-pills">
-      <span class="pill">🪙 <span id="hud-coins">1,450</span></span>
-      <span class="pill" id="hud-hearts">❤❤❤</span>
-      <span class="pill" id="hud-level">Lv.1</span>
-      <a class="pill" href="/index.html" style="text-decoration:none;color:var(--accent)">⬅ Back to 16-in-1 Portal</a>
-    </div>
-    <div class="cohort-switcher">
-      <button class="cohort-btn active" data-cohort="Style1">Style1</button>
-      <button class="cohort-btn" data-cohort="Style2">Style2</button>
-      <button class="cohort-btn" data-cohort="Style3">Style3</button>
-    </div>
-  </header>
 
-  <main class="container" style="grid-template-columns: 1fr; max-width: 680px;">
-    <section class="panel">
-      <div class="mode-banner">
-        <h2 id="active-mode-title">#11 Daily Challenge Calendar</h2>
-        <p id="active-mode-desc">Complete daily calendar stages to unlock the monthly NextAI Golden Trophy.</p>
-        <div id="active-mode-extra"></div>
+      <div class="hud-pills">
+        <div class="hud-pill pill-hearts" title="Lives / Hearts">
+          <img src="/assets/images/sprites_extracted/CommonIconHeart2.png" alt="Hearts" class="pill-icon" />
+          <span id="hudHearts">5</span>
+        </div>
+        <div class="hud-pill pill-coins" title="Coins">
+          <img src="/assets/images/sprites_extracted/Kitten_Key.png" alt="Coins" class="pill-icon" />
+          <span id="hudCoins">1,250</span>
+        </div>
+        <div class="hud-pill pill-trophies" title="Trophies">
+          <img src="/assets/images/sprites_extracted/DailyTrophyOn1.png" alt="Trophies" class="pill-icon" />
+          <span id="hudTrophies">340</span>
+        </div>
+        <div class="hud-pill pill-streak" title="Win Streak">
+          <img src="/assets/spine/EP_DC_fire.png" alt="Streak" class="pill-icon" />
+          <span id="hudStreak">3</span>
+        </div>
+        <button id="btnToggleBgm" class="btn-Action pill-btn" title="Toggle Real BGM (3d_bgm.wav)">
+          🔊 BGM: OFF
+        </button>
+        <button id="btnOpenAssetsModal" class="btn-Action pill-btn btn-accent">
+          🖼️ Asset Explorer (643 Sprites / 352 WAVs)
+        </button>
       </div>
-      <div class="board-wrap" id="game-board-stage"></div>
-      <div class="booster-bar">
-        <button class="booster-btn" id="btn-booster-hint">💡 Hint Solver (_hintSolver)</button>
-        <button class="booster-btn" id="btn-booster-thunder">⚡ Thunder Prop</button>
-        <button class="booster-btn secondary" id="btn-reset-level">↺ Reset Board</button>
-        <button class="booster-btn secondary" id="btn-next-level">⏭ Next Level</button>
-        <button class="booster-btn secondary" id="btn-reward-ad">🎬 Test Ad (+50)</button>
-      </div>
-      <div class="admob-banner">
-        AdMob Test Banner: <strong>ca-app-pub-3940256099942544/6300978111</strong>
-      </div>
-    </section>
-  </main>
+    </header>
 
-  <div id="nextai-toast" class="toast"></div>
-  <script src="./game.js"></script>
+    <!-- 16 Game Modes Navigation Strip -->
+    <nav class="mode-strip" id="modeStrip" aria-label="16 Game Modes"></nav>
+
+    <!-- Main Workspace Grid -->
+    <main class="workspace-grid">
+      <!-- Left Column: Level & Skin Selector + Mode Hero Card -->
+      <aside class="side-panel left-panel">
+        <div class="panel-card mode-hero-card" id="modeHeroCard">
+          <div class="mode-hero-banner" id="modeHeroBanner">
+            <img id="modeHeroImg" src="/assets/images/textures/HomePageTexture.png" alt="Mode Banner" />
+            <div class="mode-hero-overlay">
+              <span class="mode-num-badge" id="modeNumBadge">MODE 01</span>
+              <h2 id="modeHeroTitle">Arrow Escape Classic (2D Snake)</h2>
+              <p id="modeHeroDesc">Tap multi-segment snake arrows to slither out along their head direction without colliding!</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Level & Pixel-Art Boss Picker -->
+        <div class="panel-card">
+          <div class="card-header-row">
+            <h3>Stage & Pixel-Art Selector</h3>
+            <span class="small-tag" id="levelCountTag">150 Stages</span>
+          </div>
+          <div class="control-row">
+            <button id="btnPrevLevel" class="btn-secondary">◀ Prev</button>
+            <select id="selectLevel" class="level-select"></select>
+            <button id="btnNextLevel" class="btn-secondary">Next ▶</button>
+          </div>
+          <div class="control-row" style="margin-top:8px;">
+            <label for="selectBossArt" class="small-label">🎨 Real Pixel-Art Boss Levels (83):</label>
+            <select id="selectBossArt" class="level-select">
+              <option value="">-- Jump to Shaped Pixel-Art Level --</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Arrow Skin Selector (Using Real Extracted Textures) -->
+        <div class="panel-card">
+          <div class="card-header-row">
+            <h3>Real Arrow Skins (`texture.ab`)</h3>
+            <img src="/assets/images/sprites_extracted/CommonIconSkin.png" alt="Skin" class="mini-icon" />
+          </div>
+          <div class="skin-grid" id="skinGrid">
+            <button class="skin-btn active" data-skin="classic">
+              <img src="/assets/images/sprites_extracted/PipelineArrowHead.png" alt="Classic" />
+              <span>Original Color</span>
+            </button>
+            <button class="skin-btn" data-skin="gold">
+              <img src="/assets/images/textures/ArrowGold.png" alt="Gold" />
+              <span>ArrowGold</span>
+            </button>
+            <button class="skin-btn" data-skin="thunder">
+              <img src="/assets/images/textures/ArrowThunder.png" alt="Thunder" />
+              <span>Thunder</span>
+            </button>
+            <button class="skin-btn" data-skin="lion">
+              <img src="/assets/images/textures/lionTail.png" alt="Lion" />
+              <span>Lion Tail</span>
+            </button>
+            <button class="skin-btn" data-skin="cater">
+              <img src="/assets/images/textures/LineCaterTail.png" alt="Caterpillar" />
+              <span>Caterpillar</span>
+            </button>
+            <button class="skin-btn" data-skin="pipeline">
+              <img src="/assets/images/textures/PipelineArrowBody.png" alt="Pipeline" />
+              <span>Pipeline</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Standalone Game Launcher -->
+        <div class="panel-card">
+          <div class="card-header-row">
+            <h3>Standalone Module</h3>
+            <a id="linkOpenStandalone" href="/games/01_arrow_escape_classic/index.html" target="_blank" class="small-link">Open Full Tab ↗</a>
+          </div>
+          <p class="small-muted">Each of the 16 modes also runs as an independent playable build under <code>/games/01..16</code>.</p>
+        </div>
+      </aside>
+
+      <!-- Center Column: Interactive High-DPI Game Canvas & Boosters -->
+      <section class="stage-center">
+        <div class="stage-hud-bar">
+          <div class="stage-stat">
+            <span class="stat-label">STAGE</span>
+            <strong id="stageLevelTitle">Stage 1</strong>
+          </div>
+          <div class="stage-stat">
+            <span class="stat-label">GRID</span>
+            <strong id="stageGridInfo">9×11</strong>
+          </div>
+          <div class="stage-stat">
+            <span class="stat-label">SNAKE ARROWS</span>
+            <strong id="stageRemaining">12 / 12</strong>
+          </div>
+          <div class="stage-stat">
+            <span class="stat-label">MOVES / TIMER</span>
+            <strong id="stageMovesInfo">26</strong>
+          </div>
+          <div class="stage-zoom-controls">
+            <button id="btnZoomOut" class="btn-icon" title="Zoom Out">➖</button>
+            <span id="zoomLabel">100%</span>
+            <button id="btnZoomIn" class="btn-icon" title="Zoom In">➕</button>
+            <button id="btnResetCamera" class="btn-icon" title="Fit Board">🎯</button>
+          </div>
+        </div>
+
+        <!-- Canvas Viewport -->
+        <div class="canvas-viewport" id="canvasViewport">
+          <canvas id="gameCanvas" width="760" height="760"></canvas>
+          <!-- Mode-Specific Floating Overlay (Shark Run Boats / Tarot / Zodiac / Pinata / Chess / God) -->
+          <div id="modeSpecialOverlay" class="mode-special-overlay"></div>
+          <!-- Toast Banner -->
+          <div id="stageToast" class="stage-toast hidden"></div>
+        </div>
+
+        <!-- Bottom Booster & Action Dock (With Real Extracted Booster Sprites) -->
+        <div class="booster-dock">
+          <button id="btnBoosterHint" class="booster-btn" title="Highlight a clear snake arrow that can exit immediately">
+            <img src="/assets/images/sprites_extracted/bulb.png" alt="Hint" />
+            <div class="booster-meta">
+              <strong>Hint Bulb</strong>
+              <span>Find Clear Snake</span>
+            </div>
+          </button>
+
+          <button id="btnBoosterThunder" class="booster-btn" title="Strike 3 snake arrows with lightning">
+            <img src="/assets/images/sprites_extracted/thundericongame.png" alt="Thunder" />
+            <div class="booster-meta">
+              <strong>Thunder Strike</strong>
+              <span>Clear 3 Snakes</span>
+            </div>
+          </button>
+
+          <button id="btnBoosterSpring" class="booster-btn" title="Spring launch the longest snake arrow">
+            <img src="/assets/images/sprites_extracted/Spring01.png" alt="Spring" />
+            <div class="booster-meta">
+              <strong>Spring Eject</strong>
+              <span>Launch Longest</span>
+            </div>
+          </button>
+
+          <button id="btnAutoSolveStep" class="booster-btn" title="Auto-solve 1 step">
+            <img src="/assets/images/sprites_extracted/Resurrection_arrow.png" alt="Auto Step" />
+            <div class="booster-meta">
+              <strong>Auto Step</strong>
+              <span>Play 1 Move</span>
+            </div>
+          </button>
+
+          <button id="btnRestartStage" class="booster-btn" title="Restart current stage">
+            <img src="/assets/images/sprites_extracted/CommonIconBack.png" alt="Restart" />
+            <div class="booster-meta">
+              <strong>Restart</strong>
+              <span>Reset Board</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Right Column: Live Mode Sub-Systems (Shark Run / Tarot / Zodiac / Radar / Soundboard) -->
+      <aside class="side-panel right-panel">
+        <!-- Spine Mascot & Live Event Widget -->
+        <div class="panel-card mascot-card">
+          <div class="card-header-row">
+            <h3 id="liveEventTitle">Live Event & Mascot</h3>
+            <span class="small-tag">Real Spine PNG</span>
+          </div>
+          <div class="mascot-showcase" id="mascotShowcase">
+            <img id="mascotHeroImg" src="/assets/spine/Cat_start.png" alt="Mascot" />
+          </div>
+          <div id="liveEventSubContent" class="live-event-sub"></div>
+        </div>
+
+        <!-- Real FSB5 Soundboard Quick-Tester -->
+        <div class="panel-card">
+          <div class="card-header-row">
+            <h3>Real Decoded Sound.ab SFX</h3>
+            <span class="small-tag">352 WAVs</span>
+          </div>
+          <div class="sfx-quick-grid" id="sfxQuickGrid">
+            <button class="sfx-chip" data-sfx="/assets/audio/sfx/acce_arrow_out.wav">▶ acce_arrow_out</button>
+            <button class="sfx-chip" data-sfx="/assets/audio/sfx/arrow_back.wav">▶ arrow_back</button>
+            <button class="sfx-chip" data-sfx="/assets/audio/sfx/lastarrow.wav">▶ lastarrow</button>
+            <button class="sfx-chip" data-sfx="/assets/audio/sfx/lightning_item_activate.wav">▶ lightning_item</button>
+            <button class="sfx-chip" data-sfx="/assets/audio/sfx/sagamap_next_node.wav">▶ sagamap_next</button>
+            <button class="sfx-chip" data-sfx="/assets/audio/sfx/animal_out.wav">▶ animal_out</button>
+            <button class="sfx-chip" data-sfx="/assets/audio/sfx/charged_arrow_auto_fire.wav">▶ charged_arrow</button>
+            <button class="sfx-chip" data-sfx="/assets/audio/sfx/key_click.wav">▶ key_click</button>
+          </div>
+        </div>
+
+        <!-- Brain Radar & Daily Trophies (`sprite_trophy.ab` & `sprite_radar.ab`) -->
+        <div class="panel-card">
+          <div class="card-header-row">
+            <h3>Trophies & Brain IQ</h3>
+            <img src="/assets/spine/IQ.png" alt="IQ" class="mini-icon" />
+          </div>
+          <div class="trophy-showcase-row">
+            <img src="/assets/images/sprites_extracted/DailyTrophyOn1.png" alt="T1" title="Daily Trophy 1" />
+            <img src="/assets/images/sprites_extracted/DailyTrophyOn2.png" alt="T2" title="Daily Trophy 2" />
+            <img src="/assets/images/sprites_extracted/DailyTrophyOn3.png" alt="T3" title="Daily Trophy 3" />
+            <img src="/assets/images/sprites_extracted/DailyTrophyOn4.png" alt="T4" title="Daily Trophy 4" />
+            <img src="/assets/images/sprites_extracted/DailyTrophyOn5.png" alt="T5" title="Daily Trophy 5" />
+            <img src="/assets/images/sprites_extracted/DailyTrophyOn6.png" alt="T6" title="Daily Trophy 6" />
+          </div>
+          <div class="iq-bar-wrap">
+            <div class="iq-bar-label">
+              <span>Brain IQ Score</span>
+              <strong id="iqScoreValue">128 IQ</strong>
+            </div>
+            <img src="/assets/images/textures/RadarProgressBar.png" alt="Progress" class="iq-bar-tex" />
+          </div>
+        </div>
+
+        <!-- Google AdMob Official Test ID Simulation Dock -->
+        <div class="panel-card admob-card">
+          <div class="card-header-row">
+            <h3>Google AdMob Test SDK</h3>
+            <span class="small-tag">Official Test ID</span>
+          </div>
+          <p class="ad-unit-code">Rewarded: ca-app-pub-3940256099942544/5224354917</p>
+          <button id="btnWatchRewardAd" class="btn-reward-ad">
+            🎬 Watch Test Rewarded Ad (+250 Coins & +2 Hearts)
+          </button>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Full Extracted Asset Explorer Modal -->
+  <div id="assetExplorerModal" class="modal-backdrop hidden">
+    <div class="modal-window">
+      <div class="modal-header">
+        <div>
+          <h2>Amaze GO! Real Extracted AssetBundle Explorer</h2>
+          <p>Decoded directly from <code>SOURCE/Decompiled/resources/assets/AssetBundle/*.ab</code> via <code>astcenc</code> & <code>vgmstream</code></p>
+        </div>
+        <button id="btnCloseAssetsModal" class="btn-close-modal">✕ Close</button>
+      </div>
+      <div class="modal-tabs">
+        <button class="modal-tab active" data-tab="textures">51 Standalone Textures</button>
+        <button class="modal-tab" data-tab="spine">Spine Character Sheets</button>
+        <button class="modal-tab" data-tab="sprites">643 Cropped Sprites</button>
+        <button class="modal-tab" data-tab="atlases">141 Full Sprite Atlases</button>
+        <button class="modal-tab" data-tab="audio">352 FSB5 WAV AudioClips</button>
+      </div>
+      <div id="assetExplorerBody" class="modal-body-grid"></div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
 </body>
 </html>

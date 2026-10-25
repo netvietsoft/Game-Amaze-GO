@@ -1,0 +1,10 @@
+Badge.png
+size:256,512
+filter:Linear,Linear
+pma:true
+1
+bounds:2,82,230,234
+offsets:4,4,238,238
+2
+bounds:2,2,78,107
+rotate:90

@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-10-25T09:50:12.686Z",
+  "timestamp": "2026-10-25T10:41:41.584Z",
   "results": [
     {
       "gate": "G1",
@@ -17,7 +17,7 @@
       "gate": "G2",
       "name": "Zero Legacy Brand Leaks Across Source Code",
       "passed": true,
-      "details": "Scanned 87 source files; Violations=0"
+      "details": "Scanned 103 source files; Violations=0"
     },
     {
       "gate": "G2",
@@ -27,9 +27,9 @@
     },
     {
       "gate": "G3",
-      "name": "UnityFS v8 Extracted Levels, Spine Atlases, Audio & Sprites",
+      "name": "UnityFS v8 Extracted Levels, ASTC Textures, Spine PNGs, Atlases, Cropped Sprites & FSB5 Audio",
       "passed": true,
-      "details": "Levels=95, Spine=7, Audio=35, SVG Sprites=12"
+      "details": "Levels=578, Textures=51, Atlases=141, CroppedSprites=643, SpinePNGs=62, DecodedWAVs=352"
     },
     {
       "gate": "G4",
@@ -41,7 +41,7 @@
       "gate": "G5",
       "name": "Android Kotlin + Jetpack Compose APK & JUnit 4 Test Suite",
       "passed": true,
-      "details": "APK=8752724 bytes, JUnitReports=1"
+      "details": "APK=45772384 bytes, JUnitReports=1"
     },
     {
       "gate": "G6",

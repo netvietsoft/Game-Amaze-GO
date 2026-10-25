@@ -1,0 +1,11 @@
+Fish.png
+size:128,128
+filter:Linear,Linear
+pma:true
+scale:0.8
+eye
+bounds:2,18,26,26
+eye2
+bounds:2,2,14,14
+fish
+bounds:2,46,121,77

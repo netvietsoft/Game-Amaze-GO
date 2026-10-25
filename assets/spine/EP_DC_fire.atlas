@@ -1,0 +1,13 @@
+EP_DC_fire.png
+size:456,125
+filter:Linear,Linear
+pma:true
+a1
+bounds:255,7,108,116
+a3
+bounds:142,2,111,121
+a5
+bounds:365,34,89,89
+a7
+bounds:2,5,118,138
+rotate:90

@@ -122,13 +122,13 @@
       "appVersion": "1.35.0",
       "abTestStyle": "Style1",
       "mainLevel": 12,
-      "coins": 1450,
+      "coins": 1902,
       "hearts": 3,
       "stars": 36,
       "iqScore": 132,
       "iqRadar": {
-        "Spatial": 128,
-        "Logic": 134,
+        "Spatial": 130,
+        "Logic": 136,
         "Speed": 122,
         "Memory": 119,
         "Focus": 136
@@ -136,7 +136,7 @@
       "battleRank": "Gold I",
       "noAdsPurchased": false,
       "totalIapUsd": 0,
-      "updatedAt": "2026-10-25T16:00:00Z"
+      "updatedAt": "2026-10-25T09:57:54.785Z"
     },
     {
       "playerId": "USR-E2E-TEST",
@@ -159,7 +159,7 @@
       "battleRank": "Gold I",
       "noAdsPurchased": false,
       "totalIapUsd": 0,
-      "updatedAt": "2026-10-25T09:50:09.675Z"
+      "updatedAt": "2026-10-25T10:41:38.563Z"
     }
   ],
   "events": [],

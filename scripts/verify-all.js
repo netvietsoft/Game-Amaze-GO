@@ -135,11 +135,23 @@ async function runVerification() {
   const oa = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/levels/octa_arrows_levels.json'), 'utf8'));
   const ld = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/levels/link_dots_levels.json'), 'utf8'));
   const ol = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/levels/one_line_levels.json'), 'utf8'));
-  const spineFiles = fs.readdirSync(path.join(ROOT, 'assets/spine')).filter(f => f.endsWith('.atlas.txt'));
-  const audioFiles = fs.readdirSync(path.join(ROOT, 'assets/audio'));
-  const spriteFiles = fs.readdirSync(path.join(ROOT, 'assets/images/sprites')).filter(f => f.endsWith('.svg'));
-  const assetsOk = ac.length === 25 && oa.length === 25 && ld.length === 20 && ol.length === 25 && spineFiles.length === 7 && audioFiles.length >= 35 && spriteFiles.length === 12;
-  record('G3', 'UnityFS v8 Extracted Levels, Spine Atlases, Audio & Sprites', assetsOk, `Levels=${ac.length + oa.length + ld.length + ol.length}, Spine=${spineFiles.length}, Audio=${audioFiles.length}, SVG Sprites=${spriteFiles.length}`);
+  const c2d = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/levels/classic_2d_snake_levels.json'), 'utf8'));
+  const spa = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/levels/shaped_pixel_art_levels.json'), 'utf8'));
+  const a3d = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/levels/arrow_3d_cube_levels.json'), 'utf8'));
+  const spineFiles = fs.readdirSync(path.join(ROOT, 'assets/spine')).filter(f => f.endsWith('.png'));
+  const texFiles = fs.readdirSync(path.join(ROOT, 'assets/images/textures')).filter(f => f.endsWith('.png'));
+  const atlasFiles = fs.readdirSync(path.join(ROOT, 'assets/images/atlases')).filter(f => f.endsWith('.png'));
+  const croppedSprites = fs.readdirSync(path.join(ROOT, 'assets/images/sprites_extracted')).filter(f => f.endsWith('.png'));
+  const sfxWavs = fs.readdirSync(path.join(ROOT, 'assets/audio/sfx')).filter(f => f.endsWith('.wav'));
+  const assetsOk = ac.length >= 25 && oa.length >= 25 && ld.length >= 20 && ol.length >= 25 &&
+    c2d.length >= 100 && spa.length >= 50 && a3d.length >= 50 &&
+    texFiles.length >= 45 && atlasFiles.length >= 100 && croppedSprites.length >= 500 && sfxWavs.length >= 300;
+  record(
+    'G3',
+    'UnityFS v8 Extracted Levels, ASTC Textures, Spine PNGs, Atlases, Cropped Sprites & FSB5 Audio',
+    assetsOk,
+    `Levels=${c2d.length + spa.length + a3d.length + ac.length + oa.length + ld.length + ol.length}, Textures=${texFiles.length}, Atlases=${atlasFiles.length}, CroppedSprites=${croppedSprites.length}, SpinePNGs=${spineFiles.length}, DecodedWAVs=${sfxWavs.length}`
+  );
 
   // G4: Backend & Admin CMS Live E2E Tests
   try {

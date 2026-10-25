@@ -1,0 +1,10 @@
+taluopai.png
+size:256,1024
+filter:Linear,Linear
+pma:true
+flower_L
+bounds:2,2,212,312
+offsets:11,70,300,382
+flower_R
+bounds:2,316,216,319
+offsets:85,75,301,394

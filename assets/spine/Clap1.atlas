@@ -1,0 +1,13 @@
+Clap1.png
+size:256,512
+filter:Linear,Linear
+pma:true
+point
+bounds:2,239,16,16
+offsets:1,1,18,18
+手_上
+bounds:20,141,114,140
+rotate:90
+手_下
+bounds:2,2,137,142
+rotate:90

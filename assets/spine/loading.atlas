@@ -1,0 +1,13 @@
+loading.png
+size:86,102
+filter:Linear,Linear
+pma:true
+et_circle_36_1
+bounds:2,34,66,66
+offsets:1,1,68,68
+loading_arrow
+bounds:2,2,30,30
+offsets:1,1,32,32
+loading_arrow_1
+bounds:70,18,82,14
+rotate:90
