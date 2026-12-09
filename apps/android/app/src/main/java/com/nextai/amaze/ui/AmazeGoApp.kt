@@ -93,7 +93,7 @@ fun AmazeGoApp(
                     ) {
                         Column {
                             Text(
-                                text = "NextAI Amaze GO!",
+                                text = "Amaze GO",
                                 color = cohort.textMain,
                                 fontSize = 18.sp,
                                 fontWeight = FontWeight.Black
@@ -374,6 +374,7 @@ private fun FullRealAssetWebViewScreen() {
                             extPath.endsWith(".js") -> "application/javascript"
                             extPath.endsWith(".css") -> "text/css"
                             extPath.endsWith(".json") -> "application/json"
+                            extPath.endsWith(".xml") -> "application/xml"
                             extPath.endsWith(".png") -> "image/png"
                             extPath.endsWith(".svg") -> "image/svg+xml"
                             extPath.endsWith(".wav") -> "audio/wav"
