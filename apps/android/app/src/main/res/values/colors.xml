@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Amaze GO! (com.nextai.amaze v1.35.0) Authentic Prefab Color Palette -->
+    <color name="home_style3_bg">#FCECD5</color>
+    <color name="home_style3_arrow_flow">#F1E3CD</color>
+    <color name="home_style3_header_text">#5A3418</color>
+    <color name="home_style3_setting_shadow">#EF8A31</color>
+    <color name="home_style3_setting_bg">#FEF9ED</color>
+    <color name="home_style3_setting_expand">#F3D6B6</color>
+    <color name="home_style3_setting_icon">#C6894E</color>
+    <color name="home_style3_streak_shadow">#EF8A31</color>
+    <color name="home_style3_streak_bg">#C6894E</color>
+    <color name="home_style3_streak_crown">#FFC133</color>
+
+    <color name="home_card_dc_btn_bg">#FFE5CE</color>
+    <color name="home_card_event_btn_bg">#4C5941</color>
+    <color name="home_card_shark_btn_bg">#EDFAFD</color>
+    <color name="home_card_clash_btn_bg">#E1DEF9</color>
+    <color name="home_card_octa_btn_bg">#2A6AA1</color>
+
+    <color name="home_goal_track_bg">#F2D0B0</color>
+    <color name="home_goal_node_outer">#EFDCC5</color>
+    <color name="home_goal_node_inner">#C07937</color>
+    <color name="home_goal_node_active">#DF8E46</color>
+    <color name="home_goal_node_tarot">#9E54CD</color>
+
+    <color name="home_play_btn_blue">#1D5CDC</color>
+    <color name="home_play_btn_warm">#BF7737</color>
+    <color name="home_onelife_btn_purple">#8A3BF5</color>
+    <color name="home_onelife_btn_crimson">#A73332</color>
+
+    <color name="game_bg_classic_light">#F5F6FA</color>
+    <color name="game_bg_style3_cream">#FCECD5</color>
+    <color name="game_bg_style3_mint">#CCF1DF</color>
+    <color name="game_bg_style3_dark">#232C3A</color>
+    <color name="game_top_icon_slate">#545962</color>
+    <color name="game_top_skin_blue">#2A61D8</color>
+    <color name="game_heart_style3_cyan">#4EAAF0</color>
+    <color name="game_heart_classic_red">#E46539</color>
+    <color name="game_prop_bg_cream">#FEF9ED</color>
+    <color name="game_prop_shadow_orange">#EF8A31</color>
+
+    <color name="result_style3_top_bg">#E8FFF4</color>
+    <color name="result_style3_area_bg">#D2F2E8</color>
+    <color name="result_next_btn_purple">#6A3FCD</color>
+    <color name="result_home_btn_tan">#E2B687</color>
+
+    <color name="settings_style3_card_bg">#E8FFF4</color>
+    <color name="settings_style3_switch_on">#5BB031</color>
+    <color name="settings_style3_switch_off_home">#C6894E</color>
+</resources>

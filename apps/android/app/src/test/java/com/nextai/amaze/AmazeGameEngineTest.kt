@@ -2,6 +2,7 @@ package com.nextai.amaze
 
 import com.nextai.amaze.ads.NextAiAdManager
 import com.nextai.amaze.engine.*
+import com.nextai.amaze.network.NextAiApiClient
 import org.junit.Assert.*
 import org.junit.Test
 
@@ -71,5 +72,13 @@ class AmazeGameEngineTest {
         units.values.forEach { id ->
             assertTrue(NextAiAdManager.isOfficialGoogleTestKey(id))
         }
+    }
+
+    @Test
+    fun testGooglePlaySecurityHttpsEnforcement() {
+        assertTrue(
+            "NextAiApiClient must enforce HTTPS transport in production",
+            NextAiApiClient.baseUrl.startsWith("https://")
+        )
     }
 }

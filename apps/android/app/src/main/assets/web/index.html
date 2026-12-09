@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Amaze GO! (v1.35.0 Build 77) — 100% Original Prefab & XML Design System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-classic_cream" data-xml-config="/assets/config/ui_design_system.xml" data-xml-colors="/assets/config/colors.xml">
+  <div id="mobileViewport" class="mobile-viewport">
+    <!-- Full-screen Celebration & Confetti Canvas Overlay (ep_Ribbon_eff) -->
+    <canvas id="fxOverlayCanvas" class="fx-overlay-canvas"></canvas>
+    <!-- Red Vignette Flash on Collision (ErrorEffectView) -->
+    <div id="errorEdgeOverlay" class="error-edge-overlay"></div>
+
+    <!-- ====================================================================
+         SCREEN 1: ORIGINAL HOME SCREEN (prefab_ui_home -> HomeStyle3UI)
+         ==================================================================== -->
+    <section id="homeScreen" class="screen home-screen active" data-prefab="HomeStyle3UI">
+      <!-- Tiled Style3ArrowFlow.png + Ambient Floating ArrowFlow Canvas -->
+      <div class="home-arrow-flow-tex" data-ui-bg-sprite="home_bg_arrow_flow"></div>
+      <canvas id="homeBgCanvas" class="home-bg-canvas"></canvas>
+
+      <!-- Top Bar: Settings, Trophy, XML Studio & Currency Pills (Style3CircleBtn + Style3EnergageBg) -->
+      <header class="home-top-bar">
+        <div class="top-left-actions">
+          <button id="btnHomeSettings" class="s3-circle-btn" title="Settings (GameSettingStyle3UI)">
+            <img class="s3-circle-shadow" data-ui-sprite="top_btn_circle_shadow" data-tint="#EF8A31" src="/assets/images/sprites_extracted/Style3ShadowHeight90.png" alt="" />
+            <img class="s3-circle-bg" data-ui-sprite="top_btn_circle_bg" data-tint="#FFFBF2" src="/assets/images/sprites_extracted/Style3CircleBtn.png" alt="" />
+            <img class="s3-circle-icon" data-ui-sprite="top_btn_settings_icon" data-tint="#C6894E" src="/assets/images/sprites_extracted/Style3SettingBtnIcon.png" alt="Settings" />
+          </button>
+          <button id="btnHomeTrophy" class="s3-circle-btn" title="Daily Challenge Trophy">
+            <img class="s3-circle-shadow" data-ui-sprite="top_btn_circle_shadow" data-tint="#EF8A31" src="/assets/images/sprites_extracted/Style3ShadowHeight90.png" alt="" />
+            <img class="s3-circle-bg" data-ui-sprite="top_btn_circle_bg" data-tint="#FFFBF2" src="/assets/images/sprites_extracted/Style3CircleBtn.png" alt="" />
+            <img class="s3-circle-icon trophy-icon" data-ui-sprite="card_daily_trophy" src="/assets/images/sprites_extracted/DailyTrophy01.png" alt="Trophy" />
+          </button>
+          <button id="btnOpenDesignerXml" class="s3-xml-studio-pill" title="Open XML & Asset Redesign Studio">
+            <img data-tint="#5A3418" src="/assets/images/sprites_extracted/CommonIconSkin.png" alt="XML" />
+            <span>XML UI</span>
+          </button>
+        </div>
+
+        <div class="top-right-currencies">
+          <!-- Win Streak Pill (Style3EnergageBg + Style3WinningstreakCrown) -->
+          <div class="s3-currency-pill" title="Win Streak">
+            <img class="s3-pill-icon" data-ui-sprite="top_streak_crown" data-tint="#FFC133" src="/assets/images/sprites_extracted/Style3WinningstreakCrown.png" alt="Streak" />
+            <span id="homeStreakText" class="s3-pill-val">3</span>
+          </div>
+          <!-- Coins Pill (Style3EnergageBg + CommonCoin + PlusIcon) -->
+          <div id="homeCoinPill" class="s3-currency-pill coin-pill" title="Coins">
+            <img class="s3-pill-icon" data-ui-sprite="top_coin_icon" src="/assets/images/sprites_extracted/CommonCoin.png" alt="Coins" />
+            <span id="homeCoinText" class="s3-pill-val">1,250</span>
+            <img class="s3-pill-add" data-ui-sprite="top_coin_add_btn" data-tint="#22B573" src="/assets/images/sprites_extracted/PlusIcon.png" alt="+" />
+          </div>
+          <!-- Lives Pill (Style3EnergageBg + Style3HeartWater) -->
+          <div class="s3-currency-pill life-pill" title="Lives">
+            <img class="s3-pill-icon" data-ui-sprite="top_heart_water" data-tint="#FF4E5E" src="/assets/images/sprites_extracted/Style3HeartWater.png" alt="Lives" />
+            <span id="homeLifeText" class="s3-pill-val">3/3</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Brand Logo (logo.png 559x167 from sprite_home tinted #5A3418) -->
+      <div class="home-logo-wrap">
+        <img id="homeBrandLogo" class="home-logo-img" data-ui-sprite="home_brand_logo" data-tint="#5A3418" src="/assets/images/sprites_extracted/logo.png" alt="Amaze GO!" />
+      </div>
+
+      <!-- Horizontal Feature Cards Row (Exact 492x640 = 1:1.3 Unity RectTransform ratio, standalone sprites) -->
+      <div class="home-cards-scroll">
+        <!-- Card 1: HomeDCCard (HomeDaiyCardWhiteUnLock.png + DailyTrophy01.png + Style3BtnSmall.png) -->
+        <article id="cardDailyChallenge" class="s3-feature-card card-daily" data-card-id="HomeDCCard">
+          <img class="s3-card-bg" data-ui-sprite="card_daily_bg" src="/assets/images/sprites_extracted/HomeDaiyCardWhiteUnLock.png" alt="" />
+          <img class="s3-card-outline" data-ui-sprite="card_frame_outline" src="/assets/images/sprites_extracted/DaliyTroyphBgoutline.png" alt="" />
+          <div class="s3-card-header">Daily</div>
+          <div class="s3-card-art-wrap">
+            <img class="s3-card-center-art" data-ui-sprite="card_daily_trophy" src="/assets/images/sprites_extracted/DailyTrophy01.png" alt="Daily Trophy" />
+          </div>
+          <div class="s3-card-sub">Oct Challenge</div>
+          <div class="s3-card-btn s3-btn-green">
+            <span>Play</span>
+          </div>
+        </article>
+
+        <!-- Card 2: HomeArrows3DCard (Card_Cube1.png + sprite_home__cube.png + Settlement_NewRecord_icon.png + CommonBtnSmall.png) -->
+        <article id="cardArrow3D" class="s3-feature-card card-cube3d" data-card-id="HomeArrows3DCard">
+          <img class="s3-card-bg" data-ui-sprite="card_cube3d_bg" src="/assets/images/sprites_extracted/Card_Cube1.png" alt="" />
+          <img class="s3-card-outline" data-ui-sprite="card_frame_outline" src="/assets/images/sprites_extracted/DaliyTroyphBgoutline.png" alt="" />
+          <img class="s3-card-new-tag" data-ui-sprite="card_new_tag" src="/assets/images/sprites_extracted/Settlement_NewRecord_icon.png" alt="NEW" />
+          <div class="s3-card-header light-text">3D Cube</div>
+          <div class="s3-card-art-wrap">
+            <img class="s3-card-center-art cube-art" data-ui-sprite="card_cube3d_icon" src="/assets/images/sprites_extracted/sprite_home__cube.png" alt="3D Cube" />
+          </div>
+          <div class="s3-card-sub light-text">100 Voxel Cubes</div>
+          <div class="s3-card-btn s3-btn-orange">
+            <span>3D Play</span>
+          </div>
+        </article>
+
+        <!-- Card 3: HomeSharkRushCard (Standalone SharkCard.png 240x314 - NO overlapping Card_Event!) -->
+        <article id="cardPixelGallery" class="s3-feature-card card-shark" data-card-id="HomeSharkRushCard">
+          <img class="s3-card-bg" data-ui-sprite="card_shark_bg" src="/assets/images/sprites_extracted/SharkCard.png" alt="Shark Rush" />
+          <img class="s3-card-outline" data-ui-sprite="card_frame_outline" src="/assets/images/sprites_extracted/DaliyTroyphBgoutline.png" alt="" />
+          <div class="s3-card-header light-text">Boss &amp; Shark</div>
+          <div class="s3-card-spacer"></div>
+          <div class="s3-card-sub light-text">83 Pixel Bosses</div>
+          <div class="s3-card-btn s3-btn-green">
+            <span>Gallery</span>
+          </div>
+        </article>
+
+        <!-- Card 4: HomeArrowClashCard (Standalone clash_entrance_bg.png 240x314) -->
+        <article id="cardArrowClash" class="s3-feature-card card-clash" data-card-id="HomeArrowClashCard">
+          <img class="s3-card-bg" data-ui-sprite="card_clash_bg" src="/assets/images/sprites_extracted/clash_entrance_bg.png" alt="Arrow Clash" />
+          <img class="s3-card-outline" data-ui-sprite="card_frame_outline" src="/assets/images/sprites_extracted/DaliyTroyphBgoutline.png" alt="" />
+          <div class="s3-card-header light-text">Arrow Clash</div>
+          <div class="s3-card-spacer"></div>
+          <div class="s3-card-sub light-text">100 Clash Stages</div>
+          <div class="s3-card-btn s3-btn-orange">
+            <span>Clash</span>
+          </div>
+        </article>
+
+        <!-- Card 5: HomeOctaCard / All 16 Modes (Standalone octa_entrance_bg.png 240x314) -->
+        <article id="cardMoreModes" class="s3-feature-card card-octa" data-card-id="HomeOctaCard">
+          <img class="s3-card-bg" data-ui-sprite="card_octa_bg" src="/assets/images/sprites_extracted/octa_entrance_bg.png" alt="16 Modes" />
+          <img class="s3-card-outline" data-ui-sprite="card_frame_outline" src="/assets/images/sprites_extracted/DaliyTroyphBgoutline.png" alt="" />
+          <div class="s3-card-header light-text">16 Modes</div>
+          <div class="s3-card-spacer"></div>
+          <div class="s3-card-sub light-text">Octa • Dots • Line</div>
+          <div class="s3-card-btn s3-btn-green">
+            <span>All 16</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Saga Level Progression Map (GoalMapItemStyle3: goal_bg.png + goal_icon_bg.png + goal_icon_fill.png + Tarot/Chess) -->
+      <div class="home-goal-map-wrap" data-prefab="GoalMapItemStyle3">
+        <div class="goal-map-header">
+          <span class="goal-map-label">SAGA PROGRESSION</span>
+          <span class="goal-map-milestone">
+            <img data-ui-sprite="goal_node_tarot_icon" src="/assets/images/sprites_extracted/icon_taluo_logo_2_s.png" alt="Tarot" />
+            Lv.5 Tarot Chest
+          </span>
+        </div>
+        <div id="homeGoalMap" class="home-goal-map">
+          <!-- Populated dynamically by renderHomeUI() with authentic goal_icon_bg.png & goal_icon_fill.png sprites -->
+        </div>
+      </div>
+
+      <!-- Stacked Full-Width Bottom Action Buttons (PlayBtn 900x148 #1D5CDC + OneLifeBtn 900x148 #8A3BF5) -->
+      <div class="home-cta-stack">
+        <!-- Main Play Button (Style3BtnCommon #1D5CDC + Style3ShadowA #123E96 + Style3WinningstreakBtn) -->
+        <button id="btnMainPlay" class="s3-wide-btn s3-play-btn">
+          <div class="s3-wide-btn-body">
+            <img class="s3-wide-btn-eff" data-ui-sprite="btn_main_play_eff" src="/assets/images/sprites_extracted/Style3BtnEff.png" alt="" />
+            <div class="s3-play-text-col">
+              <span id="homePlayLevelLabel" class="s3-play-main-title">Level 1</span>
+              <span class="s3-play-sub-title">Classic Snake Puzzle</span>
+            </div>
+            <div class="s3-streak-tag">
+              <img data-ui-sprite="top_streak_crown" data-tint="#FFC133" src="/assets/images/sprites_extracted/Style3WinningstreakCrown.png" alt="Crown" />
+              <span id="homePlayStreakBadge">x3</span>
+            </div>
+          </div>
+        </button>
+
+        <!-- Secondary OneLife / Hardcore Boss Button (Style3BtnCommon #8A3BF5 + death_home_btn_icon.png) -->
+        <button id="btnOneLifePlay" class="s3-wide-btn s3-onelife-btn">
+          <div class="s3-wide-btn-body">
+            <img class="s3-onelife-icon" data-ui-sprite="btn_onelife_icon" src="/assets/images/sprites_extracted/death_home_btn_icon.png" alt="One Life" />
+            <div class="s3-play-text-col">
+              <span class="s3-play-main-title">Boss &amp; One Life Mode</span>
+              <span class="s3-play-sub-title">83 Shaped Bosses • 2.5x Coins</span>
+            </div>
+            <img class="s3-onelife-crown" src="/assets/images/sprites_extracted/Crown_02.png" alt="Boss" />
+          </div>
+        </button>
+      </div>
+
+      <!-- Bottom Navigation Bar (Home_btn_bar.png / Style3DialogAreaBg) -->
+      <nav class="home-bottom-nav">
+        <button class="nav-tab active" data-nav="home">
+          <img data-ui-sprite="nav_home_icon" data-tint="#5A3418" src="/assets/images/sprites_extracted/home.png" alt="Home" />
+          <span>Home</span>
+        </button>
+        <button class="nav-tab" data-nav="daily">
+          <img data-ui-sprite="nav_daily_icon" src="/assets/images/sprites_extracted/DailyTrophy01.png" alt="Daily" />
+          <span>Daily</span>
+        </button>
+        <button class="nav-tab" data-nav="gallery">
+          <img data-ui-sprite="nav_tarot_icon" src="/assets/images/sprites_extracted/icon_taluo.png" alt="Collection" />
+          <span>Gallery</span>
+        </button>
+        <button class="nav-tab" data-nav="modes">
+          <img data-ui-sprite="nav_modes_icon" src="/assets/images/sprites_extracted/sprite_home__cube.png" alt="16 Modes" />
+          <span>16 Modes</span>
+        </button>
+      </nav>
+    </section>
+
+    <!-- ====================================================================
+         SCREEN 2: ORIGINAL GAMEPLAY SCREEN (prefab_gameplay_view -> GamePlayView)
+         ==================================================================== -->
+    <section id="gameplayScreen" class="screen gameplay-screen" data-prefab="GamePlayView">
+      <!-- Top Gameplay HUD Bar (Matching prefab_gameplay_view & samsung_a07_orig_gameplay.png) -->
+      <header class="game-top-bar">
+        <div class="game-top-left">
+          <button id="btnGameBack" class="gp-circle-btn" title="Back to Home">
+            <img class="gp-circle-shadow" data-ui-sprite="gp_top_btn_shadow" data-tint="#DFC7A7" src="/assets/images/sprites_extracted/Style3ShaodwB.png" alt="" />
+            <img class="gp-circle-bg" data-ui-sprite="gp_top_btn_circle" data-tint="#FFFBF2" src="/assets/images/sprites_extracted/Style3CircleBtn.png" alt="" />
+            <img class="gp-circle-icon" data-ui-sprite="gp_btn_back_icon" data-tint="#39200D" src="/assets/images/sprites_extracted/CommonIconBack.png" alt="Back" />
+          </button>
+          <!-- HeartView (HeartViewTotalBg.png + 3 CommonIconHeart1.png) -->
+          <div id="gameHeartsRow" class="game-hearts-row" title="Player Lives (HeartView)">
+            <img src="/assets/images/sprites_extracted/CommonIconHeart1.png" class="heart-icon" data-ui-sprite="gp_heart_icon" alt="Heart" />
+            <img src="/assets/images/sprites_extracted/CommonIconHeart1.png" class="heart-icon" data-ui-sprite="gp_heart_icon" alt="Heart" />
+            <img src="/assets/images/sprites_extracted/CommonIconHeart1.png" class="heart-icon" data-ui-sprite="gp_heart_icon" alt="Heart" />
+          </div>
+        </div>
+
+        <div class="game-top-center">
+          <div id="gameLevelTitle" class="game-level-title">Level 1</div>
+          <div class="game-level-sub-pill">
+            <img class="progress-arrow-icon" data-ui-sprite="gp_progress_icon" data-tint="#7A5C3E" src="/assets/images/sprites_extracted/ProgressNumIcon.png" alt="" />
+            <span id="gameLevelSub" class="game-level-sub">Arrows: 0/0</span>
+          </div>
+        </div>
+
+        <div class="game-top-right">
+          <button id="btnGameSkin" class="gp-circle-btn" title="Skin &amp; Theme Picker">
+            <img class="gp-circle-shadow" data-ui-sprite="gp_top_btn_shadow" data-tint="#DFC7A7" src="/assets/images/sprites_extracted/Style3ShaodwB.png" alt="" />
+            <img class="gp-circle-bg" data-ui-sprite="gp_top_btn_circle" data-tint="#FFFBF2" src="/assets/images/sprites_extracted/Style3CircleBtn.png" alt="" />
+            <img class="gp-circle-icon" data-ui-sprite="gp_btn_skin_icon" data-tint="#39200D" src="/assets/images/sprites_extracted/CommonIconSkin.png" alt="Skin" />
+          </button>
+          <button id="btnGameSettings" class="gp-circle-btn" title="Settings">
+            <img class="gp-circle-shadow" data-ui-sprite="gp_top_btn_shadow" data-tint="#DFC7A7" src="/assets/images/sprites_extracted/Style3ShaodwB.png" alt="" />
+            <img class="gp-circle-bg" data-ui-sprite="gp_top_btn_circle" data-tint="#FFFBF2" src="/assets/images/sprites_extracted/Style3CircleBtn.png" alt="" />
+            <img class="gp-circle-icon" data-ui-sprite="gp_btn_set_icon" data-tint="#39200D" src="/assets/images/sprites_extracted/CommonIconSet.png" alt="Settings" />
+          </button>
+        </div>
+      </header>
+
+      <!-- Progress Bar Strip (Style3SliderBg + Style3Slider) -->
+      <div class="game-progress-strip">
+        <div id="gameProgressFill" class="game-progress-fill" style="width: 0%"></div>
+      </div>
+
+      <!-- Compact Authentic Stage Navigator Bar (No ugly raw browser select!) -->
+      <div class="game-sub-toolbar">
+        <button id="btnPrevLevel" class="s3-stage-pill-btn" title="Previous Stage">◀ Prev</button>
+        <div class="s3-stage-select-wrap">
+          <select id="levelPickerSelect" class="level-picker-select" title="Select Stage"></select>
+        </div>
+        <button id="btnNextLevelQuick" class="s3-stage-pill-btn" title="Next Stage">Next ▶</button>
+        <button id="btnRestartQuick" class="s3-stage-pill-btn" title="Restart Stage">↻ Reset</button>
+      </div>
+
+      <!-- Center Full-Screen Puzzle Board -->
+      <div class="game-board-stage">
+        <canvas id="gameCanvas" width="760" height="840"></canvas>
+
+        <!-- PercentageTipViewV2 Animated Start Banner (Style3GameToast) -->
+        <div id="levelStartBanner" class="level-start-banner hidden">
+          <img src="/assets/images/sprites_extracted/DailyTrophy01.png" alt="Stage" />
+          <div class="banner-text-col">
+            <strong id="bannerMainTitle">HARD LEVEL!</strong>
+            <span id="bannerSubTitle">Only 12.4% pass on 1st try!</span>
+          </div>
+        </div>
+
+        <!-- Floating Combo / Encourage Toast (ComboEncourageView) -->
+        <div id="comboToast" class="combo-toast hidden">
+          <img src="/assets/images/sprites_extracted/StarStyle3_2.png" class="spin-star" alt="" />
+          <span id="comboToastText">Combo x3!</span>
+        </div>
+
+        <!-- Auto-Complete Floating Button (AutoPlayView: Autocomplete.png) -->
+        <button id="btnAutoComplete" class="auto-complete-btn hidden">
+          <img src="/assets/images/sprites_extracted/Autocomplete.png" alt="" />
+          <span>Auto Clear</span>
+        </button>
+
+        <!-- Right-Side Vertical ZoomSliderView (Exact prefab_gameplay_view: Slider_Bg + BarBg + PlusIcon + MinusIcon) -->
+        <aside class="zoom-slider-view" data-prefab="ZoomSliderView" title="Board Zoom Control">
+          <button id="btnZoomIn" class="zoom-icon-btn" title="Zoom In">
+            <img data-ui-sprite="gp_zoom_plus" data-tint="#5A3418" src="/assets/images/sprites_extracted/PlusIcon.png" alt="+" />
+          </button>
+          <div class="zoom-vertical-track-wrap">
+            <input id="zoomRangeInput" type="range" min="65" max="165" value="100" />
+          </div>
+          <button id="btnZoomOut" class="zoom-icon-btn" title="Zoom Out">
+            <img data-ui-sprite="gp_zoom_minus" data-tint="#5A3418" src="/assets/images/sprites_extracted/MinusIcon.png" alt="-" />
+          </button>
+          <button id="btnZoomReset" class="zoom-fit-pill" title="Reset Zoom 100%">1:1</button>
+        </aside>
+      </div>
+
+      <!-- Bottom Floating Booster Bar (PropView: Style3GameBtnBg + Style3ShaodwB + Hint/Thunder/AssistLine) -->
+      <footer class="game-bottom-bar" data-prefab="PropView">
+        <!-- Booster 1: HintView (Style3GameBtnBg + Style3GameHintBtnIcon) -->
+        <button id="btnBoosterHint" class="booster-circle-btn" title="Hint Booster (Highlight &amp; Focus Free Snake)">
+          <div class="booster-sprite-stack">
+            <img class="booster-shadow-img" data-ui-sprite="gp_booster_shadow" data-tint="#DFC7A7" src="/assets/images/sprites_extracted/Style3ShaodwB.png" alt="" />
+            <img class="booster-bg-img" data-ui-sprite="gp_booster_bg" data-tint="#FFFBF2" src="/assets/images/sprites_extracted/Style3GameBtnBg.png" alt="" />
+            <img class="booster-icon-img" data-ui-sprite="gp_booster_hint_icon" src="/assets/images/sprites_extracted/Style3GameHintBtnIcon.png" alt="Hint" />
+            <span id="badgeHintCount" class="booster-count-badge">3</span>
+          </div>
+          <span class="booster-name">Hint</span>
+        </button>
+
+        <!-- Booster 2: ThunderView (propbtnbg + thundericongame1.png) -->
+        <button id="btnBoosterThunder" class="booster-circle-btn" title="Thunder Strike (Blast 3 Free Snakes)">
+          <div class="booster-sprite-stack">
+            <img class="booster-shadow-img" data-ui-sprite="gp_booster_shadow" data-tint="#DFC7A7" src="/assets/images/sprites_extracted/Style3ShaodwB.png" alt="" />
+            <img class="booster-bg-img" data-ui-sprite="gp_booster_thunder_bg" data-tint="#FFFBF2" src="/assets/images/sprites_extracted/Style3GameBtnBg.png" alt="" />
+            <img class="booster-icon-img" data-ui-sprite="gp_booster_thunder_icon" src="/assets/images/sprites_extracted/thundericongame1.png" alt="Thunder" />
+            <span id="badgeThunderCount" class="booster-count-badge">2</span>
+          </div>
+          <span class="booster-name">Thunder</span>
+        </button>
+
+        <!-- Booster 3: GridHintView (Style3GameBtnBg + Style3GameBtnAssistline) -->
+        <button id="btnBoosterAssist" class="booster-circle-btn" title="Assist Line (Toggle Raycast Guide Lines)">
+          <div class="booster-sprite-stack">
+            <img class="booster-shadow-img" data-ui-sprite="gp_booster_shadow" data-tint="#DFC7A7" src="/assets/images/sprites_extracted/Style3ShaodwB.png" alt="" />
+            <img class="booster-bg-img" data-ui-sprite="gp_booster_bg" data-tint="#FFFBF2" src="/assets/images/sprites_extracted/Style3GameBtnBg.png" alt="" />
+            <img class="booster-icon-img" data-ui-sprite="gp_booster_assist_icon" data-tint="#39200D" src="/assets/images/sprites_extracted/Style3GameBtnAssistline.png" alt="Guide" />
+            <span id="badgeAssistState" class="booster-count-badge">OFF</span>
+          </div>
+          <span class="booster-name">Guide</span>
+        </button>
+      </footer>
+    </section>
+
+    <!-- ====================================================================
+         MODAL 1: SKIN & THEME PICKER (prefab_gameplay_view -> SkinView)
+         ==================================================================== -->
+    <div id="skinModal" class="modal-overlay hidden">
+      <div class="s3-dialog anim-pop" data-prefab="SkinView">
+        <div class="s3-dialog-header">
+          <span>Customize Skin &amp; Theme</span>
+          <button class="s3-close-btn" data-close="skinModal">
+            <img data-ui-sprite="dialog_close_btn" data-tint="#8C6A46" src="/assets/images/sprites_extracted/Style3CloseBtn.png" alt="X" />
+          </button>
+        </div>
+        <div class="s3-dialog-area">
+          <div class="skin-options-row">
+            <button class="skin-swatch-btn active" data-theme="classic_cream">
+              <img data-ui-sprite="skin_color_yellow" src="/assets/images/sprites_extracted/Common_ColorYellow.png" alt="Classic Cream" />
+              <span>Cream</span>
+            </button>
+            <button class="skin-swatch-btn" data-theme="mint_green">
+              <img data-ui-sprite="skin_color_green" src="/assets/images/sprites_extracted/Common_ColorGreen.png" alt="Mint Green" />
+              <span>Mint</span>
+            </button>
+            <button class="skin-swatch-btn" data-theme="sky_blue">
+              <img data-ui-sprite="skin_color_blue" src="/assets/images/sprites_extracted/Common_ColorBlue.png" alt="Sky Blue" />
+              <span>Sky</span>
+            </button>
+            <button class="skin-swatch-btn" data-theme="midnight_dark">
+              <img data-ui-sprite="skin_color_dark" src="/assets/images/sprites_extracted/Common_ColorDark.png" alt="Dark" />
+              <span>Dark</span>
+            </button>
+          </div>
+          <div class="skin-toggle-row">
+            <span>Cute Snake Eyes</span>
+            <input id="chkSnakeEyes" type="checkbox" checked />
+          </div>
+          <div class="skin-toggle-row">
+            <span>Multi-Color Snakes</span>
+            <input id="chkMultiColorSnakes" type="checkbox" checked />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         MODAL 2: SETTINGS DIALOG (prefab_ui_settings -> GameSettingStyle3UI)
+         ==================================================================== -->
+    <div id="settingsModal" class="modal-overlay hidden">
+      <div class="s3-dialog anim-pop" data-prefab="GameSettingStyle3UI">
+        <div class="s3-dialog-header">
+          <span>Settings</span>
+          <button class="s3-close-btn" data-close="settingsModal">
+            <img data-ui-sprite="dialog_close_btn" data-tint="#8C6A46" src="/assets/images/sprites_extracted/Style3CloseBtn.png" alt="X" />
+          </button>
+        </div>
+        <div class="s3-dialog-area settings-list">
+          <div class="s3-settings-item">
+            <div class="settings-item-left">
+              <img data-ui-sprite="settings_sound_icon" data-tint="#5A3418" src="/assets/images/sprites_extracted/Style3SoundIcon.png" class="settings-icon" alt="Sound" />
+              <span>Sound Effects</span>
+            </div>
+            <button id="btnToggleSound" class="s3-switch-btn on">ON</button>
+          </div>
+          <div class="s3-settings-item">
+            <div class="settings-item-left">
+              <img data-ui-sprite="settings_vibration_icon" data-tint="#5A3418" src="/assets/images/sprites_extracted/Style3VibrationIcon.png" class="settings-icon" alt="Vibration" />
+              <span>Haptic Vibration</span>
+            </div>
+            <button id="btnToggleVibration" class="s3-switch-btn on">ON</button>
+          </div>
+          <div class="s3-settings-item">
+            <div class="settings-item-left">
+              <img data-ui-sprite="gp_booster_assist_icon" data-tint="#5A3418" src="/assets/images/sprites_extracted/Style3GameBtnAssistline.png" class="settings-icon" alt="Guide" />
+              <span>Arrow Assist Line</span>
+            </div>
+            <button id="btnToggleGuideSetting" class="s3-switch-btn">OFF</button>
+          </div>
+        </div>
+        <div class="settings-actions">
+          <button id="btnSettingsRestart" class="s3-action-btn orange">Restart Level</button>
+          <button id="btnSettingsHome" class="s3-action-btn blue">Back to Home</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         MODAL 3: WIN / SETTLEMENT RESULT (prefab_ui_result -> SuccessScoreResultStyle3UI)
+         ==================================================================== -->
+    <div id="resultModal" class="modal-overlay hidden">
+      <div class="s3-dialog result-dialog anim-pop" data-prefab="SuccessScoreResultStyle3UI">
+        <div class="result-top-ribbon">
+          <img class="result-ribbon-bg" data-ui-sprite="result_top_ribbon" src="/assets/images/sprites_extracted/topbg.png" alt="" />
+          <h2 id="resultTitleText" class="result-ribbon-title">LEVEL COMPLETE!</h2>
+        </div>
+
+        <div class="result-stars-row">
+          <img src="/assets/images/sprites_extracted/StarStyle3_2.png" class="result-star star-anim-1" data-ui-sprite="result_star_gold" alt="Star" />
+          <img src="/assets/images/sprites_extracted/StarStyle3_2.png" class="result-star big star-anim-2" data-ui-sprite="result_star_gold" alt="Star" />
+          <img src="/assets/images/sprites_extracted/StarStyle3_2.png" class="result-star star-anim-3" data-ui-sprite="result_star_gold" alt="Star" />
+        </div>
+
+        <img id="resultMascotImg" data-ui-sprite="result_trophy_icon" src="/assets/images/sprites_extracted/Settlement_iocn_s_style3.png" class="result-center-art" alt="Victory" />
+
+        <div class="result-stats-grid">
+          <div class="result-stat-box">
+            <img data-ui-sprite="result_stat_hint_icon" src="/assets/images/sprites_extracted/result_hint_style3.png" class="stat-icon" alt="" />
+            <span class="stat-label">Time</span>
+            <strong id="resultTimeText" class="stat-val">00:18</strong>
+          </div>
+          <div class="result-stat-box">
+            <img data-ui-sprite="result_stat_aim_icon" src="/assets/images/sprites_extracted/result_aim_style3.png" class="stat-icon" alt="" />
+            <span class="stat-label">Max Combo</span>
+            <strong id="resultComboText" class="stat-val">x5</strong>
+          </div>
+          <div class="result-stat-box">
+            <img data-ui-sprite="top_coin_icon" src="/assets/images/sprites_extracted/CommonCoin.png" class="stat-icon" alt="" />
+            <span class="stat-label">Coins</span>
+            <strong class="stat-val">+30</strong>
+          </div>
+        </div>
+
+        <div class="result-buttons-row">
+          <button id="btnResultHome" class="result-home-btn" title="Home">
+            <img data-tint="#5A3418" src="/assets/images/sprites_extracted/home.png" alt="Home" />
+          </button>
+          <button id="btnResultNext" class="result-next-btn">
+            <span>Next Level ▶</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         MODAL 4: PIXEL-ART GALLERY / DAILY CALENDAR / 16 MODES HUB
+         ==================================================================== -->
+    <div id="hubModal" class="modal-overlay hidden">
+      <div class="s3-dialog hub-dialog anim-pop">
+        <div class="s3-dialog-header">
+          <span id="hubModalTitle">Pixel-Art Boss Gallery</span>
+          <button class="s3-close-btn" data-close="hubModal">
+            <img data-ui-sprite="dialog_close_btn" data-tint="#8C6A46" src="/assets/images/sprites_extracted/Style3CloseBtn.png" alt="X" />
+          </button>
+        </div>
+        <div id="hubModalContent" class="hub-grid-content"></div>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         MODAL 5: DESIGNER XML & ASSET REDESIGN STUDIO
+         Allows live inspection & editing of colors.xml and ui_design_system.xml
+         ==================================================================== -->
+    <div id="designerXmlModal" class="modal-overlay hidden">
+      <div class="s3-dialog designer-xml-dialog anim-pop">
+        <div class="s3-dialog-header">
+          <span>🎨 XML &amp; Asset Redesign Studio</span>
+          <button class="s3-close-btn" data-close="designerXmlModal">
+            <img data-tint="#8C6A46" src="/assets/images/sprites_extracted/Style3CloseBtn.png" alt="X" />
+          </button>
+        </div>
+        <div class="designer-xml-sub">
+          100% Driven by <code>/assets/config/colors.xml</code>, <code>ui_design_system.xml</code> &amp; 1,883 Extracted Sprites
+        </div>
+        <div class="designer-tabs-bar">
+          <button class="designer-tab-btn active" data-xml-tab="colors">colors.xml</button>
+          <button class="designer-tab-btn" data-xml-tab="sprites">ui_design_system.xml</button>
+          <button class="designer-tab-btn" data-xml-tab="export">Export XML</button>
+        </div>
+        <div id="designerXmlBody" class="designer-xml-body">
+          <!-- Populated dynamically from colors.xml and ui_design_system.xml -->
+        </div>
+        <div class="designer-xml-footer">
+          <button id="btnResetXmlDefaults" class="s3-action-btn orange">Reset Defaults</button>
+          <button id="btnDownloadColorsXml" class="s3-action-btn blue">Download XML</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

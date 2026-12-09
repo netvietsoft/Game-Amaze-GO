@@ -2,8 +2,8 @@
 /**
  * Synchronizes all 16 standalone HTML5 game builds (CONVERT/games/01..16)
  * and the Android app assets (CONVERT/apps/android/app/src/main/assets/)
- * with the full extracted real assets (textures, Spine sheets, cropped sprites,
- * 352 FSB5 WAVs, and multi-segment snake / pixel-art / 3D voxel levels).
+ * with the full extracted real assets (textures, Spine sheets, 643 cropped sprites,
+ * FSB5 WAVs, and multi-segment snake / pixel-art / 3D voxel levels).
  */
 
 const fs = require('fs');
@@ -53,16 +53,36 @@ GAME_DIRS.forEach((folder, idx) => {
 });
 console.log(`Updated all ${GAME_DIRS.length} standalone games in CONVERT/games/01..16!`);
 
-// 2. Sync real extracted assets into Android app/src/main/assets/
+// 2. Sync full web portal & real extracted assets into Android app/src/main/assets/
+const androidWebDir = path.join(ANDROID_ASSETS_DIR, 'web');
+const androidConfigDir = path.join(ANDROID_ASSETS_DIR, 'config');
 const androidLevelsDir = path.join(ANDROID_ASSETS_DIR, 'levels');
 const androidSpritesDir = path.join(ANDROID_ASSETS_DIR, 'images', 'sprites');
+const androidSpritesExtDir = path.join(ANDROID_ASSETS_DIR, 'images', 'sprites_extracted');
+const androidAtlasesDir = path.join(ANDROID_ASSETS_DIR, 'images', 'atlases');
 const androidTexturesDir = path.join(ANDROID_ASSETS_DIR, 'images', 'textures');
 const androidSpineDir = path.join(ANDROID_ASSETS_DIR, 'spine');
 const androidAudioDir = path.join(ANDROID_ASSETS_DIR, 'audio');
+const androidAudioSfxDir = path.join(ANDROID_ASSETS_DIR, 'audio', 'sfx');
 
-[androidLevelsDir, androidSpritesDir, androidTexturesDir, androidSpineDir, androidAudioDir].forEach(d =>
-  fs.mkdirSync(d, { recursive: true })
-);
+[
+  androidWebDir, androidConfigDir, androidLevelsDir, androidSpritesDir, androidSpritesExtDir,
+  androidAtlasesDir, androidTexturesDir, androidSpineDir, androidAudioDir, androidAudioSfxDir
+].forEach(d => fs.mkdirSync(d, { recursive: true }));
+
+// Copy XML Design System & Color Palette files into assets/config/
+const srcConfigDir = path.join(ASSETS_DIR, 'config');
+if (fs.existsSync(srcConfigDir)) {
+  for (const f of fs.readdirSync(srcConfigDir)) {
+    const src = path.join(srcConfigDir, f);
+    if (fs.statSync(src).isFile()) fs.copyFileSync(src, path.join(androidConfigDir, f));
+  }
+}
+
+// Copy web portal files into assets/web/
+fs.writeFileSync(path.join(androidWebDir, 'index.html'), indexHtml, 'utf8');
+fs.writeFileSync(path.join(androidWebDir, 'styles.css'), stylesCss, 'utf8');
+fs.writeFileSync(path.join(androidWebDir, 'app.js'), appJs, 'utf8');
 
 // Copy levels_bundle.json
 fs.copyFileSync(
@@ -70,41 +90,40 @@ fs.copyFileSync(
   path.join(androidLevelsDir, 'levels_bundle.json')
 );
 
-// Copy canonical sprites (real cropped PNGs)
+// Copy sprite_atlases_meta.json
+fs.copyFileSync(
+  path.join(ASSETS_DIR, 'images', 'atlases', 'sprite_atlases_meta.json'),
+  path.join(androidAtlasesDir, 'sprite_atlases_meta.json')
+);
+
+// Copy canonical sprites & all 643 cropped sprites
 for (const f of fs.readdirSync(path.join(ASSETS_DIR, 'images', 'sprites'))) {
   const src = path.join(ASSETS_DIR, 'images', 'sprites', f);
-  if (fs.statSync(src).isFile()) {
-    fs.copyFileSync(src, path.join(androidSpritesDir, f));
-  }
+  if (fs.statSync(src).isFile()) fs.copyFileSync(src, path.join(androidSpritesDir, f));
+}
+for (const f of fs.readdirSync(path.join(ASSETS_DIR, 'images', 'sprites_extracted'))) {
+  const src = path.join(ASSETS_DIR, 'images', 'sprites_extracted', f);
+  if (fs.statSync(src).isFile()) fs.copyFileSync(src, path.join(androidSpritesExtDir, f));
 }
 
-// Copy key standalone textures into Android assets
-const keyAndroidTextures = [
-  'HomePageTexture.png', 'EventGameBg_New.png', 'Sea_BG.png', 'SharkStart.png',
-  'topicZodiac_SettleBg.png', 'BattleBgTexture.png', 'BattleSuccessTrophy_glow.png',
-  'ArrowGold.png', 'ArrowThunder.png', 'lionTail.png', 'LineCaterTail.png',
-  'PipelineArrowBody.png', 'RadarProgressBar.png'
-];
-for (const f of keyAndroidTextures) {
+// Copy standalone textures (skip huge 3000x3000 wallpapers to keep APK fast, keep all UI/game textures)
+for (const f of fs.readdirSync(path.join(ASSETS_DIR, 'images', 'textures'))) {
   const src = path.join(ASSETS_DIR, 'images', 'textures', f);
-  if (fs.existsSync(src)) {
-    fs.copyFileSync(src, path.join(androidTexturesDir, f));
+  if (fs.statSync(src).isFile()) fs.copyFileSync(src, path.join(androidTexturesDir, f));
+}
+
+// Copy all Spine character PNGs
+for (const f of fs.readdirSync(path.join(ASSETS_DIR, 'spine'))) {
+  if (f.endsWith('.png')) {
+    fs.copyFileSync(path.join(ASSETS_DIR, 'spine', f), path.join(androidSpineDir, f));
   }
 }
 
-// Copy key Spine character PNGs into Android assets
-const keyAndroidSpine = [
-  'Logo.png', 'ArrowCat.png', 'Cat_start.png', 'CatFish.png',
-  'Celebrate.png', 'Chess.png', 'God.png', 'IQ.png', 'taluopai.png'
-];
-for (const f of keyAndroidSpine) {
-  const src = path.join(ASSETS_DIR, 'spine', f);
-  if (fs.existsSync(src)) {
-    fs.copyFileSync(src, path.join(androidSpineDir, f));
-  }
-}
-
-// Copy real decoded WAVs into Android assets/audio
+// Copy sound_catalog.json + canonical WAVs + key SFX WAVs
+fs.copyFileSync(
+  path.join(ASSETS_DIR, 'audio', 'sound_catalog.json'),
+  path.join(androidAudioDir, 'sound_catalog.json')
+);
 for (const f of fs.readdirSync(path.join(ASSETS_DIR, 'audio'))) {
   const src = path.join(ASSETS_DIR, 'audio', f);
   if (fs.statSync(src).isFile() && f.endsWith('.wav')) {
@@ -112,4 +131,14 @@ for (const f of fs.readdirSync(path.join(ASSETS_DIR, 'audio'))) {
   }
 }
 
-console.log('Synced real extracted levels, textures, Spine PNGs, cropped sprites, and FSB5 WAVs to Android assets!');
+const keySfxWavs = [
+  'acce_arrow_out.wav', 'arrow_back.wav', 'lastarrow.wav', 'lightning_item_activate.wav',
+  'sagamap_next_node.wav', 'animal_out.wav', 'animal_click.wav', 'charged_arrow_auto_fire.wav',
+  'key_click.wav', 'ticktack.wav', '3d_bgm.wav', 'journal_livingroom_bgm.wav', 'journal_underwater_bgm.wav'
+];
+for (const f of keySfxWavs) {
+  const src = path.join(ASSETS_DIR, 'audio', 'sfx', f);
+  if (fs.existsSync(src)) fs.copyFileSync(src, path.join(androidAudioSfxDir, f));
+}
+
+console.log('Synced full 16-mode Web Engine + 643 cropped sprites + textures + Spine PNGs + FSB5 WAVs into Android assets!');

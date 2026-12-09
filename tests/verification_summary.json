@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-10-25T10:41:41.584Z",
+  "timestamp": "2026-11-04T04:46:07.429Z",
   "results": [
     {
       "gate": "G1",
@@ -17,7 +17,7 @@
       "gate": "G2",
       "name": "Zero Legacy Brand Leaks Across Source Code",
       "passed": true,
-      "details": "Scanned 103 source files; Violations=0"
+      "details": "Scanned 115 source files; Violations=0"
     },
     {
       "gate": "G2",
@@ -29,7 +29,7 @@
       "gate": "G3",
       "name": "UnityFS v8 Extracted Levels, ASTC Textures, Spine PNGs, Atlases, Cropped Sprites & FSB5 Audio",
       "passed": true,
-      "details": "Levels=578, Textures=51, Atlases=141, CroppedSprites=643, SpinePNGs=62, DecodedWAVs=352"
+      "details": "Levels=578, Textures=51, Atlases=141, CroppedSprites=1929, SpinePNGs=62, DecodedWAVs=357"
     },
     {
       "gate": "G4",
@@ -39,9 +39,15 @@
     },
     {
       "gate": "G5",
-      "name": "Android Kotlin + Jetpack Compose APK & JUnit 4 Test Suite",
+      "name": "Android Kotlin + Jetpack Compose APK, Release AAB (<500 MB) & JUnit 4 Test Suite",
       "passed": true,
-      "details": "APK=45772384 bytes, JUnitReports=1"
+      "details": "APK=179617081 bytes, AAB=149.53 MB (<500 MB), JUnitReports=1"
+    },
+    {
+      "gate": "G5-PlayConsole",
+      "name": "Google Play Console 5-Point Compliance (API 36, Billing 9.1.0, AAB <500MB, 16KB Page Size, Security Policy)",
+      "passed": true,
+      "details": "API36=true, Billing_v9.1.0=true, AAB_Size=149.53MB, PageSize16KB=true, SecurityHardened=true"
     },
     {
       "gate": "G6",

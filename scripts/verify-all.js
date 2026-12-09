@@ -170,17 +170,47 @@ async function runVerification() {
     record('G4', 'TypeScript + Node.js Backend API & /cms E2E Verification', false, `HTTP Error: ${err.message}`);
   }
 
-  // G5: Android Kotlin + Jetpack Compose APK & JUnit 4 Test Results
+  // G5: Android Kotlin + Jetpack Compose APK, AAB & JUnit 4 Test Results
   const apkPath = path.join(ROOT, 'apps/android/app/build/outputs/apk/debug/app-debug.apk');
+  const aabPath = path.join(ROOT, 'apps/android/app/build/outputs/bundle/release/app-release.aab');
   const testResultsDir = path.join(ROOT, 'apps/android/app/build/test-results/testDebugUnitTest');
   const apkExists = fs.existsSync(apkPath);
   const apkSize = apkExists ? fs.statSync(apkPath).size : 0;
+  const aabExists = fs.existsSync(aabPath);
+  const aabSize = aabExists ? fs.statSync(aabPath).size : 0;
+  const aabSizeMB = +(aabSize / (1024 * 1024)).toFixed(2);
   const testXmlFiles = fs.existsSync(testResultsDir) ? fs.readdirSync(testResultsDir).filter(f => f.endsWith('.xml')) : [];
   record(
     'G5',
-    'Android Kotlin + Jetpack Compose APK & JUnit 4 Test Suite',
-    apkExists && testXmlFiles.length > 0,
-    `APK=${apkExists ? (apkSize + ' bytes') : 'PENDING'}, JUnitReports=${testXmlFiles.length}`
+    'Android Kotlin + Jetpack Compose APK, Release AAB (<500 MB) & JUnit 4 Test Suite',
+    apkExists && aabExists && aabSizeMB < 500 && testXmlFiles.length > 0,
+    `APK=${apkExists ? (apkSize + ' bytes') : 'PENDING'}, AAB=${aabExists ? (aabSizeMB + ' MB (<500 MB)') : 'PENDING'}, JUnitReports=${testXmlFiles.length}`
+  );
+
+  // G5b: Google Play Console 5-Point Compliance Gate
+  const appBuildKts = fs.readFileSync(path.join(ROOT, 'apps/android/app/build.gradle.kts'), 'utf8');
+  const rootBuildKts = fs.readFileSync(path.join(ROOT, 'apps/android/build.gradle.kts'), 'utf8');
+  const manifestXml = fs.readFileSync(path.join(ROOT, 'apps/android/app/src/main/AndroidManifest.xml'), 'utf8');
+  const netSecXml = fs.readFileSync(path.join(ROOT, 'apps/android/app/src/main/res/xml/network_security_config.xml'), 'utf8');
+  const amazeAppKt = fs.readFileSync(path.join(ROOT, 'apps/android/app/src/main/java/com/nextai/amaze/ui/AmazeGoApp.kt'), 'utf8');
+  const billingKtExists = fs.existsSync(path.join(ROOT, 'apps/android/app/src/main/java/com/nextai/amaze/billing/NextAiBillingManager.kt'));
+
+  const api36Ok = appBuildKts.includes('compileSdk = 36') && appBuildKts.includes('targetSdk = 36');
+  const billingOk = appBuildKts.includes('com.android.billingclient:billing:9.1.0') && billingKtExists;
+  const page16KbOk = rootBuildKts.includes('8.7.3') && appBuildKts.includes('useLegacyPackaging = false');
+  const securityOk = manifestXml.includes('android:usesCleartextTraffic="false"') &&
+    manifestXml.includes('android:allowBackup="false"') &&
+    netSecXml.includes('cleartextTrafficPermitted="false"') &&
+    amazeAppKt.includes('settings.allowFileAccess = false') &&
+    amazeAppKt.includes('settings.allowContentAccess = false') &&
+    amazeAppKt.includes('MIXED_CONTENT_NEVER_ALLOW') &&
+    appBuildKts.includes('isMinifyEnabled = true');
+
+  record(
+    'G5-PlayConsole',
+    'Google Play Console 5-Point Compliance (API 36, Billing 9.1.0, AAB <500MB, 16KB Page Size, Security Policy)',
+    api36Ok && billingOk && aabExists && aabSizeMB < 500 && page16KbOk && securityOk,
+    `API36=${api36Ok}, Billing_v9.1.0=${billingOk}, AAB_Size=${aabSizeMB}MB, PageSize16KB=${page16KbOk}, SecurityHardened=${securityOk}`
   );
 
   // G6: Real Device TCP Probe (192.168.1.2:35977 and 28721)

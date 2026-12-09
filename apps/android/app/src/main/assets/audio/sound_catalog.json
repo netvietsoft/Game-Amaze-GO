@@ -1,0 +1,2132 @@
+{
+  "totalClips": 352,
+  "canonicalMap": {
+    "arrow_launch.wav": "acce_arrow_out.wav",
+    "arrow_collide.wav": "arrow_back.wav",
+    "arrow_clear.wav": "lastarrow.wav",
+    "level_win.wav": "sagamap_next_node.wav",
+    "level_fail.wav": "ticktack.wav",
+    "button_tap.wav": "key_click.wav",
+    "booster_thunder.wav": "lightning_item_activate.wav",
+    "shark_splash.wav": "animal_out.wav",
+    "tarot_flip.wav": "charged_arrow_auto_fire.wav",
+    "pinata_hit.wav": "animal_click.wav",
+    "bgm_3d.wav": "3d_bgm.wav",
+    "bgm_livingroom.wav": "journal_livingroom_bgm.wav",
+    "bgm_underwater.wav": "journal_underwater_bgm.wav"
+  },
+  "clips": [
+    {
+      "name": "sagamap_next_node",
+      "file": "sfx/sagamap_next_node.wav",
+      "fsbBytes": 9408,
+      "wavBytes": 76076
+    },
+    {
+      "name": "charged_arrow_auto_fire",
+      "file": "sfx/charged_arrow_auto_fire.wav",
+      "fsbBytes": 2848,
+      "wavBytes": 22302
+    },
+    {
+      "name": "ticktack",
+      "file": "sfx/ticktack.wav",
+      "fsbBytes": 3200,
+      "wavBytes": 44054
+    },
+    {
+      "name": "key_click",
+      "file": "sfx/key_click.wav",
+      "fsbBytes": 3392,
+      "wavBytes": 17260
+    },
+    {
+      "name": "lastarrow",
+      "file": "sfx/lastarrow.wav",
+      "fsbBytes": 12992,
+      "wavBytes": 113052
+    },
+    {
+      "name": "result_pass_last",
+      "file": "sfx/result_pass_last.wav",
+      "fsbBytes": 33664,
+      "wavBytes": 426284
+    },
+    {
+      "name": "event_unlock",
+      "file": "sfx/event_unlock.wav",
+      "fsbBytes": 21376,
+      "wavBytes": 192536
+    },
+    {
+      "name": "ranking_info",
+      "file": "sfx/ranking_info.wav",
+      "fsbBytes": 5696,
+      "wavBytes": 61676
+    },
+    {
+      "name": "combo_6",
+      "file": "sfx/combo_6.wav",
+      "fsbBytes": 7456,
+      "wavBytes": 81336
+    },
+    {
+      "name": "sharkrun_radar_match",
+      "file": "sfx/sharkrun_radar_match.wav",
+      "fsbBytes": 23232,
+      "wavBytes": 209556
+    },
+    {
+      "name": "constellation_special_bgm",
+      "file": "sfx/constellation_special_bgm.wav",
+      "fsbBytes": 302560,
+      "wavBytes": 4101260
+    },
+    {
+      "name": "level_start_1",
+      "file": "sfx/level_start_1.wav",
+      "fsbBytes": 15232,
+      "wavBytes": 204192
+    },
+    {
+      "name": "halfway_emoji",
+      "file": "sfx/halfway_emoji.wav",
+      "fsbBytes": 8928,
+      "wavBytes": 98784
+    },
+    {
+      "name": "stereo_extreme_music",
+      "file": "sfx/stereo_extreme_music.wav",
+      "fsbBytes": 95296,
+      "wavBytes": 881964
+    },
+    {
+      "name": "battle_start",
+      "file": "sfx/battle_start.wav",
+      "fsbBytes": 10016,
+      "wavBytes": 92590
+    },
+    {
+      "name": "pinata_level_up_2",
+      "file": "sfx/pinata_level_up_2.wav",
+      "fsbBytes": 8800,
+      "wavBytes": 87800
+    },
+    {
+      "name": "goodcall_f2",
+      "file": "sfx/goodcall_f2.wav",
+      "fsbBytes": 5120,
+      "wavBytes": 46806
+    },
+    {
+      "name": "top_three_settlement_bgm",
+      "file": "sfx/top_three_settlement_bgm.wav",
+      "fsbBytes": 38688,
+      "wavBytes": 402978
+    },
+    {
+      "name": "cat_escape_arrive",
+      "file": "sfx/cat_escape_arrive.wav",
+      "fsbBytes": 9344,
+      "wavBytes": 103252
+    },
+    {
+      "name": "myth_theme_life_click",
+      "file": "sfx/myth_theme_life_click.wav",
+      "fsbBytes": 3168,
+      "wavBytes": 17658
+    },
+    {
+      "name": "red_stage_loop_tip_sfx",
+      "file": "sfx/red_stage_loop_tip_sfx.wav",
+      "fsbBytes": 7840,
+      "wavBytes": 117648
+    },
+    {
+      "name": "oneline_bgm",
+      "file": "sfx/oneline_bgm.wav",
+      "fsbBytes": 301888,
+      "wavBytes": 4953084
+    },
+    {
+      "name": "3d_map_progress",
+      "file": "sfx/3d_map_progress.wav",
+      "fsbBytes": 6080,
+      "wavBytes": 32136
+    },
+    {
+      "name": "pipe_break",
+      "file": "sfx/pipe_break.wav",
+      "fsbBytes": 7584,
+      "wavBytes": 76284
+    },
+    {
+      "name": "constellation_first_level_popup",
+      "file": "sfx/constellation_first_level_popup.wav",
+      "fsbBytes": 40000,
+      "wavBytes": 431142
+    },
+    {
+      "name": "auto",
+      "file": "sfx/auto.wav",
+      "fsbBytes": 4288,
+      "wavBytes": 41340
+    },
+    {
+      "name": "stereo_extreme_arcdetriomphe_sfx",
+      "file": "sfx/stereo_extreme_arcdetriomphe_sfx.wav",
+      "fsbBytes": 69152,
+      "wavBytes": 882044
+    },
+    {
+      "name": "bomb_out",
+      "file": "sfx/bomb_out.wav",
+      "fsbBytes": 9280,
+      "wavBytes": 74498
+    },
+    {
+      "name": "mirrior_rebound",
+      "file": "sfx/mirrior_rebound.wav",
+      "fsbBytes": 4192,
+      "wavBytes": 37864
+    },
+    {
+      "name": "journal_next_stage",
+      "file": "sfx/journal_next_stage.wav",
+      "fsbBytes": 17504,
+      "wavBytes": 161790
+    },
+    {
+      "name": "north_myth_bgm",
+      "file": "sfx/north_myth_bgm.wav",
+      "fsbBytes": 570112,
+      "wavBytes": 8844510
+    },
+    {
+      "name": "win_streak2",
+      "file": "sfx/win_streak2.wav",
+      "fsbBytes": 16256,
+      "wavBytes": 119648
+    },
+    {
+      "name": "constellation_result_sfx",
+      "file": "sfx/constellation_result_sfx.wav",
+      "fsbBytes": 27648,
+      "wavBytes": 280552
+    },
+    {
+      "name": "invalid_state_fly_out",
+      "file": "sfx/invalid_state_fly_out.wav",
+      "fsbBytes": 3232,
+      "wavBytes": 23462
+    },
+    {
+      "name": "internet_gift_box_open",
+      "file": "sfx/internet_gift_box_open.wav",
+      "fsbBytes": 9952,
+      "wavBytes": 85576
+    },
+    {
+      "name": "cat_escape_catch",
+      "file": "sfx/cat_escape_catch.wav",
+      "fsbBytes": 12800,
+      "wavBytes": 104176
+    },
+    {
+      "name": "combo_sfx1",
+      "file": "sfx/combo_sfx1.wav",
+      "fsbBytes": 14464,
+      "wavBytes": 201004
+    },
+    {
+      "name": "stereo_extreme_fox",
+      "file": "sfx/stereo_extreme_fox.wav",
+      "fsbBytes": 48864,
+      "wavBytes": 889388
+    },
+    {
+      "name": "pipe_out",
+      "file": "sfx/pipe_out.wav",
+      "fsbBytes": 5824,
+      "wavBytes": 64640
+    },
+    {
+      "name": "charge_arrow_s",
+      "file": "sfx/charge_arrow_s.wav",
+      "fsbBytes": 1760,
+      "wavBytes": 11884
+    },
+    {
+      "name": "combo_5",
+      "file": "sfx/combo_5.wav",
+      "fsbBytes": 7232,
+      "wavBytes": 81336
+    },
+    {
+      "name": "result_classic_score_add",
+      "file": "sfx/result_classic_score_add.wav",
+      "fsbBytes": 2656,
+      "wavBytes": 17440
+    },
+    {
+      "name": "shot_arrow_s1",
+      "file": "sfx/shot_arrow_s1.wav",
+      "fsbBytes": 3040,
+      "wavBytes": 27796
+    },
+    {
+      "name": "rank_medal_popup",
+      "file": "sfx/rank_medal_popup.wav",
+      "fsbBytes": 21152,
+      "wavBytes": 228934
+    },
+    {
+      "name": "worm_out",
+      "file": "sfx/worm_out.wav",
+      "fsbBytes": 3296,
+      "wavBytes": 23624
+    },
+    {
+      "name": "stereo_extreme_owl",
+      "file": "sfx/stereo_extreme_owl.wav",
+      "fsbBytes": 69376,
+      "wavBytes": 882044
+    },
+    {
+      "name": "eagle_eye_m2",
+      "file": "sfx/eagle_eye_m2.wav",
+      "fsbBytes": 5824,
+      "wavBytes": 54542
+    },
+    {
+      "name": "percentage_add",
+      "file": "sfx/percentage_add.wav",
+      "fsbBytes": 1216,
+      "wavBytes": 5436
+    },
+    {
+      "name": "arrow_out_wind",
+      "file": "sfx/arrow_out_wind.wav",
+      "fsbBytes": 2240,
+      "wavBytes": 16360
+    },
+    {
+      "name": "milestone_mail",
+      "file": "sfx/milestone_mail.wav",
+      "fsbBytes": 32928,
+      "wavBytes": 408412
+    },
+    {
+      "name": "golden_all_clear",
+      "file": "sfx/golden_all_clear.wav",
+      "fsbBytes": 17376,
+      "wavBytes": 121946
+    },
+    {
+      "name": "toast_show",
+      "file": "sfx/toast_show.wav",
+      "fsbBytes": 10976,
+      "wavBytes": 109276
+    },
+    {
+      "name": "finalshot5",
+      "file": "sfx/finalshot5.wav",
+      "fsbBytes": 18112,
+      "wavBytes": 174168
+    },
+    {
+      "name": "flame_burn",
+      "file": "sfx/flame_burn.wav",
+      "fsbBytes": 18048,
+      "wavBytes": 111454
+    },
+    {
+      "name": "test2_first_clear",
+      "file": "sfx/test2_first_clear.wav",
+      "fsbBytes": 14048,
+      "wavBytes": 128190
+    },
+    {
+      "name": "avatar_scroll_one_shot",
+      "file": "sfx/avatar_scroll_one_shot.wav",
+      "fsbBytes": 1376,
+      "wavBytes": 8084
+    },
+    {
+      "name": "rateus_star",
+      "file": "sfx/rateus_star.wav",
+      "fsbBytes": 19872,
+      "wavBytes": 178834
+    },
+    {
+      "name": "oneline_fail",
+      "file": "sfx/oneline_fail.wav",
+      "fsbBytes": 3424,
+      "wavBytes": 23848
+    },
+    {
+      "name": "in_game_opponent_finished",
+      "file": "sfx/in_game_opponent_finished.wav",
+      "fsbBytes": 8800,
+      "wavBytes": 75750
+    },
+    {
+      "name": "all_charged_arrow_auto_fire",
+      "file": "sfx/all_charged_arrow_auto_fire.wav",
+      "fsbBytes": 8736,
+      "wavBytes": 81766
+    },
+    {
+      "name": "bgm_emoji",
+      "file": "sfx/bgm_emoji.wav",
+      "fsbBytes": 256992,
+      "wavBytes": 3810284
+    },
+    {
+      "name": "bgm_rank",
+      "file": "sfx/bgm_rank.wav",
+      "fsbBytes": 265792,
+      "wavBytes": 2919792
+    },
+    {
+      "name": "arrow_clash",
+      "file": "sfx/arrow_clash.wav",
+      "fsbBytes": 7968,
+      "wavBytes": 44014
+    },
+    {
+      "name": "result_btn",
+      "file": "sfx/result_btn.wav",
+      "fsbBytes": 1184,
+      "wavBytes": 4262
+    },
+    {
+      "name": "result_pass_add_star3",
+      "file": "sfx/result_pass_add_star3.wav",
+      "fsbBytes": 30176,
+      "wavBytes": 299314
+    },
+    {
+      "name": "hint_get",
+      "file": "sfx/hint_get.wav",
+      "fsbBytes": 19232,
+      "wavBytes": 149538
+    },
+    {
+      "name": "icon_ani_zen",
+      "file": "sfx/icon_ani_zen.wav",
+      "fsbBytes": 15680,
+      "wavBytes": 174804
+    },
+    {
+      "name": "3d_next_node_final",
+      "file": "sfx/3d_next_node_final.wav",
+      "fsbBytes": 12256,
+      "wavBytes": 116214
+    },
+    {
+      "name": "win_streak_sun",
+      "file": "sfx/win_streak_sun.wav",
+      "fsbBytes": 13024,
+      "wavBytes": 96384
+    },
+    {
+      "name": "result_pass_add_star2",
+      "file": "sfx/result_pass_add_star2.wav",
+      "fsbBytes": 17984,
+      "wavBytes": 169530
+    },
+    {
+      "name": "animal_out",
+      "file": "sfx/animal_out.wav",
+      "fsbBytes": 2176,
+      "wavBytes": 13486
+    },
+    {
+      "name": "game_result_pass",
+      "file": "sfx/game_result_pass.wav",
+      "fsbBytes": 18272,
+      "wavBytes": 303128
+    },
+    {
+      "name": "emerald_arrow_fly_out",
+      "file": "sfx/emerald_arrow_fly_out.wav",
+      "fsbBytes": 7104,
+      "wavBytes": 73042
+    },
+    {
+      "name": "reason_result",
+      "file": "sfx/reason_result.wav",
+      "fsbBytes": 20128,
+      "wavBytes": 193210
+    },
+    {
+      "name": "victory_results_page",
+      "file": "sfx/victory_results_page.wav",
+      "fsbBytes": 20000,
+      "wavBytes": 184008
+    },
+    {
+      "name": "level_milestone",
+      "file": "sfx/level_milestone.wav",
+      "fsbBytes": 2080,
+      "wavBytes": 14958
+    },
+    {
+      "name": "stereo_extreme_leaning_tower",
+      "file": "sfx/stereo_extreme_leaning_tower.wav",
+      "fsbBytes": 87136,
+      "wavBytes": 1080400
+    },
+    {
+      "name": "top_5info",
+      "file": "sfx/top_5info.wav",
+      "fsbBytes": 1792,
+      "wavBytes": 8540
+    },
+    {
+      "name": "cat_back",
+      "file": "sfx/cat_back.wav",
+      "fsbBytes": 3456,
+      "wavBytes": 25208
+    },
+    {
+      "name": "common_click_test",
+      "file": "sfx/common_click_test.wav",
+      "fsbBytes": 1408,
+      "wavBytes": 7886
+    },
+    {
+      "name": "vs",
+      "file": "sfx/vs.wav",
+      "fsbBytes": 14176,
+      "wavBytes": 150466
+    },
+    {
+      "name": "constellation_normal_life_click",
+      "file": "sfx/constellation_normal_life_click.wav",
+      "fsbBytes": 8896,
+      "wavBytes": 96552
+    },
+    {
+      "name": "worm_back",
+      "file": "sfx/worm_back.wav",
+      "fsbBytes": 1216,
+      "wavBytes": 9204
+    },
+    {
+      "name": "bgm_supply",
+      "file": "sfx/bgm_supply.wav",
+      "fsbBytes": 188672,
+      "wavBytes": 2598394
+    },
+    {
+      "name": "halfway_show",
+      "file": "sfx/halfway_show.wav",
+      "fsbBytes": 9664,
+      "wavBytes": 115946
+    },
+    {
+      "name": "arrow_out_soft",
+      "file": "sfx/arrow_out_soft.wav",
+      "fsbBytes": 3584,
+      "wavBytes": 23354
+    },
+    {
+      "name": "good_v1",
+      "file": "sfx/good_v1.wav",
+      "fsbBytes": 4448,
+      "wavBytes": 37198
+    },
+    {
+      "name": "sharkrun_wood_break",
+      "file": "sfx/sharkrun_wood_break.wav",
+      "fsbBytes": 6752,
+      "wavBytes": 49696
+    },
+    {
+      "name": "chess_theme_life_click",
+      "file": "sfx/chess_theme_life_click.wav",
+      "fsbBytes": 1120,
+      "wavBytes": 4532
+    },
+    {
+      "name": "eagle_eye_m1",
+      "file": "sfx/eagle_eye_m1.wav",
+      "fsbBytes": 6240,
+      "wavBytes": 52312
+    },
+    {
+      "name": "pinata_bgm2",
+      "file": "sfx/pinata_bgm2.wav",
+      "fsbBytes": 124672,
+      "wavBytes": 1728718
+    },
+    {
+      "name": "combo_once",
+      "file": "sfx/combo_once.wav",
+      "fsbBytes": 15232,
+      "wavBytes": 165924
+    },
+    {
+      "name": "result_score_add",
+      "file": "sfx/result_score_add.wav",
+      "fsbBytes": 1792,
+      "wavBytes": 5372
+    },
+    {
+      "name": "sharkrun_bgm",
+      "file": "sfx/sharkrun_bgm.wav",
+      "fsbBytes": 500160,
+      "wavBytes": 5384064
+    },
+    {
+      "name": "key_click_fly_out",
+      "file": "sfx/key_click_fly_out.wav",
+      "fsbBytes": 3296,
+      "wavBytes": 22968
+    },
+    {
+      "name": "stereo_extreme_altar",
+      "file": "sfx/stereo_extreme_altar.wav",
+      "fsbBytes": 81408,
+      "wavBytes": 889316
+    },
+    {
+      "name": "common_click_soft",
+      "file": "sfx/common_click_soft.wav",
+      "fsbBytes": 3712,
+      "wavBytes": 25944
+    },
+    {
+      "name": "test1_one_blood",
+      "file": "sfx/test1_one_blood.wav",
+      "fsbBytes": 16224,
+      "wavBytes": 150596
+    },
+    {
+      "name": "arrow_click",
+      "file": "sfx/arrow_click.wav",
+      "fsbBytes": 2336,
+      "wavBytes": 18402
+    },
+    {
+      "name": "much_diff",
+      "file": "sfx/much_diff.wav",
+      "fsbBytes": 7808,
+      "wavBytes": 102134
+    },
+    {
+      "name": "last_drop",
+      "file": "sfx/last_drop.wav",
+      "fsbBytes": 6496,
+      "wavBytes": 62970
+    },
+    {
+      "name": "clash_all_clear",
+      "file": "sfx/clash_all_clear.wav",
+      "fsbBytes": 20128,
+      "wavBytes": 162478
+    },
+    {
+      "name": "awesome_v2",
+      "file": "sfx/awesome_v2.wav",
+      "fsbBytes": 6176,
+      "wavBytes": 58012
+    },
+    {
+      "name": "win_streak3",
+      "file": "sfx/win_streak3.wav",
+      "fsbBytes": 23296,
+      "wavBytes": 195580
+    },
+    {
+      "name": "good_v2",
+      "file": "sfx/good_v2.wav",
+      "fsbBytes": 4416,
+      "wavBytes": 31598
+    },
+    {
+      "name": "badge_firework",
+      "file": "sfx/badge_firework.wav",
+      "fsbBytes": 20704,
+      "wavBytes": 183152
+    },
+    {
+      "name": "chess_theme_bgm",
+      "file": "sfx/chess_theme_bgm.wav",
+      "fsbBytes": 420640,
+      "wavBytes": 6976960
+    },
+    {
+      "name": "stereo_extreme_bird",
+      "file": "sfx/stereo_extreme_bird.wav",
+      "fsbBytes": 113504,
+      "wavBytes": 881972
+    },
+    {
+      "name": "slide_ranklist",
+      "file": "sfx/slide_ranklist.wav",
+      "fsbBytes": 3008,
+      "wavBytes": 26578
+    },
+    {
+      "name": "pinata_unlock",
+      "file": "sfx/pinata_unlock.wav",
+      "fsbBytes": 3264,
+      "wavBytes": 12848
+    },
+    {
+      "name": "rank_unlock",
+      "file": "sfx/rank_unlock.wav",
+      "fsbBytes": 17056,
+      "wavBytes": 160566
+    },
+    {
+      "name": "acce_common_click",
+      "file": "sfx/acce_common_click.wav",
+      "fsbBytes": 1472,
+      "wavBytes": 29208
+    },
+    {
+      "name": "spotlight_freeze",
+      "file": "sfx/spotlight_freeze.wav",
+      "fsbBytes": 10688,
+      "wavBytes": 119208
+    },
+    {
+      "name": "rank_impro",
+      "file": "sfx/rank_impro.wav",
+      "fsbBytes": 2112,
+      "wavBytes": 10242
+    },
+    {
+      "name": "level_start_5",
+      "file": "sfx/level_start_5.wav",
+      "fsbBytes": 23904,
+      "wavBytes": 233392
+    },
+    {
+      "name": "result_star_show",
+      "file": "sfx/result_star_show.wav",
+      "fsbBytes": 6592,
+      "wavBytes": 91372
+    },
+    {
+      "name": "eagle_eye",
+      "file": "sfx/eagle_eye.wav",
+      "fsbBytes": 6400,
+      "wavBytes": 85866
+    },
+    {
+      "name": "stereo_extreme_fish",
+      "file": "sfx/stereo_extreme_fish.wav",
+      "fsbBytes": 166784,
+      "wavBytes": 881964
+    },
+    {
+      "name": "auto_bonus",
+      "file": "sfx/auto_bonus.wav",
+      "fsbBytes": 12800,
+      "wavBytes": 113754
+    },
+    {
+      "name": "myth_theme_first_level_tip",
+      "file": "sfx/myth_theme_first_level_tip.wav",
+      "fsbBytes": 52192,
+      "wavBytes": 559386
+    },
+    {
+      "name": "badge_fly",
+      "file": "sfx/badge_fly.wav",
+      "fsbBytes": 4704,
+      "wavBytes": 51074
+    },
+    {
+      "name": "result_fail2",
+      "file": "sfx/result_fail2.wav",
+      "fsbBytes": 20672,
+      "wavBytes": 203434
+    },
+    {
+      "name": "sharkrun_water_splash",
+      "file": "sfx/sharkrun_water_splash.wav",
+      "fsbBytes": 12832,
+      "wavBytes": 105854
+    },
+    {
+      "name": "journal_result_pass",
+      "file": "sfx/journal_result_pass.wav",
+      "fsbBytes": 37664,
+      "wavBytes": 395722
+    },
+    {
+      "name": "revive_show",
+      "file": "sfx/revive_show.wav",
+      "fsbBytes": 12576,
+      "wavBytes": 108250
+    },
+    {
+      "name": "result_pass_pro",
+      "file": "sfx/result_pass_pro.wav",
+      "fsbBytes": 15456,
+      "wavBytes": 196044
+    },
+    {
+      "name": "acce_arrow_out",
+      "file": "sfx/acce_arrow_out.wav",
+      "fsbBytes": 1408,
+      "wavBytes": 29208
+    },
+    {
+      "name": "wow_v1",
+      "file": "sfx/wow_v1.wav",
+      "fsbBytes": 6880,
+      "wavBytes": 69128
+    },
+    {
+      "name": "test2_full_health",
+      "file": "sfx/test2_full_health.wav",
+      "fsbBytes": 15360,
+      "wavBytes": 133690
+    },
+    {
+      "name": "bgm_result_rank",
+      "file": "sfx/bgm_result_rank.wav",
+      "fsbBytes": 34624,
+      "wavBytes": 385522
+    },
+    {
+      "name": "cat_escape_casting",
+      "file": "sfx/cat_escape_casting.wav",
+      "fsbBytes": 17664,
+      "wavBytes": 169406
+    },
+    {
+      "name": "3d_current_node",
+      "file": "sfx/3d_current_node.wav",
+      "fsbBytes": 3200,
+      "wavBytes": 21938
+    },
+    {
+      "name": "oneline_seccess",
+      "file": "sfx/oneline_seccess.wav",
+      "fsbBytes": 9920,
+      "wavBytes": 109706
+    },
+    {
+      "name": "countdown",
+      "file": "sfx/countdown.wav",
+      "fsbBytes": 4320,
+      "wavBytes": 36740
+    },
+    {
+      "name": "arrow_out",
+      "file": "sfx/arrow_out.wav",
+      "fsbBytes": 1632,
+      "wavBytes": 10648
+    },
+    {
+      "name": "clash_withdraw",
+      "file": "sfx/clash_withdraw.wav",
+      "fsbBytes": 2272,
+      "wavBytes": 13996
+    },
+    {
+      "name": "pinata_click",
+      "file": "sfx/pinata_click.wav",
+      "fsbBytes": 6208,
+      "wavBytes": 43138
+    },
+    {
+      "name": "animal_click",
+      "file": "sfx/animal_click.wav",
+      "fsbBytes": 1632,
+      "wavBytes": 6964
+    },
+    {
+      "name": "stereo_extreme_dolphin",
+      "file": "sfx/stereo_extreme_dolphin.wav",
+      "fsbBytes": 70752,
+      "wavBytes": 887204
+    },
+    {
+      "name": "icon_ani",
+      "file": "sfx/icon_ani.wav",
+      "fsbBytes": 18848,
+      "wavBytes": 176940
+    },
+    {
+      "name": "bgm_normal",
+      "file": "sfx/bgm_normal.wav",
+      "fsbBytes": 640448,
+      "wavBytes": 8163666
+    },
+    {
+      "name": "pinata_level_up_3",
+      "file": "sfx/pinata_level_up_3.wav",
+      "fsbBytes": 8864,
+      "wavBytes": 87800
+    },
+    {
+      "name": "arrow_back2",
+      "file": "sfx/arrow_back2.wav",
+      "fsbBytes": 3488,
+      "wavBytes": 24768
+    },
+    {
+      "name": "shot_arrow_q1",
+      "file": "sfx/shot_arrow_q1.wav",
+      "fsbBytes": 2464,
+      "wavBytes": 16360
+    },
+    {
+      "name": "avatar_selected",
+      "file": "sfx/avatar_selected.wav",
+      "fsbBytes": 8384,
+      "wavBytes": 79580
+    },
+    {
+      "name": "avatar_frame_popup",
+      "file": "sfx/avatar_frame_popup.wav",
+      "fsbBytes": 17600,
+      "wavBytes": 192860
+    },
+    {
+      "name": "ui_click",
+      "file": "sfx/ui_click.wav",
+      "fsbBytes": 1184,
+      "wavBytes": 4262
+    },
+    {
+      "name": "live_show",
+      "file": "sfx/live_show.wav",
+      "fsbBytes": 1024,
+      "wavBytes": 8238
+    },
+    {
+      "name": "pinata_inflate",
+      "file": "sfx/pinata_inflate.wav",
+      "fsbBytes": 9824,
+      "wavBytes": 80270
+    },
+    {
+      "name": "daily_first_match_welcome",
+      "file": "sfx/daily_first_match_welcome.wav",
+      "fsbBytes": 16480,
+      "wavBytes": 165986
+    },
+    {
+      "name": "key_unlock",
+      "file": "sfx/key_unlock.wav",
+      "fsbBytes": 5824,
+      "wavBytes": 35512
+    },
+    {
+      "name": "test2_one_blood",
+      "file": "sfx/test2_one_blood.wav",
+      "fsbBytes": 16352,
+      "wavBytes": 161930
+    },
+    {
+      "name": "tarot_level_start",
+      "file": "sfx/tarot_level_start.wav",
+      "fsbBytes": 50944,
+      "wavBytes": 485144
+    },
+    {
+      "name": "sagamap_next",
+      "file": "sfx/sagamap_next.wav",
+      "fsbBytes": 5056,
+      "wavBytes": 68742
+    },
+    {
+      "name": "result_fail",
+      "file": "sfx/result_fail.wav",
+      "fsbBytes": 9792,
+      "wavBytes": 119722
+    },
+    {
+      "name": "combo_3",
+      "file": "sfx/combo_3.wav",
+      "fsbBytes": 7424,
+      "wavBytes": 85232
+    },
+    {
+      "name": "battle_event_in_game_bgm_v6",
+      "file": "sfx/battle_event_in_game_bgm_v6.wav",
+      "fsbBytes": 256480,
+      "wavBytes": 3136044
+    },
+    {
+      "name": "level_start_4",
+      "file": "sfx/level_start_4.wav",
+      "fsbBytes": 8192,
+      "wavBytes": 97310
+    },
+    {
+      "name": "win_streak_check",
+      "file": "sfx/win_streak_check.wav",
+      "fsbBytes": 9888,
+      "wavBytes": 111086
+    },
+    {
+      "name": "goodcall_m1",
+      "file": "sfx/goodcall_m1.wav",
+      "fsbBytes": 5600,
+      "wavBytes": 51998
+    },
+    {
+      "name": "internet_arrow",
+      "file": "sfx/internet_arrow.wav",
+      "fsbBytes": 9984,
+      "wavBytes": 97730
+    },
+    {
+      "name": "journal_celebrate",
+      "file": "sfx/journal_celebrate.wav",
+      "fsbBytes": 16192,
+      "wavBytes": 165386
+    },
+    {
+      "name": "shot_arrow_q3",
+      "file": "sfx/shot_arrow_q3.wav",
+      "fsbBytes": 3968,
+      "wavBytes": 26168
+    },
+    {
+      "name": "fast_track_pass",
+      "file": "sfx/fast_track_pass.wav",
+      "fsbBytes": 14720,
+      "wavBytes": 120000
+    },
+    {
+      "name": "journal_minor_elements",
+      "file": "sfx/journal_minor_elements.wav",
+      "fsbBytes": 2912,
+      "wavBytes": 18096
+    },
+    {
+      "name": "heart_load",
+      "file": "sfx/heart_load.wav",
+      "fsbBytes": 5024,
+      "wavBytes": 38362
+    },
+    {
+      "name": "constellation_last_life_click",
+      "file": "sfx/constellation_last_life_click.wav",
+      "fsbBytes": 16992,
+      "wavBytes": 174886
+    },
+    {
+      "name": "sagamap_prev",
+      "file": "sfx/sagamap_prev.wav",
+      "fsbBytes": 1920,
+      "wavBytes": 6920
+    },
+    {
+      "name": "settlement_three_star_boost",
+      "file": "sfx/settlement_three_star_boost.wav",
+      "fsbBytes": 40096,
+      "wavBytes": 337116
+    },
+    {
+      "name": "sagamap_progress",
+      "file": "sfx/sagamap_progress.wav",
+      "fsbBytes": 19072,
+      "wavBytes": 133676
+    },
+    {
+      "name": "finalshot1",
+      "file": "sfx/finalshot1.wav",
+      "fsbBytes": 12032,
+      "wavBytes": 113616
+    },
+    {
+      "name": "level_start_2",
+      "file": "sfx/level_start_2.wav",
+      "fsbBytes": 10624,
+      "wavBytes": 122366
+    },
+    {
+      "name": "stereo_extreme_sphinx_bgm",
+      "file": "sfx/stereo_extreme_sphinx_bgm.wav",
+      "fsbBytes": 53984,
+      "wavBytes": 889248
+    },
+    {
+      "name": "claps_show",
+      "file": "sfx/claps_show.wav",
+      "fsbBytes": 9824,
+      "wavBytes": 71184
+    },
+    {
+      "name": "halloween_theme_first_level_tip",
+      "file": "sfx/halloween_theme_first_level_tip.wav",
+      "fsbBytes": 38208,
+      "wavBytes": 353088
+    },
+    {
+      "name": "envelope_enter",
+      "file": "sfx/envelope_enter.wav",
+      "fsbBytes": 30240,
+      "wavBytes": 302862
+    },
+    {
+      "name": "journal_major_elements",
+      "file": "sfx/journal_major_elements.wav",
+      "fsbBytes": 9504,
+      "wavBytes": 78326
+    },
+    {
+      "name": "clash_click2",
+      "file": "sfx/clash_click2.wav",
+      "fsbBytes": 5184,
+      "wavBytes": 43956
+    },
+    {
+      "name": "worm_click",
+      "file": "sfx/worm_click.wav",
+      "fsbBytes": 800,
+      "wavBytes": 3982
+    },
+    {
+      "name": "bgm_nature",
+      "file": "sfx/bgm_nature.wav",
+      "fsbBytes": 178400,
+      "wavBytes": 2736330
+    },
+    {
+      "name": "result_dotdiffusion",
+      "file": "sfx/result_dotdiffusion.wav",
+      "fsbBytes": 9920,
+      "wavBytes": 129330
+    },
+    {
+      "name": "swallow_complete",
+      "file": "sfx/swallow_complete.wav",
+      "fsbBytes": 5280,
+      "wavBytes": 52418
+    },
+    {
+      "name": "bgm_food",
+      "file": "sfx/bgm_food.wav",
+      "fsbBytes": 174080,
+      "wavBytes": 2458150
+    },
+    {
+      "name": "thunder_strike",
+      "file": "sfx/thunder_strike.wav",
+      "fsbBytes": 7296,
+      "wavBytes": 58550
+    },
+    {
+      "name": "cat_escape_bgm",
+      "file": "sfx/cat_escape_bgm.wav",
+      "fsbBytes": 707136,
+      "wavBytes": 6703244
+    },
+    {
+      "name": "wow_v2",
+      "file": "sfx/wow_v2.wav",
+      "fsbBytes": 6848,
+      "wavBytes": 67462
+    },
+    {
+      "name": "both_avatars_entrance",
+      "file": "sfx/both_avatars_entrance.wav",
+      "fsbBytes": 9472,
+      "wavBytes": 95026
+    },
+    {
+      "name": "goodcall_m2",
+      "file": "sfx/goodcall_m2.wav",
+      "fsbBytes": 5504,
+      "wavBytes": 53718
+    },
+    {
+      "name": "drop_load",
+      "file": "sfx/drop_load.wav",
+      "fsbBytes": 4672,
+      "wavBytes": 22936
+    },
+    {
+      "name": "halloween_theme_bgm",
+      "file": "sfx/halloween_theme_bgm.wav",
+      "fsbBytes": 462144,
+      "wavBytes": 6347856
+    },
+    {
+      "name": "pipe_in",
+      "file": "sfx/pipe_in.wav",
+      "fsbBytes": 6368,
+      "wavBytes": 71298
+    },
+    {
+      "name": "combo_tip",
+      "file": "sfx/combo_tip.wav",
+      "fsbBytes": 3040,
+      "wavBytes": 36180
+    },
+    {
+      "name": "common_click",
+      "file": "sfx/common_click.wav",
+      "fsbBytes": 2048,
+      "wavBytes": 18402
+    },
+    {
+      "name": "live_test_mix",
+      "file": "sfx/live_test_mix.wav",
+      "fsbBytes": 6336,
+      "wavBytes": 73902
+    },
+    {
+      "name": "progress_up",
+      "file": "sfx/progress_up.wav",
+      "fsbBytes": 1312,
+      "wavBytes": 5556
+    },
+    {
+      "name": "key_collect",
+      "file": "sfx/key_collect.wav",
+      "fsbBytes": 5376,
+      "wavBytes": 46866
+    },
+    {
+      "name": "journal_underwater_bgm",
+      "file": "sfx/journal_underwater_bgm.wav",
+      "fsbBytes": 614144,
+      "wavBytes": 7232444
+    },
+    {
+      "name": "test1_first_clear",
+      "file": "sfx/test1_first_clear.wav",
+      "fsbBytes": 15296,
+      "wavBytes": 140820
+    },
+    {
+      "name": "combo_2",
+      "file": "sfx/combo_2.wav",
+      "fsbBytes": 7392,
+      "wavBytes": 85232
+    },
+    {
+      "name": "live_test_add",
+      "file": "sfx/live_test_add.wav",
+      "fsbBytes": 6208,
+      "wavBytes": 65584
+    },
+    {
+      "name": "ingame_arrow_tap_damage",
+      "file": "sfx/ingame_arrow_tap_damage.wav",
+      "fsbBytes": 5184,
+      "wavBytes": 22778
+    },
+    {
+      "name": "gift_box_open",
+      "file": "sfx/gift_box_open.wav",
+      "fsbBytes": 21184,
+      "wavBytes": 196198
+    },
+    {
+      "name": "bgm_sports",
+      "file": "sfx/bgm_sports.wav",
+      "fsbBytes": 229120,
+      "wavBytes": 3065944
+    },
+    {
+      "name": "puzzle_click",
+      "file": "sfx/puzzle_click.wav",
+      "fsbBytes": 1216,
+      "wavBytes": 5898
+    },
+    {
+      "name": "journal_livingroom_bgm",
+      "file": "sfx/journal_livingroom_bgm.wav",
+      "fsbBytes": 657856,
+      "wavBytes": 7647176
+    },
+    {
+      "name": "reason_arrow",
+      "file": "sfx/reason_arrow.wav",
+      "fsbBytes": 4672,
+      "wavBytes": 33638
+    },
+    {
+      "name": "chess_theme_first_level_tip",
+      "file": "sfx/chess_theme_first_level_tip.wav",
+      "fsbBytes": 32800,
+      "wavBytes": 324268
+    },
+    {
+      "name": "stereo_extreme_taj_mahal_bgm",
+      "file": "sfx/stereo_extreme_taj_mahal_bgm.wav",
+      "fsbBytes": 66912,
+      "wavBytes": 889392
+    },
+    {
+      "name": "arrow_color_shift",
+      "file": "sfx/arrow_color_shift.wav",
+      "fsbBytes": 14368,
+      "wavBytes": 99886
+    },
+    {
+      "name": "ui_panel_popup",
+      "file": "sfx/ui_panel_popup.wav",
+      "fsbBytes": 3584,
+      "wavBytes": 18466
+    },
+    {
+      "name": "draw_line",
+      "file": "sfx/draw_line.wav",
+      "fsbBytes": 15680,
+      "wavBytes": 132318
+    },
+    {
+      "name": "stereo_extreme_detective",
+      "file": "sfx/stereo_extreme_detective.wav",
+      "fsbBytes": 78720,
+      "wavBytes": 1153956
+    },
+    {
+      "name": "countdown_arrow_mark_gen_sfx",
+      "file": "sfx/countdown_arrow_mark_gen_sfx.wav",
+      "fsbBytes": 2496,
+      "wavBytes": 17850
+    },
+    {
+      "name": "first_win",
+      "file": "sfx/first_win.wav",
+      "fsbBytes": 15424,
+      "wavBytes": 178888
+    },
+    {
+      "name": "pinata_bgm",
+      "file": "sfx/pinata_bgm.wav",
+      "fsbBytes": 71104,
+      "wavBytes": 891594
+    },
+    {
+      "name": "clash_click3",
+      "file": "sfx/clash_click3.wav",
+      "fsbBytes": 5664,
+      "wavBytes": 44408
+    },
+    {
+      "name": "pipe_click",
+      "file": "sfx/pipe_click.wav",
+      "fsbBytes": 2176,
+      "wavBytes": 9290
+    },
+    {
+      "name": "cat_arrow",
+      "file": "sfx/cat_arrow.wav",
+      "fsbBytes": 2848,
+      "wavBytes": 20376
+    },
+    {
+      "name": "win_streak_fire",
+      "file": "sfx/win_streak_fire.wav",
+      "fsbBytes": 13312,
+      "wavBytes": 180826
+    },
+    {
+      "name": "combo_milestone1",
+      "file": "sfx/combo_milestone1.wav",
+      "fsbBytes": 2016,
+      "wavBytes": 13242
+    },
+    {
+      "name": "pinata_progress",
+      "file": "sfx/pinata_progress.wav",
+      "fsbBytes": 1568,
+      "wavBytes": 4568
+    },
+    {
+      "name": "awesome_v1",
+      "file": "sfx/awesome_v1.wav",
+      "fsbBytes": 5632,
+      "wavBytes": 45660
+    },
+    {
+      "name": "hint_flight",
+      "file": "sfx/hint_flight.wav",
+      "fsbBytes": 11072,
+      "wavBytes": 89470
+    },
+    {
+      "name": "stereo_extreme_altar_bgm",
+      "file": "sfx/stereo_extreme_altar_bgm.wav",
+      "fsbBytes": 65024,
+      "wavBytes": 889316
+    },
+    {
+      "name": "combo_1",
+      "file": "sfx/combo_1.wav",
+      "fsbBytes": 7136,
+      "wavBytes": 85232
+    },
+    {
+      "name": "sagamap_current_node",
+      "file": "sfx/sagamap_current_node.wav",
+      "fsbBytes": 10688,
+      "wavBytes": 82988
+    },
+    {
+      "name": "golden_arrow_out",
+      "file": "sfx/golden_arrow_out.wav",
+      "fsbBytes": 17856,
+      "wavBytes": 127064
+    },
+    {
+      "name": "hint_use",
+      "file": "sfx/hint_use.wav",
+      "fsbBytes": 14368,
+      "wavBytes": 100704
+    },
+    {
+      "name": "acce_common_click2",
+      "file": "sfx/acce_common_click2.wav",
+      "fsbBytes": 3040,
+      "wavBytes": 19062
+    },
+    {
+      "name": "arrow_pop",
+      "file": "sfx/arrow_pop.wav",
+      "fsbBytes": 6144,
+      "wavBytes": 50062
+    },
+    {
+      "name": "medal_load",
+      "file": "sfx/medal_load.wav",
+      "fsbBytes": 1600,
+      "wavBytes": 11182
+    },
+    {
+      "name": "bgm_animal",
+      "file": "sfx/bgm_animal.wav",
+      "fsbBytes": 220960,
+      "wavBytes": 2876562
+    },
+    {
+      "name": "sharkrun_jump",
+      "file": "sfx/sharkrun_jump.wav",
+      "fsbBytes": 8032,
+      "wavBytes": 47404
+    },
+    {
+      "name": "cat_escape_hooked",
+      "file": "sfx/cat_escape_hooked.wav",
+      "fsbBytes": 10112,
+      "wavBytes": 96600
+    },
+    {
+      "name": "eagle_eye_f2",
+      "file": "sfx/eagle_eye_f2.wav",
+      "fsbBytes": 5984,
+      "wavBytes": 60364
+    },
+    {
+      "name": "result_pass_diff",
+      "file": "sfx/result_pass_diff.wav",
+      "fsbBytes": 27520,
+      "wavBytes": 222898
+    },
+    {
+      "name": "last_ten",
+      "file": "sfx/last_ten.wav",
+      "fsbBytes": 6656,
+      "wavBytes": 50882
+    },
+    {
+      "name": "spotlight_enter",
+      "file": "sfx/spotlight_enter.wav",
+      "fsbBytes": 6944,
+      "wavBytes": 70906
+    },
+    {
+      "name": "sharkrun_reward",
+      "file": "sfx/sharkrun_reward.wav",
+      "fsbBytes": 27616,
+      "wavBytes": 262286
+    },
+    {
+      "name": "draw_error",
+      "file": "sfx/draw_error.wav",
+      "fsbBytes": 3008,
+      "wavBytes": 16692
+    },
+    {
+      "name": "cat_escape_reeling",
+      "file": "sfx/cat_escape_reeling.wav",
+      "fsbBytes": 8928,
+      "wavBytes": 98650
+    },
+    {
+      "name": "stereo_extreme_lion",
+      "file": "sfx/stereo_extreme_lion.wav",
+      "fsbBytes": 54336,
+      "wavBytes": 887204
+    },
+    {
+      "name": "rank_impro_green_arrow",
+      "file": "sfx/rank_impro_green_arrow.wav",
+      "fsbBytes": 13728,
+      "wavBytes": 130432
+    },
+    {
+      "name": "emerald_arrow_collect",
+      "file": "sfx/emerald_arrow_collect.wav",
+      "fsbBytes": 3104,
+      "wavBytes": 11632
+    },
+    {
+      "name": "lock_open",
+      "file": "sfx/lock_open.wav",
+      "fsbBytes": 19136,
+      "wavBytes": 159776
+    },
+    {
+      "name": "new_icon",
+      "file": "sfx/new_icon.wav",
+      "fsbBytes": 16896,
+      "wavBytes": 153014
+    },
+    {
+      "name": "league_rader",
+      "file": "sfx/league_rader.wav",
+      "fsbBytes": 26208,
+      "wavBytes": 230512
+    },
+    {
+      "name": "pipe_collision",
+      "file": "sfx/pipe_collision.wav",
+      "fsbBytes": 2432,
+      "wavBytes": 15564
+    },
+    {
+      "name": "tarot_bgm",
+      "file": "sfx/tarot_bgm.wav",
+      "fsbBytes": 401760,
+      "wavBytes": 6674844
+    },
+    {
+      "name": "leopard_fail",
+      "file": "sfx/leopard_fail.wav",
+      "fsbBytes": 1504,
+      "wavBytes": 11866
+    },
+    {
+      "name": "sharkrun_rule_show",
+      "file": "sfx/sharkrun_rule_show.wav",
+      "fsbBytes": 20928,
+      "wavBytes": 243580
+    },
+    {
+      "name": "trophy_set",
+      "file": "sfx/trophy_set.wav",
+      "fsbBytes": 7936,
+      "wavBytes": 94508
+    },
+    {
+      "name": "hint_drop",
+      "file": "sfx/hint_drop.wav",
+      "fsbBytes": 11680,
+      "wavBytes": 85560
+    },
+    {
+      "name": "matchmaking_page_disperse",
+      "file": "sfx/matchmaking_page_disperse.wav",
+      "fsbBytes": 3968,
+      "wavBytes": 33894
+    },
+    {
+      "name": "arrow_enter_black_hole",
+      "file": "sfx/arrow_enter_black_hole.wav",
+      "fsbBytes": 2016,
+      "wavBytes": 12188
+    },
+    {
+      "name": "auto_bonus_live_move",
+      "file": "sfx/auto_bonus_live_move.wav",
+      "fsbBytes": 1312,
+      "wavBytes": 7906
+    },
+    {
+      "name": "battle_popup",
+      "file": "sfx/battle_popup.wav",
+      "fsbBytes": 3776,
+      "wavBytes": 29076
+    },
+    {
+      "name": "stereo_extreme_end",
+      "file": "sfx/stereo_extreme_end.wav",
+      "fsbBytes": 36064,
+      "wavBytes": 310032
+    },
+    {
+      "name": "stereo_extreme_witch",
+      "file": "sfx/stereo_extreme_witch.wav",
+      "fsbBytes": 79200,
+      "wavBytes": 1077512
+    },
+    {
+      "name": "draw_dots",
+      "file": "sfx/draw_dots.wav",
+      "fsbBytes": 3232,
+      "wavBytes": 21564
+    },
+    {
+      "name": "ticktack_last",
+      "file": "sfx/ticktack_last.wav",
+      "fsbBytes": 8384,
+      "wavBytes": 88244
+    },
+    {
+      "name": "star_show",
+      "file": "sfx/star_show.wav",
+      "fsbBytes": 6976,
+      "wavBytes": 91372
+    },
+    {
+      "name": "golden_color",
+      "file": "sfx/golden_color.wav",
+      "fsbBytes": 13952,
+      "wavBytes": 122874
+    },
+    {
+      "name": "shot_arrow_q2",
+      "file": "sfx/shot_arrow_q2.wav",
+      "fsbBytes": 2944,
+      "wavBytes": 21164
+    },
+    {
+      "name": "bomb_explode",
+      "file": "sfx/bomb_explode.wav",
+      "fsbBytes": 7808,
+      "wavBytes": 59890
+    },
+    {
+      "name": "clash_retract",
+      "file": "sfx/clash_retract.wav",
+      "fsbBytes": 4288,
+      "wavBytes": 27236
+    },
+    {
+      "name": "pinata_burst",
+      "file": "sfx/pinata_burst.wav",
+      "fsbBytes": 26752,
+      "wavBytes": 280904
+    },
+    {
+      "name": "tarot_live",
+      "file": "sfx/tarot_live.wav",
+      "fsbBytes": 8608,
+      "wavBytes": 65886
+    },
+    {
+      "name": "arrow_out_test",
+      "file": "sfx/arrow_out_test.wav",
+      "fsbBytes": 2336,
+      "wavBytes": 16360
+    },
+    {
+      "name": "rateus_motivate",
+      "file": "sfx/rateus_motivate.wav",
+      "fsbBytes": 2976,
+      "wavBytes": 20308
+    },
+    {
+      "name": "color_arrow",
+      "file": "sfx/color_arrow.wav",
+      "fsbBytes": 8704,
+      "wavBytes": 104136
+    },
+    {
+      "name": "level_start_3",
+      "file": "sfx/level_start_3.wav",
+      "fsbBytes": 16000,
+      "wavBytes": 174646
+    },
+    {
+      "name": "goodcall_f1",
+      "file": "sfx/goodcall_f1.wav",
+      "fsbBytes": 5792,
+      "wavBytes": 59882
+    },
+    {
+      "name": "clash_remove",
+      "file": "sfx/clash_remove.wav",
+      "fsbBytes": 20512,
+      "wavBytes": 149056
+    },
+    {
+      "name": "journal_replay_complete",
+      "file": "sfx/journal_replay_complete.wav",
+      "fsbBytes": 17792,
+      "wavBytes": 188130
+    },
+    {
+      "name": "cat_out",
+      "file": "sfx/cat_out.wav",
+      "fsbBytes": 3040,
+      "wavBytes": 20634
+    },
+    {
+      "name": "rank_settle",
+      "file": "sfx/rank_settle.wav",
+      "fsbBytes": 8896,
+      "wavBytes": 72090
+    },
+    {
+      "name": "revive_success",
+      "file": "sfx/revive_success.wav",
+      "fsbBytes": 18784,
+      "wavBytes": 141368
+    },
+    {
+      "name": "level_like",
+      "file": "sfx/level_like.wav",
+      "fsbBytes": 3744,
+      "wavBytes": 58246
+    },
+    {
+      "name": "puzzle_out",
+      "file": "sfx/puzzle_out.wav",
+      "fsbBytes": 5952,
+      "wavBytes": 73588
+    },
+    {
+      "name": "3d_unlock_popup",
+      "file": "sfx/3d_unlock_popup.wav",
+      "fsbBytes": 10240,
+      "wavBytes": 101740
+    },
+    {
+      "name": "arrow_back",
+      "file": "sfx/arrow_back.wav",
+      "fsbBytes": 1984,
+      "wavBytes": 13538
+    },
+    {
+      "name": "rank_settlement_ambience_sound",
+      "file": "sfx/rank_settlement_ambience_sound.wav",
+      "fsbBytes": 20032,
+      "wavBytes": 200206
+    },
+    {
+      "name": "journal_progress_bar",
+      "file": "sfx/journal_progress_bar.wav",
+      "fsbBytes": 8704,
+      "wavBytes": 30502
+    },
+    {
+      "name": "win_streak1",
+      "file": "sfx/win_streak1.wav",
+      "fsbBytes": 15584,
+      "wavBytes": 119648
+    },
+    {
+      "name": "wonderful_v2",
+      "file": "sfx/wonderful_v2.wav",
+      "fsbBytes": 7168,
+      "wavBytes": 71230
+    },
+    {
+      "name": "stereo_extreme_sphinx_sfx",
+      "file": "sfx/stereo_extreme_sphinx_sfx.wav",
+      "fsbBytes": 68992,
+      "wavBytes": 889248
+    },
+    {
+      "name": "result_pass",
+      "file": "sfx/result_pass.wav",
+      "fsbBytes": 6240,
+      "wavBytes": 76414
+    },
+    {
+      "name": "stereo_extreme_pirate",
+      "file": "sfx/stereo_extreme_pirate.wav",
+      "fsbBytes": 62400,
+      "wavBytes": 889152
+    },
+    {
+      "name": "combo_sfx2",
+      "file": "sfx/combo_sfx2.wav",
+      "fsbBytes": 14944,
+      "wavBytes": 202168
+    },
+    {
+      "name": "single_life_pass",
+      "file": "sfx/single_life_pass.wav",
+      "fsbBytes": 27552,
+      "wavBytes": 210910
+    },
+    {
+      "name": "live_test_mix.ogg",
+      "file": "sfx/live_test_mix_ogg.wav",
+      "fsbBytes": 6336,
+      "wavBytes": 73902
+    },
+    {
+      "name": "bgm_hard",
+      "file": "sfx/bgm_hard.wav",
+      "fsbBytes": 541472,
+      "wavBytes": 8468908
+    },
+    {
+      "name": "milestone_bgm",
+      "file": "sfx/milestone_bgm.wav",
+      "fsbBytes": 279168,
+      "wavBytes": 3794092
+    },
+    {
+      "name": "gift_box_first_popup",
+      "file": "sfx/gift_box_first_popup.wav",
+      "fsbBytes": 5344,
+      "wavBytes": 47712
+    },
+    {
+      "name": "bgm_vehicle",
+      "file": "sfx/bgm_vehicle.wav",
+      "fsbBytes": 378848,
+      "wavBytes": 5242544
+    },
+    {
+      "name": "letter_take_out_unfold",
+      "file": "sfx/letter_take_out_unfold.wav",
+      "fsbBytes": 39744,
+      "wavBytes": 447604
+    },
+    {
+      "name": "result_pass_add_star1",
+      "file": "sfx/result_pass_add_star1.wav",
+      "fsbBytes": 18304,
+      "wavBytes": 165086
+    },
+    {
+      "name": "lightning_item_activate",
+      "file": "sfx/lightning_item_activate.wav",
+      "fsbBytes": 4672,
+      "wavBytes": 39998
+    },
+    {
+      "name": "cat_escape_can_catch",
+      "file": "sfx/cat_escape_can_catch.wav",
+      "fsbBytes": 9088,
+      "wavBytes": 76730
+    },
+    {
+      "name": "result_trophy",
+      "file": "sfx/result_trophy.wav",
+      "fsbBytes": 18112,
+      "wavBytes": 248820
+    },
+    {
+      "name": "flame_out",
+      "file": "sfx/flame_out.wav",
+      "fsbBytes": 14784,
+      "wavBytes": 124628
+    },
+    {
+      "name": "open_win",
+      "file": "sfx/open_win.wav",
+      "fsbBytes": 2912,
+      "wavBytes": 25198
+    },
+    {
+      "name": "stereo_extreme_sydneyoperahouse_sfx",
+      "file": "sfx/stereo_extreme_sydneyoperahouse_sfx.wav",
+      "fsbBytes": 106432,
+      "wavBytes": 1234844
+    },
+    {
+      "name": "pinata_level_up_1",
+      "file": "sfx/pinata_level_up_1.wav",
+      "fsbBytes": 9216,
+      "wavBytes": 85096
+    },
+    {
+      "name": "3d_bgm",
+      "file": "sfx/3d_bgm.wav",
+      "fsbBytes": 623040,
+      "wavBytes": 8136946
+    },
+    {
+      "name": "wonderful_v1",
+      "file": "sfx/wonderful_v1.wav",
+      "fsbBytes": 5600,
+      "wavBytes": 52502
+    },
+    {
+      "name": "health_badge_appear",
+      "file": "sfx/health_badge_appear.wav",
+      "fsbBytes": 10592,
+      "wavBytes": 84548
+    },
+    {
+      "name": "3d_result_perform",
+      "file": "sfx/3d_result_perform.wav",
+      "fsbBytes": 15040,
+      "wavBytes": 166514
+    },
+    {
+      "name": "gameplay_dotdiffusion",
+      "file": "sfx/gameplay_dotdiffusion.wav",
+      "fsbBytes": 12704,
+      "wavBytes": 112130
+    },
+    {
+      "name": "combo_7",
+      "file": "sfx/combo_7.wav",
+      "fsbBytes": 7392,
+      "wavBytes": 81336
+    },
+    {
+      "name": "stereo_extreme_princess",
+      "file": "sfx/stereo_extreme_princess.wav",
+      "fsbBytes": 72736,
+      "wavBytes": 1065700
+    },
+    {
+      "name": "result_dotdiffusion_new",
+      "file": "sfx/result_dotdiffusion_new.wav",
+      "fsbBytes": 6272,
+      "wavBytes": 51950
+    },
+    {
+      "name": "constellation_result_progress",
+      "file": "sfx/constellation_result_progress.wav",
+      "fsbBytes": 1728,
+      "wavBytes": 9752
+    },
+    {
+      "name": "ranklist_pop",
+      "file": "sfx/ranklist_pop.wav",
+      "fsbBytes": 2560,
+      "wavBytes": 13844
+    },
+    {
+      "name": "combo_milestone2",
+      "file": "sfx/combo_milestone2.wav",
+      "fsbBytes": 2016,
+      "wavBytes": 13242
+    },
+    {
+      "name": "result_fireworks",
+      "file": "sfx/result_fireworks.wav",
+      "fsbBytes": 5888,
+      "wavBytes": 61966
+    },
+    {
+      "name": "charge_arrow_q",
+      "file": "sfx/charge_arrow_q.wav",
+      "fsbBytes": 1760,
+      "wavBytes": 11884
+    },
+    {
+      "name": "3d_next_node_normal",
+      "file": "sfx/3d_next_node_normal.wav",
+      "fsbBytes": 3968,
+      "wavBytes": 35916
+    },
+    {
+      "name": "stereo_extreme_elephant",
+      "file": "sfx/stereo_extreme_elephant.wav",
+      "fsbBytes": 53824,
+      "wavBytes": 887096
+    },
+    {
+      "name": "stereo_extreme_taj_mahal_sfx",
+      "file": "sfx/stereo_extreme_taj_mahal_sfx.wav",
+      "fsbBytes": 67232,
+      "wavBytes": 889392
+    },
+    {
+      "name": "eagle_eye_f1",
+      "file": "sfx/eagle_eye_f1.wav",
+      "fsbBytes": 5760,
+      "wavBytes": 60068
+    },
+    {
+      "name": "auto_bonus_pop",
+      "file": "sfx/auto_bonus_pop.wav",
+      "fsbBytes": 2208,
+      "wavBytes": 13586
+    },
+    {
+      "name": "in_game_life_decrease",
+      "file": "sfx/in_game_life_decrease.wav",
+      "fsbBytes": 5952,
+      "wavBytes": 34030
+    },
+    {
+      "name": "oneline_drawing",
+      "file": "sfx/oneline_drawing.wav",
+      "fsbBytes": 34400,
+      "wavBytes": 379754
+    },
+    {
+      "name": "hint_pop",
+      "file": "sfx/hint_pop.wav",
+      "fsbBytes": 1056,
+      "wavBytes": 4916
+    },
+    {
+      "name": "clock",
+      "file": "sfx/clock.wav",
+      "fsbBytes": 27936,
+      "wavBytes": 132344
+    },
+    {
+      "name": "rescue_cat_result",
+      "file": "sfx/rescue_cat_result.wav",
+      "fsbBytes": 36416,
+      "wavBytes": 389078
+    },
+    {
+      "name": "close_win",
+      "file": "sfx/close_win.wav",
+      "fsbBytes": 2944,
+      "wavBytes": 24696
+    },
+    {
+      "name": "halloween_theme_life_click",
+      "file": "sfx/halloween_theme_life_click.wav",
+      "fsbBytes": 3264,
+      "wavBytes": 20892
+    },
+    {
+      "name": "clash_click1",
+      "file": "sfx/clash_click1.wav",
+      "fsbBytes": 5120,
+      "wavBytes": 44024
+    },
+    {
+      "name": "finalshot4",
+      "file": "sfx/finalshot4.wav",
+      "fsbBytes": 10112,
+      "wavBytes": 99820
+    },
+    {
+      "name": "gift_box_rise",
+      "file": "sfx/gift_box_rise.wav",
+      "fsbBytes": 6752,
+      "wavBytes": 68266
+    },
+    {
+      "name": "pinata_enter",
+      "file": "sfx/pinata_enter.wav",
+      "fsbBytes": 8544,
+      "wavBytes": 81946
+    },
+    {
+      "name": "perfect_clear",
+      "file": "sfx/perfect_clear.wav",
+      "fsbBytes": 10112,
+      "wavBytes": 88244
+    },
+    {
+      "name": "much_diff2",
+      "file": "sfx/much_diff2.wav",
+      "fsbBytes": 21280,
+      "wavBytes": 170918
+    },
+    {
+      "name": "stereo_extreme_roman_warrior",
+      "file": "sfx/stereo_extreme_roman_warrior.wav",
+      "fsbBytes": 71104,
+      "wavBytes": 984776
+    },
+    {
+      "name": "stereo_extreme_flamingo",
+      "file": "sfx/stereo_extreme_flamingo.wav",
+      "fsbBytes": 77952,
+      "wavBytes": 882044
+    },
+    {
+      "name": "matchmaking_page_match_success_v2",
+      "file": "sfx/matchmaking_page_match_success_v2.wav",
+      "fsbBytes": 13664,
+      "wavBytes": 108482
+    },
+    {
+      "name": "thank_you_letter_bgm",
+      "file": "sfx/thank_you_letter_bgm.wav",
+      "fsbBytes": 560896,
+      "wavBytes": 7689010
+    },
+    {
+      "name": "test1_full_health",
+      "file": "sfx/test1_full_health.wav",
+      "fsbBytes": 14816,
+      "wavBytes": 138528
+    },
+    {
+      "name": "arrow_collect",
+      "file": "sfx/arrow_collect.wav",
+      "fsbBytes": 2272,
+      "wavBytes": 8162
+    },
+    {
+      "name": "emerald_arrow_fly_to_collect",
+      "file": "sfx/emerald_arrow_fly_to_collect.wav",
+      "fsbBytes": 2176,
+      "wavBytes": 18598
+    },
+    {
+      "name": "golden_arrow_click",
+      "file": "sfx/golden_arrow_click.wav",
+      "fsbBytes": 12704,
+      "wavBytes": 93002
+    },
+    {
+      "name": "matchmaking_bgm",
+      "file": "sfx/matchmaking_bgm.wav",
+      "fsbBytes": 128576,
+      "wavBytes": 1206198
+    },
+    {
+      "name": "combo_4",
+      "file": "sfx/combo_4.wav",
+      "fsbBytes": 7424,
+      "wavBytes": 85232
+    },
+    {
+      "name": "halfway_slogan",
+      "file": "sfx/halfway_slogan.wav",
+      "fsbBytes": 8352,
+      "wavBytes": 110900
+    },
+    {
+      "name": "3d_next_node_hard_super",
+      "file": "sfx/3d_next_node_hard_super.wav",
+      "fsbBytes": 6848,
+      "wavBytes": 82954
+    },
+    {
+      "name": "pinata_result_bgm",
+      "file": "sfx/pinata_result_bgm.wav",
+      "fsbBytes": 9792,
+      "wavBytes": 142914
+    },
+    {
+      "name": "stereo_extreme_giraffe",
+      "file": "sfx/stereo_extreme_giraffe.wav",
+      "fsbBytes": 115296,
+      "wavBytes": 881964
+    },
+    {
+      "name": "journal_result_ripple",
+      "file": "sfx/journal_result_ripple.wav",
+      "fsbBytes": 20448,
+      "wavBytes": 204736
+    },
+    {
+      "name": "live_test_add.ogg",
+      "file": "sfx/live_test_add_ogg.wav",
+      "fsbBytes": 6208,
+      "wavBytes": 65584
+    }
+  ]
+}

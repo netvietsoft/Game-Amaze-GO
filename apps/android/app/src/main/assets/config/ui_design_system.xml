@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Amaze GO! (com.nextai.amaze v1.35.0, Build 77)
+  100% Authentic Unity Prefab UI Design System & Asset Mapping (ui_design_system.xml)
+  =====================================================================================
+  HOW TO REDESIGN (FOR DESIGNERS):
+  1. Replace any PNG file in /assets/images/sprites_extracted/<sprite_name>.png keeping the same dimensions, OR
+  2. Change the `src="..."` attribute of any <sprite> node below to point to your new image, OR
+  3. Change any color hex in /assets/config/colors.xml (or `tint="..."` below).
+  All screens (Home, Gameplay HUD, Boosters, Skin Picker, Settings, Win/Fail Modals, and 16 Game Modes)
+  automatically bind to this XML specification at runtime.
+-->
+<ui_design_system version="1.35.0" build="77" design_resolution="1080x2100" active_style="Style3">
+
+  <!-- ==================== 1. UI SPRITE BINDINGS ==================== -->
+  <sprites>
+    <!-- Home Screen Top Bar & Branding -->
+    <sprite id="home_bg_arrow_flow" bundle="texture_arrowflow" src="/assets/images/textures/ArrowFlow.png" width="1080" height="716" tint="@color/home_style3_arrow_flow" />
+    <sprite id="home_logo_v2" bundle="sprite_uistylev2" src="/assets/images/sprites_extracted/logo.png" width="540" height="100" tint="@color/home_v2_logo_text" />
+    <sprite id="home_setting_btn_shadow" bundle="sprite_style3common" src="/assets/images/sprites_extracted/Style3ShadowHeight90.png" width="136" height="136" tint="@color/home_style3_setting_shadow" />
+    <sprite id="home_setting_btn_bg" bundle="sprite_style3common" src="/assets/images/sprites_extracted/Style3CircleBtn.png" width="90" height="90" tint="@color/home_style3_setting_bg" />
+    <sprite id="home_setting_btn_icon" bundle="sprite_style3common" src="/assets/images/sprites_extracted/Style3SettingBtnIcon.png" width="58" height="58" tint="@color/home_style3_setting_icon" />
+    <sprite id="home_streak_pill_shadow" bundle="sprite_style3common" src="/assets/images/sprites_extracted/Style3ShadowHeight87.png" width="237" height="145" tint="@color/home_style3_streak_shadow" />
+    <sprite id="home_streak_pill_bg" bundle="sprite_style3common" src="/assets/images/sprites_extracted/Style3EnergageBg.png" width="180" height="88" slice="44,0,44,0" tint="@color/home_style3_setting_bg" />
+    <sprite id="home_streak_pill_icon" bundle="sprite_style3common" src="/assets/images/sprites_extracted/Style3EnergageEnergy.png" width="76" height="86" tint="#FFFFFF" />
+    <sprite id="home_streak_crown" bundle="sprite_style3common" src="/assets/images/sprites_extracted/Style3WinningstreakCrown.png" width="60" height="54" tint="@color/home_style3_streak_crown" />
+    <sprite id="home_streak_badge_bg" bundle="sprite_style3common" src="/assets/images/sprites_extracted/Style3WinningstreakBtn.png" width="314" height="106" slice="48,0,48,0" tint="#FFFFFF" />
+
+    <!-- Home Feature Cards (Exact 492x640 / 502x650 Prefab Proportions) -->
+    <sprite id="card_outline_shadow" bundle="sprite_dailychallenge" src="/assets/images/sprites_extracted/DaliyTroyphBgoutline.png" width="502" height="650" slice="60,60,60,60" tint="#FFFFFF" />
+    <sprite id="card_dc_bg" bundle="sprite_dailychallenge" src="/assets/images/sprites_extracted/HomeDaiyCardWhiteUnLock.png" width="492" height="640" tint="#FFFFFF" />
+    <sprite id="card_dc_v2_bg" bundle="sprite_uistylev2" src="/assets/images/sprites_extracted/Card_DC.png" width="492" height="640" tint="#FFFFFF" />
+    <sprite id="card_dc_trophy" bundle="sprite_style3trophy" src="/assets/images/sprites_extracted/DailyTrophy01.png" width="350" height="350" tint="#FFFFFF" />
+    <sprite id="card_event_snack_bg" bundle="sprite_themeevent" src="/assets/images/sprites_extracted/CardSnakUnLock.png" width="492" height="640" tint="#FFFFFF" />
+    <sprite id="card_event_style3_bg" bundle="sprite_style3card" src="/assets/images/sprites_extracted/card_event_snack_unlock.png" width="492" height="640" tint="#FFFFFF" />
+    <sprite id="card_cube3d_bg" bundle="sprite_home" src="/assets/images/sprites_extracted/Card_Cube1.png" width="502" height="650" tint="#FFFFFF" />
+    <sprite id="card_cube3d_hero" bundle="sprite_home" src="/assets/images/sprites_extracted/sprite_home__cube.png" width="266" height="297" tint="#FFFFFF" />
+    <sprite id="card_shark_bg" bundle="sprite_sharkrun" src="/assets/images/sprites_extracted/SharkCard.png" width="492" height="640" tint="#FFFFFF" />
+    <sprite id="card_clash_bg" bundle="sprite_arrowclashui" src="/assets/images/sprites_extracted/clash_entrance_bg.png" width="492" height="640" tint="#FFFFFF" />
+    <sprite id="card_octa_bg" bundle="sprite_octaarrowsgame" src="/assets/images/sprites_extracted/octa_entrance_bg.png" width="492" height="640" tint="#FFFFFF" />
+    <sprite id="card_action_btn_style3" bundle="sprite_style3common" src="/assets/images/sprites_extracted/Style3BtnSmall.png" width="246" height="80" slice="40,0,40,0" tint="@color/home_card_dc_btn_bg" />
+    <sprite id="card_action_btn_common" bundle="sprite_common" src="/assets/images/sprites_extracted/CommonBtnSmall.png" width="246" height="80" slice="40,0,40,0" tint="#FFFFFF" />
+
+    <!-- Home GoalMap Track & Nodes (GoalMapItemStyle3) -->
+    <sprite id="goal_track_bg" bundle="sprite_goalmap" src="/assets/images/sprites_extracted/goal_bg.png" width="736" height="40" slice="20,0,20,0" tint="@color/home_goal_track_bg" />
+    <sprite id="goal_node_bg" bundle="sprite_goalmap" src="/assets/images/sprites_extracted/goal_icon_bg.png" width="100" height="100" tint="@color/home_goal_node_outer" />
+    <sprite id="goal_node_fill" bundle="sprite_goalmap" src="/assets/images/sprites_extracted/goal_icon_fill.png" width="89" height="89" tint="@color/home_goal_node_active" />
+    <sprite id="goal_node_chess" bundle="sprite_topicchess" src="/assets/images/sprites_extracted/home_bar_icon_2.png" width="95" height="95" tint="#FFFFFF" />
+    <sprite id="goal_node_tarot_bg" bundle="sprite_tarot" src="/assets/images/sprites_extracted/icon_taluo_logo_2_s_bg.png" width="90" height="119" tint="@color/home_goal_node_tarot" />
+    <sprite id="goal_node_tarot_icon" bundle="sprite_tarot" src="/assets/images/sprites_extracted/icon_taluo_logo_2_s.png" width="75" height="103" tint="#FFFFFF" />
+    <sprite id="goal_sagemap_track" bundle="sprite_result" src="/assets/images/sprites_extracted/SageMap_01.png" width="740" height="54" tint="@color/home_v2_goal_track" />
+    <sprite id="goal_sagemap_node" bundle="sprite_result" src="/assets/images/sprites_extracted/SageMap_03.png" width="104" height="104" tint="@color/home_v2_goal_node" />
+
+    <!-- Home Bottom Action Buttons (PlayBtn & OneLifeBtn 900x148) -->
+    <sprite id="home_btn_main_bg" bundle="sprite_style3common" src="/assets/images/sprites_extracted/Style3BtnCommon.png" width="900" height="148" slice="74,0,74,0" tint="@color/home_play_btn_blue" />
+    <sprite id="home_btn_main_shadow" bundle="sprite_style3common" src="/assets/images/sprites_extracted/Style3ShadowA.png" width="900" height="156" slice="74,0,74,0" tint="@color/home_play_btn_blue" />
+    <sprite id="home_btn_main_eff" bundle="sprite_style3common" src="/assets/images/sprites_extracted/Style3BtnEff.png" width="246" height="148" tint="#FFFFFF" />
+    <sprite id="home_btn_common_big" bundle="sprite_common" src="/assets/images/sprites_extracted/CommonBtnBig.png" width="795" height="174" slice="80,0,80,0" tint="@color/home_play_btn_blue" />
+    <sprite id="home_btn_onelife_icon" bundle="sprite_onelife" src="/assets/images/sprites_extracted/death_home_btn_icon.png" width="84" height="84" tint="@color/home_onelife_icon_cream" />
+    <sprite id="home_btn_ritual_star" bundle="sprite_ribtn" src="/assets/images/sprites_extracted/RiBtnStar.png" width="50" height="50" tint="#FFFFFF" />
+
+    <!-- Gameplay Top Bar & HUD -->
+    <sprite id="game_btn_circle_bg" bundle="sprite_style3common" src="/assets/images/sprites_extracted/Style3CircleBtn.png" width="90" height="90" tint="@color/game_prop_bg_cream" />
+    <sprite id="game_btn_circle_shadow" bundle="sprite_style3common" src="/assets/images/sprites_extracted/Style3ShadowHeight90.png" width="136" height="136" tint="@color/game_prop_shadow_orange" />
+    <sprite id="game_icon_exit_style3" bundle="sprite_style3game" src="/assets/images/sprites_extracted/Style3GameExitIcon.png" width="29" height="50" tint="@color/home_style3_setting_icon" />
+    <sprite id="game_icon_back_classic" bundle="sprite_game" src="/assets/images/sprites_extracted/CommonIconBack.png" width="56" height="56" tint="@color/game_top_icon_slate" />
+    <sprite id="game_icon_settings_classic" bundle="sprite_game" src="/assets/images/sprites_extracted/CommonIconSet.png" width="56" height="56" tint="@color/game_top_icon_slate" />
+    <sprite id="game_icon_skin_classic" bundle="sprite_game" src="/assets/images/sprites_extracted/CommonIconSkin.png" width="56" height="56" tint="@color/game_top_skin_blue" />
+    <sprite id="game_icon_skin_style3" bundle="sprite_style3game" src="/assets/images/sprites_extracted/Style3GameSkinBtnIcon.png" width="56" height="56" tint="@color/home_style3_setting_icon" />
+    <sprite id="game_heart_icon" bundle="sprite_game" src="/assets/images/sprites_extracted/CommonIconHeart1.png" width="52" height="52" tint="@color/game_heart_classic_red" />
+    <sprite id="game_heart_water_style3" bundle="sprite_style3dialog" src="/assets/images/sprites_extracted/Style3HeartWater.png" width="87" height="111" tint="@color/game_heart_style3_cyan" />
+    <sprite id="game_progress_arrow_icon" bundle="sprite_game" src="/assets/images/sprites_extracted/ProgressNumIcon.png" width="48" height="48" tint="@color/game_progress_icon_gold" />
+    <sprite id="game_clock_icon" bundle="sprite_game" src="/assets/images/sprites_extracted/Clock.png" width="44" height="44" tint="@color/game_timer_clock" />
+
+    <!-- Gameplay Bottom Prop Bar (Hint, Thunder, Grid AssistLine) -->
+    <sprite id="game_prop_btn_bg" bundle="sprite_style3game" src="/assets/images/sprites_extracted/Style3GameBtnBg.png" width="156" height="124" slice="48,0,48,0" tint="@color/game_prop_bg_cream" />
+    <sprite id="game_prop_btn_shadow" bundle="sprite_style3common" src="/assets/images/sprites_extracted/Style3ShaodwB.png" width="176" height="144" tint="@color/game_prop_shadow_orange" />
+    <sprite id="game_prop_hint_icon" bundle="sprite_style3game" src="/assets/images/sprites_extracted/Style3GameHintBtnIcon.png" width="64" height="64" tint="#FFFFFF" />
+    <sprite id="game_prop_hint_classic" bundle="sprite_game" src="/assets/images/sprites_extracted/CommonIconHint.png" width="64" height="64" tint="@color/game_top_icon_slate" />
+    <sprite id="game_prop_thunder_bg" bundle="sprite_thunder" src="/assets/images/sprites_extracted/propbtnbg.png" width="156" height="124" tint="#FFFFFF" />
+    <sprite id="game_prop_thunder_icon" bundle="sprite_thunder" src="/assets/images/sprites_extracted/thundericongame.png" width="64" height="64" tint="@color/game_top_icon_slate" />
+    <sprite id="game_prop_thunder_ui" bundle="sprite_thunder" src="/assets/images/sprites_extracted/thundericonui.png" width="64" height="64" tint="#FFFFFF" />
+    <sprite id="game_prop_grid_style3" bundle="sprite_style3game" src="/assets/images/sprites_extracted/Style3GameBtnAssistline.png" width="64" height="64" tint="@color/home_style3_setting_icon" />
+    <sprite id="game_prop_grid_classic" bundle="sprite_game" src="/assets/images/sprites_extracted/CommonIconGrid.png" width="64" height="64" tint="@color/game_top_icon_slate" />
+    <sprite id="game_prop_ad_badge" bundle="sprite_game" src="/assets/images/sprites_extracted/AD_bg_1.png" width="68" height="36" tint="@color/game_prop_ad_badge" />
+    <sprite id="game_prop_ad_play" bundle="sprite_style3game" src="/assets/images/sprites_extracted/Gameplay_Hint_AD_2.png" width="28" height="28" tint="#FFFFFF" />
+
+    <!-- Gameplay Zoom Slider -->
+    <sprite id="game_slider_container_bg" bundle="sprite_game" src="/assets/images/sprites_extracted/Slider_Bg.png" width="84" height="360" tint="#FFFFFF" />
+    <sprite id="game_slider_bar" bundle="sprite_game" src="/assets/images/sprites_extracted/BarBg.png" width="260" height="24" tint="@color/game_slider_bar_bg" />
+    <sprite id="game_slider_plus" bundle="sprite_game" src="/assets/images/sprites_extracted/PlusIcon.png" width="32" height="32" tint="#FFFFFF" />
+    <sprite id="game_slider_minus" bundle="sprite_game" src="/assets/images/sprites_extracted/MinusIcon.png" width="32" height="32" tint="#FFFFFF" />
+    <sprite id="game_slider_knob" bundle="sprite_common" src="/assets/images/sprites_extracted/CommonBtnProps.png" width="48" height="48" tint="@color/game_slider_knob_pink" />
+
+    <!-- Gameplay Arrows & Snakes -->
+    <sprite id="arrow_head" bundle="sprite_game" src="/assets/images/sprites_extracted/PipelineArrowHead.png" width="64" height="64" tint="#FFFFFF" />
+    <sprite id="arrow_tail" bundle="sprite_game" src="/assets/images/sprites_extracted/PipelineArrowTail.png" width="64" height="64" tint="#FFFFFF" />
+    <sprite id="arrow_gold" bundle="sprite_game" src="/assets/images/sprites_extracted/GoldArrow.png" width="64" height="64" tint="#FFFFFF" />
+    <sprite id="arrow_thunder" bundle="sprite_game" src="/assets/images/sprites_extracted/ThunderArrow.png" width="64" height="64" tint="#FFFFFF" />
+    <sprite id="arrow_spring" bundle="sprite_spring" src="/assets/images/sprites_extracted/Spring01.png" width="64" height="64" tint="#FFFFFF" />
+
+    <!-- Skin / Theme Picker Popup -->
+    <sprite id="skin_toast_bg" bundle="sprite_style3game" src="/assets/images/sprites_extracted/Style3GameToast.png" width="520" height="140" slice="45,45,45,45" tint="@color/game_skin_toast_cream" />
+    <sprite id="skin_swatch_yellow" bundle="sprite_game" src="/assets/images/sprites_extracted/Common_ColorYellow.png" width="88" height="88" tint="#FFFFFF" />
+    <sprite id="skin_swatch_green" bundle="sprite_game" src="/assets/images/sprites_extracted/Common_ColorGreen.png" width="88" height="88" tint="#FFFFFF" />
+    <sprite id="skin_swatch_blue" bundle="sprite_game" src="/assets/images/sprites_extracted/Common_ColorBlue.png" width="88" height="88" tint="#FFFFFF" />
+    <sprite id="skin_swatch_dark" bundle="sprite_game" src="/assets/images/sprites_extracted/Common_ColorDark.png" width="88" height="88" tint="#FFFFFF" />
+    <sprite id="skin_swatch_wp1" bundle="sprite_game" src="/assets/images/sprites_extracted/Common_ColorWallpaper1.png" width="88" height="88" tint="#FFFFFF" />
+    <sprite id="skin_swatch_wp2" bundle="sprite_game" src="/assets/images/sprites_extracted/Common_ColorWallpaper2.png" width="88" height="88" tint="#FFFFFF" />
+    <sprite id="skin_selected_ring" bundle="sprite_style3game" src="/assets/images/sprites_extracted/Style3SkinSelected.png" width="98" height="98" tint="@color/game_skin_select_orange" />
+
+    <!-- Settings Modal (GameSettingStyle3UI & HomeSettingPanelStyle3UI) -->
+    <sprite id="settings_dialog_bg" bundle="sprite_style3dialog" src="/assets/images/sprites_extracted/Style3DialogBg.png" width="888" height="988" slice="80,80,80,80" tint="#FFFFFF" />
+    <sprite id="settings_area_bg" bundle="sprite_style3dialog" src="/assets/images/sprites_extracted/Style3DialogAreaBg.png" width="936" height="420" slice="60,60,60,60" tint="@color/home_style3_setting_bg" />
+    <sprite id="settings_card_bg" bundle="sprite_style3dialog" src="/assets/images/sprites_extracted/Style3SettingBg2.png" width="288" height="400" slice="48,48,48,48" tint="@color/settings_style3_card_bg" />
+    <sprite id="settings_close_icon" bundle="sprite_style3dialog" src="/assets/images/sprites_extracted/Style3CloseBtn.png" width="68" height="68" tint="@color/home_style3_setting_icon" />
+    <sprite id="settings_icon_music" bundle="sprite_style3common" src="/assets/images/sprites_extracted/Style3MusicIcon.png" width="127" height="127" tint="@color/settings_style3_icon_teal" />
+    <sprite id="settings_icon_sound" bundle="sprite_style3common" src="/assets/images/sprites_extracted/Style3SoundIcon.png" width="127" height="127" tint="@color/settings_style3_icon_teal" />
+    <sprite id="settings_icon_vibration" bundle="sprite_style3common" src="/assets/images/sprites_extracted/Style3VibrationIcon.png" width="160" height="125" tint="@color/settings_style3_icon_teal" />
+    <sprite id="settings_switch_bg" bundle="sprite_style3common" src="/assets/images/sprites_extracted/Style3SettingSwitchBg.png" width="200" height="76" slice="38,0,38,0" tint="@color/settings_style3_switch_on" />
+    <sprite id="settings_switch_handle" bundle="sprite_style3common" src="/assets/images/sprites_extracted/Style3SwitchIcon.png" width="68" height="68" tint="@color/settings_style3_handle" />
+
+    <!-- Result / Settlement Screen (SuccessScoreResultStyle3UI) -->
+    <sprite id="result_top_bg" bundle="sprite_style3dialog" src="/assets/images/sprites_extracted/topbg.png" width="936" height="109" tint="@color/result_style3_top_bg" />
+    <sprite id="result_data_bg" bundle="sprite_result" src="/assets/images/sprites_extracted/ResultDataBg.png" width="936" height="856" slice="64,64,64,64" tint="@color/result_style3_top_bg" />
+    <sprite id="result_area_bg" bundle="sprite_common" src="/assets/images/sprites_extracted/CommonAreaBg.png" width="848" height="430" slice="44,44,44,44" tint="@color/result_style3_area_bg" />
+    <sprite id="result_star_empty" bundle="sprite_result" src="/assets/images/sprites_extracted/sprite_result__star2.png" width="262" height="262" tint="#FFFFFF" />
+    <sprite id="result_star_filled" bundle="sprite_result" src="/assets/images/sprites_extracted/StarStyle3_2.png" width="318" height="318" tint="#FFFFFF" />
+    <sprite id="result_rank_s" bundle="sprite_result" src="/assets/images/sprites_extracted/Settlement_iocn_s_style3.png" width="80" height="80" tint="#FFFFFF" />
+    <sprite id="result_rank_a" bundle="sprite_result" src="/assets/images/sprites_extracted/Settlement_iocn_a_style3.png" width="80" height="80" tint="#FFFFFF" />
+    <sprite id="result_icon_hint" bundle="sprite_style3common" src="/assets/images/sprites_extracted/result_hint_style3.png" width="34" height="45" tint="@color/result_style3_detail_icon" />
+    <sprite id="result_icon_fail" bundle="sprite_style3common" src="/assets/images/sprites_extracted/result_fail_style3.png" width="30" height="34" tint="@color/result_style3_detail_icon" />
+    <sprite id="result_icon_aim" bundle="sprite_style3common" src="/assets/images/sprites_extracted/result_aim_style3.png" width="48" height="48" tint="@color/result_style3_detail_icon" />
+    <sprite id="result_home_icon" bundle="sprite_result" src="/assets/images/sprites_extracted/home.png" width="100" height="100" tint="#FFFFFF" />
+  </sprites>
+
+  <!-- ==================== 2. THEME & SKIN PALETTES ==================== -->
+  <themes default="style3_cream">
+    <theme id="style3_cream" name="Style 3 Warm Cream (Original Default)"
+           canvas_bg="@color/game_bg_style3_cream"
+           board_bg="#F5E1C3"
+           grid_dot="#D4B48C"
+           hud_text="#5A3418"
+           swatch_sprite="skin_swatch_yellow"
+           snake_colors="#1D5CDC,#EF8A31,#5BB031,#6A3FCD,#E46539,#059CA9,#E78D0E" />
+    <theme id="classic_light" name="Classic Crisp Light (Samsung A07)"
+           canvas_bg="@color/game_bg_classic_light"
+           board_bg="#EAECEF"
+           grid_dot="#BFC6D4"
+           hud_text="#1E2430"
+           swatch_sprite="skin_swatch_wp1"
+           snake_colors="#1D5CDC,#225FA5,#123E9E,#E46539,#5BB031,#6A3FCD,#EF8A31" />
+    <theme id="mint_fresh" name="Style 3 Mint Fresh"
+           canvas_bg="@color/game_bg_style3_mint"
+           board_bg="#B5E5CF"
+           grid_dot="#7BC4A4"
+           hud_text="#164A3B"
+           swatch_sprite="skin_swatch_green"
+           snake_colors="#059CA9,#1D5CDC,#5BB031,#EF8A31,#6A3FCD,#E46539,#E78D0E" />
+    <theme id="dark_slate" name="Style 3 Night Slate"
+           canvas_bg="@color/game_bg_style3_dark"
+           board_bg="#2D3848"
+           grid_dot="#4A5A70"
+           hud_text="#F5F7FB"
+           swatch_sprite="skin_swatch_dark"
+           snake_colors="#4EAAF0,#FFC133,#6EE7B7,#F472B6,#A78BFA,#FB923C,#38BDF8" />
+  </themes>
+
+  <!-- ==================== 3. HOME FEATURE CARDS LAYOUT ==================== -->
+  <home_cards container_height="650" card_width="492" card_height="640" gap="24">
+    <card id="card_daily_challenge" mode_index="14" title="Daily Challenge" subtitle="October Trophy"
+          bg_sprite="card_dc_bg" hero_sprite="card_dc_trophy" btn_sprite="card_action_btn_style3"
+          btn_tint="@color/home_card_dc_btn_bg" btn_text_color="@color/home_card_dc_btn_text" btn_label="Play" />
+    <card id="card_arrows_3d" mode_index="1" title="3D Arrows" subtitle="Voxel Cube"
+          bg_sprite="card_cube3d_bg" hero_sprite="card_cube3d_hero" btn_sprite="card_action_btn_common"
+          btn_tint="@color/home_card_cube3d_btn_bg" btn_text_color="@color/home_card_cube3d_btn_text" btn_label="Play" />
+    <card id="card_shark_rush" mode_index="3" title="Shark Rush" subtitle="Island Boat"
+          bg_sprite="card_shark_bg" hero_sprite="" btn_sprite="card_action_btn_common"
+          btn_tint="@color/home_card_shark_btn_bg" btn_text_color="@color/home_card_shark_btn_text" btn_label="Play" />
+    <card id="card_theme_event" mode_index="11" title="Snake Escape" subtitle="Theme Event"
+          bg_sprite="card_event_snack_bg" hero_sprite="" btn_sprite="card_action_btn_common"
+          btn_tint="@color/home_card_event_btn_bg" btn_text_color="@color/home_card_event_btn_text" btn_label="Play" />
+    <card id="card_arrow_clash" mode_index="4" title="Arrow Clash" subtitle="Boss Battle"
+          bg_sprite="card_clash_bg" hero_sprite="" btn_sprite="card_action_btn_common"
+          btn_tint="@color/home_card_clash_btn_bg" btn_text_color="@color/home_card_clash_btn_text" btn_label="Play" />
+    <card id="card_octa_arrows" mode_index="5" title="Octa Arrows" subtitle="8-Dir Puzzle"
+          bg_sprite="card_octa_bg" hero_sprite="" btn_sprite="card_action_btn_common"
+          btn_tint="@color/home_card_octa_btn_bg" btn_text_color="@color/home_card_octa_btn_text" btn_label="Play" />
+  </home_cards>
+
+</ui_design_system>

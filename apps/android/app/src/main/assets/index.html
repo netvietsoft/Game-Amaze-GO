@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Amaze GO! (v1.35.0 Original UI & Animations)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-mint">
+  <div id="appRoot" class="mobile-shell">
+
+    <!-- Full-Screen FX Particle / Confetti Overlay Canvas (ep_Ribbon_eff / Coin Fly) -->
+    <canvas id="fxOverlayCanvas" class="fx-overlay-canvas"></canvas>
+
+    <!-- ================================================================== -->
+    <!-- SCREEN 1: ORIGINAL HOME SCREEN (HomeV2UI / HomeStyle3UI)           -->
+    <!-- ================================================================== -->
+    <section id="homeScreen" class="screen active">
+      <!-- Ambient Background Effect > ArrowFlow & star -->
+      <canvas id="homeBgCanvas" class="home-bg-canvas"></canvas>
+
+      <!-- Top Bar (TopLeft Settings + Avatar/Trophy + Right WinStreak & Coins & Lives) -->
+      <header class="home-top-bar">
+        <div class="home-top-left">
+          <button id="btnHomeSettings" class="circle-icon-btn" title="Settings">
+            <img src="/assets/images/sprites_extracted/CommonIconSet.png" class="tint-dark" alt="Settings" />
+          </button>
+          <button id="btnHomeTrophy" class="circle-icon-btn trophy-btn" title="Trophies & IQ Radar">
+            <img src="/assets/images/sprites_extracted/DailyTrophyOn1.png" alt="Trophy" />
+          </button>
+        </div>
+
+        <div class="home-top-right">
+          <div class="stat-pill streak-pill" title="Win Streak">
+            <img src="/assets/images/sprites_extracted/Style3WinningstreakCrown.png" class="tint-gold" alt="Streak" />
+            <span id="homeStreakText">3</span>
+          </div>
+          <div class="stat-pill coin-pill" id="homeCoinPill" title="Coins">
+            <img src="/assets/images/sprites_extracted/dc_coin.png" alt="Coins" />
+            <span id="homeCoinText">1,250</span>
+          </div>
+          <div class="stat-pill life-pill" title="Lives">
+            <img src="/assets/images/sprites_extracted/IconLifeV2.png" class="tint-red" alt="Life" />
+            <span id="homeLifeText">3/3</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Middle Hero: Official Amaze Go Logo + Horizontal Feature Cards (CardView) -->
+      <div class="home-mid-content">
+        <div class="home-logo-wrap">
+          <img src="/assets/images/sprites_extracted/logo.png" class="home-logo-img" alt="Amaze Go" />
+          <div class="home-version-tag">v1.35.0 Original UI</div>
+        </div>
+
+        <!-- Original CardView Horizontal Cards: DCCard, EventCard, HomeArrows3DCard, HomeSharkRushCard -->
+        <div class="home-cards-scroll">
+          <!-- 1. HomeDCCard (Daily Challenge) -->
+          <div class="home-feature-card dc-card anim-card-1" id="cardDailyChallenge">
+            <img src="/assets/images/sprites_extracted/Card_DC.png" class="card-bg-img" alt="Daily Challenge" />
+            <div class="card-shimmer"></div>
+            <div class="card-title-node">
+              <div class="card-title">Daily<br/>Challenge</div>
+              <div class="card-subtitle">Oct Trophy</div>
+            </div>
+            <div class="card-bottom-btn">Play</div>
+          </div>
+
+          <!-- 2. HomeEventCard (83 Pixel-Art & Chess Bosses) -->
+          <div class="home-feature-card event-card anim-card-2" id="cardPixelGallery">
+            <img src="/assets/images/sprites_extracted/Card_Event.png" class="card-bg-img" alt="Pixel Art Gallery" />
+            <div class="card-shimmer"></div>
+            <div class="card-title-node">
+              <div class="card-title">Pixel Art<br/>Gallery</div>
+              <div class="card-subtitle">83 Bosses</div>
+            </div>
+            <div class="card-bottom-btn">Play</div>
+          </div>
+
+          <!-- 3. HomeArrows3DCard (100 3D Voxel Cube Levels) -->
+          <div class="home-feature-card cube-card anim-card-3" id="cardArrow3D">
+            <img src="/assets/images/sprites_extracted/Card_Cube1.png" class="card-bg-img" alt="3D Arrow Cube" />
+            <div class="card-shimmer"></div>
+            <img src="/assets/images/sprites_extracted/cube.png" class="card-floating-cube" alt="3D Cube" />
+            <div class="card-title-node dark-text">
+              <div class="card-title">3D Arrow<br/>Cube</div>
+              <div class="card-subtitle">100 Levels</div>
+            </div>
+            <div class="card-bottom-btn">Play</div>
+          </div>
+
+          <!-- 4. HomeSharkRushCard / Mini-Games Hub -->
+          <div class="home-feature-card shark-card anim-card-4" id="cardMoreModes">
+            <img src="/assets/images/sprites_extracted/Card_Event.png" class="card-bg-img hue-blue" alt="More Modes" />
+            <div class="card-shimmer"></div>
+            <img src="/assets/images/sprites_extracted/SharkCard.png" class="card-floating-shark" alt="Shark Rush" />
+            <div class="card-title-node">
+              <div class="card-title">Event<br/>Modes</div>
+              <div class="card-subtitle">16-in-1 Hub</div>
+            </div>
+            <div class="card-bottom-btn">Open</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Progression Map (GoalMapItemV2) + Main Play Button (PlayBtn) -->
+      <div class="home-bottom-area">
+        <!-- 6-Node GoalMapItemV2 -->
+        <div class="goal-map-bar" id="homeGoalMap">
+          <!-- Populated dynamically with Level0..Level5 nodes + pulsing circle_Loop + giftImg_01.png -->
+        </div>
+
+        <!-- Primary Play Button (PlayBtn + WinStreakBtn badge) -->
+        <div class="home-play-btn-wrap">
+          <button id="btnMainPlay" class="main-play-btn">
+            <div class="btn-shine-sweep"></div>
+            <span class="play-btn-main-text">Play</span>
+            <span class="play-btn-level-text" id="homePlayLevelLabel">Level 1</span>
+            <div class="play-btn-streak-badge">
+              <img src="/assets/images/sprites_extracted/Style3WinningstreakCrown.png" alt="Crown" />
+              <span id="homePlayStreakBadge">x3</span>
+            </div>
+          </button>
+
+          <button id="btnOneLifePlay" class="secondary-mode-btn" title="Hard / Boss Mode">
+            <img src="/assets/images/sprites_extracted/Crown_02.png" alt="Boss" />
+            <span>Boss Art</span>
+          </button>
+        </div>
+
+        <!-- Original Bottom Navigation Bar -->
+        <nav class="home-bottom-nav">
+          <button class="nav-tab active" data-nav="home">
+            <img src="/assets/images/sprites_extracted/home.png" class="nav-icon tint-dark" alt="Home" />
+            <span>Home</span>
+          </button>
+          <button class="nav-tab" data-nav="daily">
+            <img src="/assets/images/sprites_extracted/DailyTrophyOn1.png" class="nav-icon" alt="Daily" />
+            <span>Daily</span>
+          </button>
+          <button class="nav-tab" data-nav="gallery">
+            <img src="/assets/images/sprites_extracted/Star02.png" class="nav-icon" alt="Gallery" />
+            <span>Gallery (83)</span>
+          </button>
+          <button class="nav-tab" data-nav="modes">
+            <img src="/assets/images/sprites_extracted/cube.png" class="nav-icon" alt="Modes" />
+            <span>Modes (16)</span>
+          </button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SCREEN 2: ORIGINAL GAMEPLAY SCREEN (GamePlayView - sprite_game_2)  -->
+    <!-- ================================================================== -->
+    <section id="gameplayScreen" class="screen">
+      <!-- ErrorEffectView: Red Screen-Edge Flash when an arrow is blocked -->
+      <div id="errorEdgeOverlay" class="error-edge-overlay"></div>
+
+      <!-- TopBarViewStyle3: matches sprite_game_2.png 1:1 -->
+      <header class="game-top-bar">
+        <div class="game-top-left">
+          <button id="btnGameBack" class="top-bar-icon-btn" title="Back to Home">
+            <img src="/assets/images/sprites_extracted/CommonIconBack.png" class="top-icon" alt="Back" />
+          </button>
+          <!-- HeartViewV2: 3 Waterdrop / Heart Lives -->
+          <div class="game-hearts-row" id="gameHeartsRow">
+            <img src="/assets/images/sprites_extracted/IconLifeV2.png" class="heart-icon active" alt="Life 1" />
+            <img src="/assets/images/sprites_extracted/IconLifeV2.png" class="heart-icon active" alt="Life 2" />
+            <img src="/assets/images/sprites_extracted/IconLifeV2.png" class="heart-icon active" alt="Life 3" />
+          </div>
+        </div>
+
+        <div class="game-top-center">
+          <div class="game-level-title" id="gameLevelTitle">Level 1</div>
+          <div class="game-level-sub" id="gameLevelSub">Arrows: 0/0</div>
+        </div>
+
+        <div class="game-top-right">
+          <button id="btnGameSkin" class="top-bar-icon-btn" title="Theme & Skin">
+            <img src="/assets/images/sprites_extracted/CommonIconSkin.png" class="top-icon" alt="Skin" />
+          </button>
+          <button id="btnGameSettings" class="top-bar-icon-btn" title="Settings">
+            <img src="/assets/images/sprites_extracted/CommonIconSet.png" class="top-icon" alt="Settings" />
+          </button>
+        </div>
+      </header>
+
+      <!-- Level Progress Bar directly under TopBarView -->
+      <div class="game-progress-strip">
+        <div class="game-progress-fill" id="gameProgressFill" style="width: 0%"></div>
+      </div>
+
+      <!-- Level Quick Switcher Pill (Prev / Level Select / Next) -->
+      <div class="game-sub-toolbar">
+        <button id="btnPrevLevel" class="mini-pill-btn">◀ Prev</button>
+        <select id="levelPickerSelect" class="level-picker-select" title="Jump to Level"></select>
+        <button id="btnNextLevelQuick" class="mini-pill-btn">Next ▶</button>
+        <button id="btnRestartQuick" class="mini-pill-btn">↻</button>
+      </div>
+
+      <!-- Center Full-Bleed Puzzle Board (ArrowSnakeRootView) -->
+      <div class="game-board-stage" id="boardContainer">
+        <canvas id="gameCanvas" width="720" height="960"></canvas>
+
+        <!-- PercentageTipViewV2: Animated Level Start Banner -->
+        <div id="levelStartBanner" class="level-start-banner hidden">
+          <img src="/assets/images/sprites_extracted/StarBgSnake.png" alt="Level Start" />
+          <div class="banner-text-col">
+            <strong id="bannerMainTitle">STAGE 1</strong>
+            <span id="bannerSubTitle">Tap unblocked snakes to clear the board!</span>
+          </div>
+        </div>
+
+        <!-- Combo / Encourage Floating Toast (ComboEncourageView) -->
+        <div id="comboToast" class="combo-toast hidden">
+          <img src="/assets/images/sprites_extracted/Star02.png" class="spin-star" alt="Star" />
+          <span id="comboToastText">Combo x3!</span>
+        </div>
+
+        <!-- AutoPlayView Floating Button (shows when <= 3 arrows remain) -->
+        <button id="btnAutoComplete" class="auto-complete-btn hidden">
+          <img src="/assets/images/sprites_extracted/Autocomplete.png" alt="Auto" />
+          <span>Auto Complete</span>
+        </button>
+
+        <!-- ZoomSliderView (Minus / Slider / Plus) -->
+        <div class="zoom-slider-view">
+          <button id="btnZoomOut" class="zoom-btn" title="Zoom Out">−</button>
+          <input id="zoomRangeInput" type="range" min="65" max="165" value="100" />
+          <button id="btnZoomIn" class="zoom-btn" title="Zoom In">+</button>
+          <button id="btnZoomReset" class="zoom-btn zoom-fit-btn" title="Reset Zoom">1:1</button>
+        </div>
+      </div>
+
+      <!-- Bottom Floating Booster Bar (PropView: HintView, ThunderView, GridHintViewStyle3) -->
+      <footer class="game-bottom-bar">
+        <!-- 1. HintView (bulb.png) -->
+        <button id="btnBoosterHint" class="booster-circle-btn" title="Hint: Highlight a free arrow">
+          <div class="booster-circle-bg">
+            <img src="/assets/images/sprites_extracted/bulb.png" class="booster-img" alt="Hint" />
+          </div>
+          <span class="booster-count-badge" id="badgeHintCount">3</span>
+          <span class="booster-name">Hint</span>
+        </button>
+
+        <!-- 2. ThunderView (thundericonui.png) -->
+        <button id="btnBoosterThunder" class="booster-circle-btn" title="Thunder: Strike 3 free arrows">
+          <div class="booster-circle-bg">
+            <img src="/assets/images/sprites_extracted/thundericonui.png" class="booster-img tint-gold" alt="Thunder" />
+          </div>
+          <span class="booster-count-badge" id="badgeThunderCount">2</span>
+          <span class="booster-name">Thunder</span>
+        </button>
+
+        <!-- 3. GridHintViewStyle3 / AssistLine (Style3GameBtnAssistline.png) -->
+        <button id="btnBoosterAssist" class="booster-circle-btn" title="Assist Line: Toggle directional guide lines">
+          <div class="booster-circle-bg">
+            <img src="/assets/images/sprites_extracted/Style3GameBtnAssistline.png" class="booster-img tint-dark-icon" alt="Assist Line" />
+          </div>
+          <span class="booster-count-badge" id="badgeAssistState">OFF</span>
+          <span class="booster-name">Guide Line</span>
+        </button>
+      </footer>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- MODAL 1: SKIN / THEME PICKER (SkinViewStyle3)                      -->
+    <!-- ================================================================== -->
+    <div id="skinModal" class="modal-overlay hidden">
+      <div class="orig-dialog skin-dialog anim-pop">
+        <div class="orig-dialog-header">
+          <span>Board Theme & Skin</span>
+          <button class="orig-close-btn" data-close="skinModal">✕</button>
+        </div>
+        <div class="skin-options-row">
+          <button class="skin-swatch-btn active" data-theme="mint">
+            <img src="/assets/images/sprites_extracted/Common_ColorGreen.png" alt="Mint" />
+            <span>Mint</span>
+          </button>
+          <button class="skin-swatch-btn" data-theme="cream">
+            <img src="/assets/images/sprites_extracted/Common_ColorYellow.png" alt="Cream" />
+            <span>Cream</span>
+          </button>
+          <button class="skin-swatch-btn" data-theme="classic">
+            <img src="/assets/images/sprites_extracted/Common_ColorWallpaper1.png" alt="Classic" />
+            <span>Classic</span>
+          </button>
+          <button class="skin-swatch-btn" data-theme="dark">
+            <img src="/assets/images/sprites_extracted/Common_ColorDark.png" alt="Dark" />
+            <span>Dark</span>
+          </button>
+        </div>
+        <div class="skin-toggle-row">
+          <span>Snake Head Eyes (Blinking)</span>
+          <input type="checkbox" id="chkSnakeEyes" checked />
+        </div>
+        <div class="skin-toggle-row">
+          <span>Multi-Color Snakes</span>
+          <input type="checkbox" id="chkMultiColorSnakes" checked />
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- MODAL 2: ORIGINAL SETTINGS DIALOG (GameSettingStyle3UI)            -->
+    <!-- ================================================================== -->
+    <div id="settingsModal" class="modal-overlay hidden">
+      <div class="orig-dialog settings-dialog anim-pop">
+        <div class="orig-dialog-header">
+          <span>Settings</span>
+          <button class="orig-close-btn" data-close="settingsModal">✕</button>
+        </div>
+        <div class="settings-list">
+          <div class="settings-item">
+            <div class="settings-item-left">
+              <img src="/assets/images/sprites_extracted/Style3SoundIcon.png" class="settings-icon tint-dark" alt="Sound" />
+              <span>Sound Effects (352 WAVs)</span>
+            </div>
+            <button id="btnToggleSound" class="orig-toggle-btn on">ON</button>
+          </div>
+          <div class="settings-item">
+            <div class="settings-item-left">
+              <img src="/assets/images/sprites_extracted/Style3VibrationIcon.png" class="settings-icon tint-dark" alt="Vibration" />
+              <span>Vibration</span>
+            </div>
+            <button id="btnToggleVibration" class="orig-toggle-btn on">ON</button>
+          </div>
+          <div class="settings-item">
+            <div class="settings-item-left">
+              <img src="/assets/images/sprites_extracted/Style3GameBtnAssistline.png" class="settings-icon tint-dark" alt="Guide Line" />
+              <span>Assist Guide Line</span>
+            </div>
+            <button id="btnToggleGuideSetting" class="orig-toggle-btn">OFF</button>
+          </div>
+        </div>
+        <div class="settings-actions">
+          <button id="btnSettingsRestart" class="orig-action-btn">Restart Level</button>
+          <button id="btnSettingsHome" class="orig-action-btn secondary">Back to Home</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- MODAL 3: LEVEL COMPLETE / SETTLEMENT (SuccessScoreResultUI)        -->
+    <!-- ================================================================== -->
+    <div id="resultModal" class="modal-overlay hidden">
+      <div class="orig-dialog result-dialog anim-pop">
+        <img src="/assets/images/sprites_extracted/Crown.png" class="result-crown-img" alt="Crown" />
+        <div class="result-stars-row">
+          <img src="/assets/images/sprites_extracted/Star01.png" class="result-star star-anim-1" alt="Star 1" />
+          <img src="/assets/images/sprites_extracted/Star02.png" class="result-star big star-anim-2" alt="Star 2" />
+          <img src="/assets/images/sprites_extracted/Star03.png" class="result-star star-anim-3" alt="Star 3" />
+        </div>
+        <h2 class="result-title" id="resultTitleText">LEVEL COMPLETE!</h2>
+        <img src="/assets/images/sprites_extracted/Settlement_img_arrows_cyan.png" class="result-center-art" alt="Arrow Clear" />
+
+        <!-- RecordPartStyle3: Time & Combo -->
+        <div class="result-stats-grid">
+          <div class="result-stat-box">
+            <span class="stat-label">Clear Time</span>
+            <strong class="stat-val" id="resultTimeText">00:18</strong>
+          </div>
+          <div class="result-stat-box">
+            <span class="stat-label">Max Combo</span>
+            <strong class="stat-val" id="resultComboText">x6</strong>
+          </div>
+          <div class="result-stat-box">
+            <span class="stat-label">Reward</span>
+            <strong class="stat-val" id="resultRewardText">+30 🪙</strong>
+          </div>
+        </div>
+
+        <div class="result-buttons-row">
+          <button id="btnResultHome" class="result-home-btn" title="Home">
+            <img src="/assets/images/sprites_extracted/home.png" class="tint-dark" alt="Home" />
+          </button>
+          <button id="btnResultNext" class="result-next-btn">
+            <span>Next Level</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- MODAL 4: GALLERY / DAILY / 16-MODES SELECTOR DRAWER                -->
+    <!-- ================================================================== -->
+    <div id="hubModal" class="modal-overlay hidden">
+      <div class="orig-dialog hub-dialog anim-pop">
+        <div class="orig-dialog-header">
+          <span id="hubModalTitle">Pixel-Art Boss Gallery (83 Levels)</span>
+          <button class="orig-close-btn" data-close="hubModal">✕</button>
+        </div>
+        <div id="hubModalContent" class="hub-grid-content"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

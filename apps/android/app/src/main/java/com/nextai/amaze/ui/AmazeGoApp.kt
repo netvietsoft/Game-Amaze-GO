@@ -1,5 +1,13 @@
 package com.nextai.amaze.ui
 
+import android.annotation.SuppressLint
+import android.app.Activity
+import android.os.Build
+import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
+import android.webkit.WebSettings
+import android.webkit.WebView
+import android.webkit.WebViewClient
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -19,8 +27,10 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.viewinterop.AndroidView
 import com.nextai.amaze.ads.NextAiAdManager
 import com.nextai.amaze.audio.NextAiSoundManager
+import com.nextai.amaze.billing.NextAiBillingManager
 import com.nextai.amaze.engine.*
 import com.nextai.amaze.network.NextAiApiClient
 import kotlin.math.cos
@@ -36,7 +46,11 @@ private val TILE_PALETTE = listOf(
 )
 
 @Composable
-fun AmazeGoApp(soundManager: NextAiSoundManager? = null) {
+fun AmazeGoApp(
+    soundManager: NextAiSoundManager? = null,
+    billingManager: NextAiBillingManager? = null,
+    activity: Activity? = null
+) {
     var cohort by remember { mutableStateOf(AbCohortStyle.STYLE_1) }
     var selectedTab by remember { mutableStateOf(0) }
     var currentMode by remember { mutableStateOf(GameMode.CLASSIC_2D) }
@@ -61,67 +75,71 @@ fun AmazeGoApp(soundManager: NextAiSoundManager? = null) {
         modifier = Modifier
             .fillMaxSize()
             .background(cohort.bgMain)
-            .padding(12.dp)
+            .systemBarsPadding()
+            .padding(horizontal = if (selectedTab == 0) 0.dp else 8.dp, vertical = if (selectedTab == 0) 0.dp else 6.dp)
     ) {
-        // Top HUD Bar
-        Card(
-            colors = CardDefaults.cardColors(containerColor = cohort.bgCard),
-            shape = RoundedCornerShape(16.dp),
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Column(modifier = Modifier.padding(12.dp)) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Column {
-                        Text(
-                            text = "NextAI Amaze GO!",
-                            color = cohort.textMain,
-                            fontSize = 18.sp,
-                            fontWeight = FontWeight.Black
-                        )
-                        Text(
-                            text = "com.nextai.amaze v1.35.0 • Lv.$level • $syncStatus",
-                            color = cohort.textMuted,
-                            fontSize = 11.sp
-                        )
-                    }
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text(text = "🪙 $coins", color = cohort.accentPrimary, fontWeight = FontWeight.Bold)
-                        Text(text = "❤ $hearts", color = Color(0xFFEF4444), fontWeight = FontWeight.Bold)
-                    }
-                }
-                Spacer(modifier = Modifier.height(8.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    AbCohortStyle.values().forEach { style ->
-                        Button(
-                            onClick = { cohort = style },
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = if (cohort == style) cohort.accentPrimary else cohort.bgMain
-                            ),
-                            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
-                            modifier = Modifier.height(30.dp)
-                        ) {
+        // Top HUD Bar (shown on Native Compose tabs 1..4)
+        if (selectedTab != 0) {
+            Card(
+                colors = CardDefaults.cardColors(containerColor = cohort.bgCard),
+                shape = RoundedCornerShape(16.dp),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(modifier = Modifier.padding(12.dp)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column {
                             Text(
-                                text = style.id,
-                                color = if (cohort == style) Color.Black else cohort.textMain,
-                                fontSize = 11.sp,
-                                fontWeight = FontWeight.Bold
+                                text = "NextAI Amaze GO!",
+                                color = cohort.textMain,
+                                fontSize = 18.sp,
+                                fontWeight = FontWeight.Black
                             )
+                            Text(
+                                text = "com.nextai.amaze v1.35.0 • Lv.$level • $syncStatus",
+                                color = cohort.textMuted,
+                                fontSize = 11.sp
+                            )
+                        }
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text(text = "🪙 $coins", color = cohort.accentPrimary, fontWeight = FontWeight.Bold)
+                            Text(text = "❤ $hearts", color = Color(0xFFEF4444), fontWeight = FontWeight.Bold)
+                        }
+                    }
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        AbCohortStyle.values().forEach { style ->
+                            Button(
+                                onClick = { cohort = style },
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = if (cohort == style) cohort.accentPrimary else cohort.bgMain
+                                ),
+                                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
+                                modifier = Modifier.height(30.dp)
+                            ) {
+                                Text(
+                                    text = style.id,
+                                    color = if (cohort == style) Color.Black else cohort.textMain,
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
                         }
                     }
                 }
             }
-        }
 
-        Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(8.dp))
+        }
 
         // Main Content Area
         Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
             when (selectedTab) {
-                0 -> PlayBoardScreen(
+                0 -> FullRealAssetWebViewScreen()
+                1 -> PlayBoardScreen(
                     cohort = cohort,
                     mode = currentMode,
                     level = level,
@@ -225,72 +243,168 @@ fun AmazeGoApp(soundManager: NextAiSoundManager? = null) {
                         statusBanner = "Google Test Rewarded Ad (${NextAiAdManager.REWARDED_TEST_ID}): +50 Coins!"
                     }
                 )
-                1 -> ModesCatalogScreen(
+                2 -> ModesCatalogScreen(
                     cohort = cohort,
                     currentMode = currentMode,
                     onSelectMode = { mode ->
                         currentMode = mode
                         level = 1
-                        selectedTab = 0
+                        selectedTab = 1
                         statusBanner = "Switched to #${mode.number} ${mode.title}"
                     }
                 )
-                2 -> IqAndLiveOpsScreen(cohort = cohort, iqProfile = iqProfile)
-                3 -> NextAiShopScreen(
+                3 -> IqAndLiveOpsScreen(cohort = cohort, iqProfile = iqProfile)
+                4 -> NextAiShopScreen(
                     cohort = cohort,
                     onBuySku = { item ->
+                        billingManager?.launchPurchase(activity, item)
                         coins += item.coins
-                        statusBanner = "Purchased ${item.sku} (+${item.coins} Coins)"
+                        statusBanner = "Play Billing v9.1.0: ${item.sku} (+${item.coins} Coins)"
                     }
                 )
             }
         }
 
-        Spacer(modifier = Modifier.height(8.dp))
+        if (selectedTab != 0) {
+            Spacer(modifier = Modifier.height(6.dp))
 
-        // Official Google AdMob Test Banner Strip
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(8.dp))
-                .background(cohort.bgCard)
-                .padding(6.dp),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                text = "AdMob Test Banner: ${NextAiAdManager.BANNER_TEST_ID}",
-                color = cohort.textMuted,
-                fontSize = 10.sp
-            )
-        }
+            // Official Google AdMob Test Banner Strip
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(8.dp))
+                    .background(cohort.bgCard)
+                    .padding(6.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = "AdMob Test Banner: ${NextAiAdManager.BANNER_TEST_ID}",
+                    color = cohort.textMuted,
+                    fontSize = 10.sp
+                )
+            }
 
-        Spacer(modifier = Modifier.height(6.dp))
+            Spacer(modifier = Modifier.height(6.dp))
 
-        // Bottom Navigation Bar
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(6.dp)
-        ) {
-            val tabs = listOf("▶ Play", "🎮 16 Modes", "🧠 IQ Radar", "🛒 Shop")
-            tabs.forEachIndexed { idx, label ->
-                Button(
-                    onClick = { selectedTab = idx },
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = if (selectedTab == idx) cohort.accentPrimary else cohort.bgCard
-                    ),
-                    modifier = Modifier.weight(1f),
-                    contentPadding = PaddingValues(vertical = 8.dp)
-                ) {
-                    Text(
-                        text = label,
-                        color = if (selectedTab == idx) Color.Black else cohort.textMain,
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold
-                    )
+            // Bottom Navigation Bar
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                val tabs = listOf("🕹️ 16-in-1", "⚡ Native", "🎮 Modes", "🧠 IQ", "🛒 Shop")
+                tabs.forEachIndexed { idx, label ->
+                    Button(
+                        onClick = { selectedTab = idx },
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = if (selectedTab == idx) cohort.accentPrimary else cohort.bgCard
+                        ),
+                        modifier = Modifier.weight(1f),
+                        contentPadding = PaddingValues(vertical = 8.dp)
+                    ) {
+                        Text(
+                            text = label,
+                            color = if (selectedTab == idx) Color.Black else cohort.textMain,
+                            fontSize = 10.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
                 }
             }
         }
     }
+}
+
+@SuppressLint("SetJavaScriptEnabled")
+@Composable
+private fun FullRealAssetWebViewScreen() {
+    AndroidView(
+        modifier = Modifier.fillMaxSize(),
+        factory = { context ->
+            WebView(context).apply {
+                layoutParams = android.view.ViewGroup.LayoutParams(
+                    android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+                    android.view.ViewGroup.LayoutParams.MATCH_PARENT
+                )
+                settings.javaScriptEnabled = true
+                settings.domStorageEnabled = true
+                settings.mediaPlaybackRequiresUserGesture = false
+                // Security hardening for Google Play Device and Network Abuse policy compliance
+                settings.allowFileAccess = false
+                settings.allowContentAccess = false
+                @Suppress("DEPRECATION")
+                settings.allowFileAccessFromFileURLs = false
+                @Suppress("DEPRECATION")
+                settings.allowUniversalAccessFromFileURLs = false
+                settings.mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    settings.safeBrowsingEnabled = true
+                }
+                settings.useWideViewPort = false
+                settings.loadWithOverviewMode = false
+                webViewClient = object : WebViewClient() {
+                    override fun shouldOverrideUrlLoading(
+                        view: WebView?,
+                        request: WebResourceRequest?
+                    ): Boolean {
+                        val url = request?.url ?: return true
+                        return !(url.scheme == "https" && url.host == "appassets.nextai.local")
+                    }
+
+                    override fun shouldInterceptRequest(
+                        view: WebView?,
+                        request: WebResourceRequest?
+                    ): WebResourceResponse? {
+                        val url = request?.url ?: return null
+                        if (url.scheme != "https" || url.host != "appassets.nextai.local") return null
+                        val rawPath = (url.path ?: "/").replace('\\', '/')
+                        if (rawPath.contains("..") || rawPath.contains('\u0000')) return null
+                        val candidates = when {
+                            rawPath == "/" || rawPath == "/index.html" -> listOf("web/index.html", "index.html")
+                            rawPath == "/app.js" -> listOf("web/app.js", "app.js")
+                            rawPath == "/styles.css" -> listOf("web/styles.css", "styles.css")
+                            rawPath.startsWith("/assets/") -> listOf(
+                                rawPath.removePrefix("/"),
+                                rawPath.removePrefix("/assets/")
+                            )
+                            else -> listOf(rawPath.removePrefix("/"))
+                        }
+                        val extPath = candidates.first()
+                        val mime = when {
+                            extPath.endsWith(".html") -> "text/html"
+                            extPath.endsWith(".js") -> "application/javascript"
+                            extPath.endsWith(".css") -> "text/css"
+                            extPath.endsWith(".json") -> "application/json"
+                            extPath.endsWith(".png") -> "image/png"
+                            extPath.endsWith(".svg") -> "image/svg+xml"
+                            extPath.endsWith(".wav") -> "audio/wav"
+                            extPath.endsWith(".mp3") -> "audio/mpeg"
+                            else -> "application/octet-stream"
+                        }
+                        for (candidate in candidates) {
+                            if (candidate.contains("..") || candidate.startsWith("/")) continue
+                            try {
+                                val stream = context.assets.open(candidate)
+                                return WebResourceResponse(
+                                    mime,
+                                    "UTF-8",
+                                    200,
+                                    "OK",
+                                    mapOf(
+                                        "Access-Control-Allow-Origin" to "https://appassets.nextai.local",
+                                        "X-Content-Type-Options" to "nosniff"
+                                    ),
+                                    stream
+                                )
+                            } catch (_: Exception) {
+                            }
+                        }
+                        return null
+                    }
+                }
+                loadUrl("https://appassets.nextai.local/index.html")
+            }
+        }
+    )
 }
 
 @Composable

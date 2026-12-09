@@ -18,10 +18,23 @@ android {
         vectorDrawables {
             useSupportLibrary = true
         }
+        ndk {
+            // 16 KB page size compatible ABIs
+            abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64")
+        }
     }
 
     buildTypes {
         release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            signingConfig = signingConfigs.getByName("debug")
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+        }
+        debug {
             isMinifyEnabled = false
         }
     }
@@ -39,6 +52,10 @@ android {
         kotlinCompilerExtensionVersion = "1.5.14"
     }
     packaging {
+        // Required for 16 KB memory page size alignment on Android 15/16 (API 35/36)
+        jniLibs {
+            useLegacyPackaging = false
+        }
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
@@ -54,5 +71,12 @@ dependencies {
     implementation("androidx.compose.ui:ui-graphics")
     implementation("androidx.compose.ui:ui-tooling-preview")
     implementation("androidx.compose.material3:material3")
+
+    // Google Play Billing Library - Latest official release (v9.1.0)
+    implementation("com.android.billingclient:billing:9.1.0") {
+        // Prevent unnecessary location permission from transitive play-services-location
+        exclude(group = "com.google.android.gms", module = "play-services-location")
+    }
+
     testImplementation("junit:junit:4.13.2")
 }
